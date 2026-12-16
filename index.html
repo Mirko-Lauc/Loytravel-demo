@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loytravel · Agencia de viajes en Córdoba</title>
-<meta name="description" content="Loytravel, agencia de viajes en Córdoba. Viajes a Brasil, Latinoamérica, Caribe, Europa, Asia y salidas deportivas, con atención personalizada. Legajo 13782. Cotizá tu viaje por WhatsApp.">
+<meta name="description" content="Loytravel, agencia de viajes en Córdoba. Viajes a Brasil, Latinoamérica, Caribe, Europa, Asia, eventos y salidas grupales para clubes, con atención personalizada. Legajo 13782. Cotizá tu viaje por WhatsApp.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,7 +35,7 @@
     </a>
     <nav class="nav" id="nav" aria-label="Menú principal">
       <a href="#destinos">Destinos</a>
-      <a href="#test">Test</a>
+      <a href="#clubes">Clubes</a>
       <a href="#como">Cómo trabajamos</a>
       <a href="#solicitatuviaje">Solicitá tu viaje</a>
       <a href="#promos">Promos</a>
@@ -82,8 +82,8 @@
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track">
-    <span>Brasil</span><i>✦</i><span>Perú</span><i>✦</i><span>Caribe</span><i>✦</i><span>Europa</span><i>✦</i><span>Asia</span><i>✦</i><span>Hockey</span><i>✦</i><span>Rugby</span><i>✦</i><span>Fórmula 1</span><i>✦</i><span>Cruceros</span><i>✦</i>
-    <span>Brasil</span><i>✦</i><span>Perú</span><i>✦</i><span>Caribe</span><i>✦</i><span>Europa</span><i>✦</i><span>Asia</span><i>✦</i><span>Hockey</span><i>✦</i><span>Rugby</span><i>✦</i><span>Fórmula 1</span><i>✦</i><span>Cruceros</span><i>✦</i>
+    <span>Brasil</span><i>✦</i><span>Perú</span><i>✦</i><span>Caribe</span><i>✦</i><span>Europa</span><i>✦</i><span>Asia</span><i>✦</i><span>Clubes de hockey y rugby</span><i>✦</i><span>Fórmula 1</span><i>✦</i><span>Recitales</span><i>✦</i><span>Cruceros</span><i>✦</i>
+    <span>Brasil</span><i>✦</i><span>Perú</span><i>✦</i><span>Caribe</span><i>✦</i><span>Europa</span><i>✦</i><span>Asia</span><i>✦</i><span>Clubes de hockey y rugby</span><i>✦</i><span>Fórmula 1</span><i>✦</i><span>Recitales</span><i>✦</i><span>Cruceros</span><i>✦</i>
   </div>
 </div>
 
@@ -185,6 +185,44 @@
       <button class="btn btn--primary btn--block" type="submit">Enviar consulta por WhatsApp</button>
       <p class="form__note">Se abre WhatsApp con tu consulta ya escrita. Solo tocás enviar.</p>
     </form>
+  </div>
+</section>
+
+<!-- CLUBES -->
+<section class="sec sec--soft clubes" id="clubes">
+  <div class="wrap">
+    <div class="split split--top">
+      <div class="split__txt reveal">
+        <p class="kicker" data-k="clubes.kicker">Clubes y deportes</p>
+        <h2 data-k="clubes.titulo">Salidas grupales para clubes</h2>
+        <p data-k="clubes.sub">Organizamos el viaje de tu club a torneos y encuentros: transporte, hotelería y comidas para toda la delegación, con un solo contacto en la agencia.</p>
+        <ul class="checks">
+          <li>Hockey, rugby y otros deportes</li>
+          <li>Un presupuesto para todo el plantel, jugadores, cuerpo técnico y familias</li>
+          <li>Nos ocupamos del hotel, el transporte y las comidas</li>
+        </ul>
+      </div>
+      <form class="form reveal" id="formClub" novalidate>
+        <div class="form__row form__row--2">
+          <label>Club o colegio<input name="club" placeholder="Nombre del club" required></label>
+          <label>Deporte<select name="deporte"><option>Hockey</option><option>Rugby</option><option>Otro deporte</option></select></label>
+        </div>
+        <div class="form__row form__row--2">
+          <label>Categoría<input name="categoria" placeholder="Ej.: Sub 14"></label>
+          <label>Cantidad de viajeros<input name="viajeros" inputmode="numeric" placeholder="Ej.: 25"></label>
+        </div>
+        <div class="form__row form__row--2">
+          <label>Torneo o destino<input name="destino" placeholder="Ej.: Torneo nacional, Mendoza"></label>
+          <label>Fecha aproximada<input name="fecha" placeholder="Ej.: abril"></label>
+        </div>
+        <div class="form__row">
+          <label>Tu nombre y cargo en el club<input name="nombre" placeholder="Ej.: Laura, administración" required></label>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">Pedir presupuesto por WhatsApp</button>
+        <p class="form__note">Se abre WhatsApp con el pedido ya escrito. Solo tocás enviar.</p>
+      </form>
+    </div>
+    <div class="grid-clubes" id="gridClubes"></div>
   </div>
 </section>
 

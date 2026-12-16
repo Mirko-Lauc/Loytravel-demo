@@ -19,6 +19,9 @@ window.LOY_TEXTOS = {
   "hero.f3": "img/hero-3.jpg", "hero.p3": "Río de Janeiro · Cristo Redentor",
   "dest.titulo": "¿A dónde querés viajar?",
   "dest.sub": "Buscá tu destino y consultanos. Te armamos el paquete con aéreos, hotel y traslados según tus fechas.",
+  "clubes.kicker": "Clubes y deportes",
+  "clubes.titulo": "Salidas grupales para clubes",
+  "clubes.sub": "Organizamos el viaje de tu club a torneos y encuentros: transporte, hotelería y comidas para toda la delegación, con un solo contacto en la agencia.",
   "promos.titulo": "Salidas destacadas de la temporada",
   "promos.sub": "Cupos limitados. Consultá el precio actualizado por WhatsApp.",
   "nos.titulo": "Una agencia de Córdoba que te conoce por tu nombre",
@@ -50,7 +53,8 @@ window.LOY_EQUIPO = [
                 { texto: "Nos consiguió buenas cuotas con tarjeta.", autor: "Cliente de ejemplo" }] }
 ];
 
-// Región: brasil · latam · caribe · europa · asia · deportes (son los filtros de la web).
+// Región: brasil · latam · caribe · europa · asia · eventos (son los filtros de la web).
+// deportes = salidas grupales para clubes: se muestran en su propia sección, no en Destinos.
 // destacado: tarjeta grande (la salida de la temporada). ejemplo: muestra la etiqueta "Ejemplo".
 window.LOY_DESTINOS = [
   { region: "brasil", nombre: "Río de Janeiro", zona: "Sudeste", img: "img/rio.jpg", tags: ["ciudad", "playa", "pareja"],
@@ -77,12 +81,16 @@ window.LOY_DESTINOS = [
     txt: "Las ciudades más lindas de Europa en un solo viaje, con coordinador." },
   { region: "asia", nombre: "Japón", zona: "Tokio · Kioto", img: "", tags: [], ejemplo: true,
     txt: "Templos, tecnología y una cultura que sorprende en cada esquina." },
-  { region: "deportes", nombre: "Hockey: torneos y giras", zona: "Salidas grupales", img: "", tags: [], ejemplo: true,
-    txt: "Viajes para clubes y colegios, con traslados, alojamiento y coordinador." },
-  { region: "deportes", nombre: "Rugby: giras de clubes", zona: "Salidas grupales", img: "", tags: [], ejemplo: true,
+  { region: "eventos", nombre: "Fórmula 1", zona: "Grandes Premios", img: "", tags: [], ejemplo: true,
+    txt: "Viví una carrera en vivo: entradas, aéreo y hotel en un solo paquete." },
+  { region: "eventos", nombre: "Recitales y shows", zona: "Entrada + viaje", img: "", tags: [], ejemplo: true,
+    txt: "Tu banda favorita en otra ciudad, con la entrada, el traslado y el hotel." },
+  { region: "deportes", nombre: "Torneos nacionales de hockey", zona: "Abril", img: "", tags: [], ejemplo: true,
+    txt: "El viaje de todo el plantel: transporte, hotelería y comidas, organizados por la agencia." },
+  { region: "deportes", nombre: "Rugby: giras y encuentros", zona: "Todo el año", img: "", tags: [], ejemplo: true,
     txt: "Giras y torneos para equipos completos, con todo organizado." },
-  { region: "deportes", nombre: "Fórmula 1", zona: "Grandes Premios", img: "", tags: [], ejemplo: true,
-    txt: "Viví una carrera en vivo: entradas, aéreo y hotel en un solo paquete." }
+  { region: "deportes", nombre: "De Córdoba a Mendoza", zona: "Viaje de club", img: "", tags: [], ejemplo: true,
+    txt: "Un ejemplo de salida: el club viaja al torneo y nosotros nos ocupamos del resto." }
 ];
 
 // Promociones del mes (EJEMPLO: reemplazar por las reales)

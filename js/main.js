@@ -30,7 +30,7 @@
   var grid = document.getElementById("gridDest");
   var list = document.getElementById("listDest");
   var D = window.LOY_DESTINOS;
-  var REG = [["brasil", "Brasil"], ["latam", "Latinoamérica"], ["caribe", "Caribe"], ["europa", "Europa"], ["asia", "Asia"], ["deportes", "Deportes"]];
+  var REG = [["brasil", "Brasil"], ["latam", "Latinoamérica"], ["caribe", "Caribe"], ["europa", "Europa"], ["asia", "Asia"], ["eventos", "Eventos"], ["deportes", "Clubes"]];
   var regName = function (r) { for (var k = 0; k < REG.length; k++) if (REG[k][0] === r) return REG[k][1]; return ""; };
   D.forEach(function (d) { if (!regName(d.region)) d.region = "brasil"; });
   window.loyFoto = function (d) {
@@ -38,12 +38,16 @@
     return d.img ? '<img src="' + d.img + '" alt="' + esc(d.nombre) + '" loading="lazy">'
       : '<div class="dest__ph dest__ph--' + r + '" aria-hidden="true"><span>' + esc(regName(r)) + "</span></div>";
   };
-  grid.innerHTML = D.map(function (d, i) {
+  function destCard(d, i) {
     return '<a href="#" class="dest reveal' + (d.destacado ? " dest--big" : "") + '" data-i="' + i + '" data-wa="Hola Loytravel, quiero consultar por un viaje a ' + esc(d.nombre) + '">' +
       window.loyFoto(d) + '<span class="dest__zona">' + esc(d.zona) + "</span>" + (d.ejemplo ? '<span class="dest__ej">Ejemplo</span>' : "") +
       '<div class="dest__body"><h3>' + esc(d.nombre) + "</h3><p>" + esc(d.txt) + "</p>" +
       '<span class="dest__cta">Consultar por WhatsApp <span>→</span></span></div></a>';
-  }).join("");
+  }
+  grid.innerHTML = D.map(function (d, i) { return d.region === "deportes" ? "" : destCard(d, i); }).join("");
+  // Salidas para clubes: van en su propia sección
+  var gridClubes = document.getElementById("gridClubes");
+  if (gridClubes) gridClubes.innerHTML = D.map(function (d, i) { return d.region === "deportes" ? destCard(d, i).replace('data-i="', 'data-c="') : ""; }).join("");
   list.innerHTML = D.map(function (d) { return '<option value="' + esc(d.nombre) + '">'; }).join("");
 
   var q = document.getElementById("q"), chips = document.getElementById("chips"), empty = document.getElementById("empty");
@@ -62,11 +66,12 @@
   }
   // Filtros: solo las regiones que tienen al menos una salida cargada
   chips.innerHTML = '<button class="chip is-on" data-f="todos">Todos</button>' + REG.filter(function (r) {
-    return D.some(function (d) { return d.region === r[0]; });
-  }).map(function (r) { return '<button class="chip" data-f="' + r[0] + '">' + r[1] + "</button>"; }).join("");
+    return r[0] !== "deportes" && D.some(function (d) { return d.region === r[0]; });
+  }).map(function (r) { return '<button class="chip" data-f="' + r[0] + '">' + r[1] + "</button>"; }).join("") +
+    '<a class="chip chip--link" href="#clubes">Clubes →</a>';
   q.addEventListener("input", filtrar);
   chips.addEventListener("click", function (e) {
-    var b = e.target.closest(".chip"); if (!b) return;
+    var b = e.target.closest(".chip"); if (!b || b.tagName === "A") return;
     chips.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("is-on", c === b); });
     filtro = b.dataset.f; filtrar();
   });
@@ -216,6 +221,21 @@
   bindWa();
 
   /* ---------- Formulario Solicitá tu viaje -> WhatsApp ---------- */
+  /* ---------- Pedido de clubes ---------- */
+  var fClub = document.getElementById("formClub");
+  if (fClub) fClub.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = fClub.elements, ok = true;
+    ["club", "nombre"].forEach(function (n) {
+      var bad = !f[n].value.trim(); f[n].classList.toggle("is-bad", bad); if (bad) ok = false;
+    });
+    if (!ok) { fClub.querySelector(".is-bad").focus(); return; }
+    var v = function (n, def) { return f[n].value.trim() || def; };
+    window.open(waLink("Hola Loytravel! Soy " + v("nombre", "…") + " y quiero un presupuesto para el viaje de nuestro club:\n" +
+      "• Club: " + v("club", "…") + "\n• Deporte: " + f.deporte.value + "\n• Categoría: " + v("categoria", "a definir") + "\n" +
+      "• Viajeros: " + v("viajeros", "a definir") + "\n• Torneo o destino: " + v("destino", "a definir") + "\n• Fecha: " + v("fecha", "a definir")), "_blank", "noopener");
+  });
+
   var form = document.getElementById("formViaje");
   function armarMsg() {
     var f = form.elements;
