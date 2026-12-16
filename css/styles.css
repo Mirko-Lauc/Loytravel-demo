@@ -522,3 +522,16 @@ h3{font-size:1.2rem}
   .menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 }
 @media (min-width:861px) and (max-width:1100px){.header__cta{margin-left:auto}.burger{margin-left:.6rem}}
+
+/* Destinos por región: tarjeta sin foto (hasta que carguen la suya) y etiqueta Ejemplo */
+.dest__ph{position:absolute;inset:0;display:grid;place-items:center;transition:transform 1.1s var(--ease)}
+.dest__ph span{font:800 clamp(1.6rem,3vw,2.6rem) var(--display,inherit);color:rgba(255,255,255,.22);letter-spacing:.02em;text-transform:uppercase;transform:translateY(-30%)}
+.dest:hover .dest__ph{transform:scale(1.06)}
+.dest__ph--brasil{background:linear-gradient(135deg,#0f8a5f,#f5b800)}
+.dest__ph--latam{background:linear-gradient(135deg,#b4442b,#f0a04b)}
+.dest__ph--caribe{background:linear-gradient(135deg,#00a6c7,#7be0d6)}
+.dest__ph--europa{background:linear-gradient(135deg,#27306b,#6b7bd6)}
+.dest__ph--asia{background:linear-gradient(135deg,#a4133c,#ff7a8a)}
+.dest__ph--deportes{background:linear-gradient(135deg,#222428,#FF8200)}
+.dest__ej{position:absolute;right:14px;top:14px;z-index:2;background:var(--naranja);color:#111;font:700 .68rem var(--ui);letter-spacing:.06em;text-transform:uppercase;padding:.3rem .6rem;border-radius:999px}
+.quiz__resimg .dest__ph{position:relative;min-height:100%;height:100%}

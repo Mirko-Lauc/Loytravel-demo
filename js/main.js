@@ -30,9 +30,17 @@
   var grid = document.getElementById("gridDest");
   var list = document.getElementById("listDest");
   var D = window.LOY_DESTINOS;
+  var REG = [["brasil", "Brasil"], ["latam", "Latinoamérica"], ["caribe", "Caribe"], ["europa", "Europa"], ["asia", "Asia"], ["deportes", "Deportes"]];
+  var regName = function (r) { for (var k = 0; k < REG.length; k++) if (REG[k][0] === r) return REG[k][1]; return ""; };
+  D.forEach(function (d) { if (!regName(d.region)) d.region = "brasil"; });
+  window.loyFoto = function (d) {
+    var r = regName(d.region) ? d.region : "brasil";
+    return d.img ? '<img src="' + d.img + '" alt="' + esc(d.nombre) + '" loading="lazy">'
+      : '<div class="dest__ph dest__ph--' + r + '" aria-hidden="true"><span>' + esc(regName(r)) + "</span></div>";
+  };
   grid.innerHTML = D.map(function (d, i) {
     return '<a href="#" class="dest reveal' + (d.destacado ? " dest--big" : "") + '" data-i="' + i + '" data-wa="Hola Loytravel, quiero consultar por un viaje a ' + esc(d.nombre) + '">' +
-      '<img src="' + d.img + '" alt="' + esc(d.nombre) + '" loading="lazy"><span class="dest__zona">' + esc(d.zona) + "</span>" +
+      window.loyFoto(d) + '<span class="dest__zona">' + esc(d.zona) + "</span>" + (d.ejemplo ? '<span class="dest__ej">Ejemplo</span>' : "") +
       '<div class="dest__body"><h3>' + esc(d.nombre) + "</h3><p>" + esc(d.txt) + "</p>" +
       '<span class="dest__cta">Consultar por WhatsApp <span>→</span></span></div></a>';
   }).join("");
@@ -45,13 +53,17 @@
     var t = norm(q.value.trim()), visibles = 0;
     grid.querySelectorAll(".dest").forEach(function (el) {
       var d = D[el.dataset.i];
-      var okT = !t || norm(d.nombre + " " + d.zona + " " + d.txt).indexOf(t) > -1;
-      var okF = filtro === "todos" || d.tags.indexOf(filtro) > -1;
+      var okT = !t || norm(d.nombre + " " + d.zona + " " + d.txt + " " + regName(d.region)).indexOf(t) > -1;
+      var okF = filtro === "todos" || d.region === filtro;
       el.hidden = !(okT && okF);
       if (!el.hidden) { visibles++; el.classList.add("is-in"); }
     });
     empty.hidden = visibles > 0;
   }
+  // Filtros: solo las regiones que tienen al menos una salida cargada
+  chips.innerHTML = '<button class="chip is-on" data-f="todos">Todos</button>' + REG.filter(function (r) {
+    return D.some(function (d) { return d.region === r[0]; });
+  }).map(function (r) { return '<button class="chip" data-f="' + r[0] + '">' + r[1] + "</button>"; }).join("");
   q.addEventListener("input", filtrar);
   chips.addEventListener("click", function (e) {
     var b = e.target.closest(".chip"); if (!b) return;
@@ -148,7 +160,7 @@
       '<a href="#" class="btn btn--wa btn--block" data-wa="Hola Loytravel, quiero hablar con ' + esc(first) + ' para armar un viaje">Hablar con ' + esc(first) + "</a></article>";
   }).join("");
 
-  /* ---------- Test: ¿Qué Brasil es para vos? ---------- */
+  /* ---------- Test: ¿Qué viaje es para vos? ---------- */
   var QZ = [
     { q: "¿Con quién viajás?", ops: [["En pareja", "pareja", "💑"], ["En familia, con chicos", "familia", "👨‍👩‍👧"], ["Con amigos", "amigos", "🎉"], ["Solo/a", "solo", "🎒"]] },
     { q: "¿Qué no puede faltar?", ops: [["Playa y descanso total", "playa", "🏖️"], ["Ciudad, cultura y paseos", "ciudad", "🏛️"], ["Todo incluido, sin pensar en nada", "all", "🍹"], ["Naturaleza y aguas cristalinas", "natural", "🐠"]] },
@@ -162,7 +174,11 @@
     "Porto de Galinhas": { familia: 3, natural: 3, playa: 1, largo: 1 },
     "Maceió": { familia: 2, playa: 2, natural: 2, invierno: 1, largo: 1 },
     "Salvador de Bahía": { ciudad: 3, solo: 1, amigos: 1, invierno: 1, semana: 1 },
-    "Costa do Sauípe": { all: 4, familia: 1, pareja: 1, semana: 1 }
+    "Costa do Sauípe": { all: 4, familia: 1, pareja: 1, semana: 1 },
+    "Punta Cana": { all: 3, playa: 2, pareja: 2, familia: 1, semana: 1 },
+    "Cusco y Machu Picchu": { natural: 3, amigos: 2, solo: 2, ciudad: 1, invierno: 1 },
+    "Europa clásica": { ciudad: 4, pareja: 1, largo: 3, primavera: 1 },
+    "Japón": { ciudad: 3, solo: 2, largo: 3, primavera: 2 }
   };
   var quiz = document.getElementById("quiz"), qi = 0, ans = [];
   function drawQ() {
@@ -182,7 +198,7 @@
     var d = window.LOY_DESTINOS.filter(function (x) { return x.nombre === best; })[0] || window.LOY_DESTINOS[0];
     var msg = "Hola Loytravel! Hice el test de la web y me salió " + d.nombre + ".\n" +
       ans.map(function (a, i) { return "• " + QZ[i].q + " " + a[0]; }).join("\n") + "\n¿Me pasan opciones?";
-    quiz.innerHTML = '<div class="quiz__res"><div class="quiz__resimg"><img src="' + d.img + '" alt=""></div><div class="quiz__restxt">' +
+    quiz.innerHTML = '<div class="quiz__res"><div class="quiz__resimg">' + window.loyFoto(d) + '</div><div class="quiz__restxt">' +
       '<span class="kicker">Tu destino ideal es</span><h3>' + esc(d.nombre) + "</h3><p>" + esc(d.txt) + "</p>" +
       '<div class="quiz__tags">' + ans.map(function (a) { return "<span>" + a[2] + " " + esc(a[0]) + "</span>"; }).join("") + "</div>" +
       '<div class="hero__btns"><a class="btn btn--primary" target="_blank" rel="noopener" href="' + waLink(msg) + '">Quiero mi propuesta para ' + esc(d.nombre) + '</a>' +

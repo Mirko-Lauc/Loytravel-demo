@@ -51,8 +51,8 @@ button{font:inherit;cursor:pointer}
 .card h3{font:700 1rem var(--ui)}
 .field{display:grid;gap:.35rem}
 .field>span{font-weight:700;font-size:.78rem;color:#444}
-.field input[type=text],.field textarea{font:inherit;font-size:.95rem;padding:.7rem .85rem;border:1.5px solid var(--g2);border-radius:10px;background:#fdfcfa;width:100%;resize:vertical;font-family:var(--ui)}
-.field input:focus,.field textarea:focus{outline:0;border-color:var(--naranja);box-shadow:0 0 0 3px rgba(255,130,0,.18)}
+.field input[type=text],.field textarea,.field select{font:inherit;font-size:.95rem;padding:.7rem .85rem;border:1.5px solid var(--g2);border-radius:10px;background:#fdfcfa;width:100%;resize:vertical;font-family:var(--ui)}
+.field input:focus,.field textarea:focus,.field select:focus{outline:0;border-color:var(--naranja);box-shadow:0 0 0 3px rgba(255,130,0,.18)}
 .field small{color:var(--gris);font-size:.75rem}
 .imgbox{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--g1)}
 .imgbox img{width:100%;height:100%;object-fit:cover}
@@ -122,3 +122,5 @@ button{font:inherit;cursor:pointer}
 .thumb button:hover{background:#c0392b}
 .thumbs__add{aspect-ratio:1;border:2px dashed #cfc8bd;border-radius:10px;background:#faf8f5;color:#6b6b72;font:600 .78rem var(--ui);cursor:pointer;display:grid;place-items:center;text-align:center;padding:.4rem}
 .thumbs__add:hover{border-color:var(--naranja);color:var(--negro)}
+
+.imgbox__none{position:absolute;inset:0;display:grid;place-items:center;padding:1rem 1rem 3.5rem;text-align:center;font-size:.85rem;color:#666}

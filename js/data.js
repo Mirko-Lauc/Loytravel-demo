@@ -10,21 +10,21 @@ window.LOY_WA = "5493512265069";
 
 // Textos y fotos generales (editables desde el panel)
 window.LOY_TEXTOS = {
-  "hero.kicker": "Temporada Brasil 2026/27",
-  "hero.t1": "Tu viaje a Brasil,",
+  "hero.kicker": "Viajes nacionales e internacionales",
+  "hero.t1": "Tu próximo viaje,",
   "hero.t2": "armado a tu medida.",
   "hero.lead": "Somos una agencia de Córdoba con años de experiencia y destinos que conocemos en persona. Te asesoramos de principio a fin, y te acompañamos durante todo el viaje.",
   "hero.f1": "img/hero-1.jpg", "hero.p1": "Río de Janeiro · Pan de Azúcar",
   "hero.f2": "img/hero-2.jpg", "hero.p2": "Búzios · Costa do Sol",
   "hero.f3": "img/hero-3.jpg", "hero.p3": "Río de Janeiro · Cristo Redentor",
-  "dest.titulo": "Brasil, como lo soñaste",
+  "dest.titulo": "¿A dónde querés viajar?",
   "dest.sub": "Buscá tu destino y consultanos. Te armamos el paquete con aéreos, hotel y traslados según tus fechas.",
-  "promos.titulo": "Salidas destacadas de noviembre",
+  "promos.titulo": "Salidas destacadas de la temporada",
   "promos.sub": "Cupos limitados. Consultá el precio actualizado por WhatsApp.",
   "nos.titulo": "Una agencia de Córdoba que te conoce por tu nombre",
   "nos.texto": "En Loytravel no vendemos paquetes de catálogo: escuchamos qué viaje querés y lo armamos con vos. Recorrimos en persona los destinos que recomendamos, así que te contamos lo que de verdad conviene.",
   "nos.foto": "img/nosotros.jpg",
-  "banner.titulo": "Brasil te está esperando. Asegurá tu lugar antes de que se llenen los cupos.",
+  "banner.titulo": "Las salidas de la temporada te están esperando. Asegurá tu lugar antes de que se llenen los cupos.",
   "banner.foto": "img/hero-2.jpg",
   "contacto.dir": "Duarte Quirós 3419, Córdoba",
   "contacto.horario": "Lunes a viernes de 10 a 13 y de 14 a 18 h",
@@ -50,24 +50,39 @@ window.LOY_EQUIPO = [
                 { texto: "Nos consiguió buenas cuotas con tarjeta.", autor: "Cliente de ejemplo" }] }
 ];
 
-// Etiquetas: playa · familia · pareja · ciudad · all
+// Región: brasil · latam · caribe · europa · asia · deportes (son los filtros de la web).
+// destacado: tarjeta grande (la salida de la temporada). ejemplo: muestra la etiqueta "Ejemplo".
 window.LOY_DESTINOS = [
-  { nombre: "Río de Janeiro", zona: "Sudeste", img: "img/rio.jpg", tags: ["ciudad", "playa", "pareja"],
+  { region: "brasil", nombre: "Río de Janeiro", zona: "Sudeste", img: "img/rio.jpg", tags: ["ciudad", "playa", "pareja"],
     txt: "Cristo Redentor, Pan de Azúcar y las playas de Copacabana e Ipanema.", destacado: true },
-  { nombre: "Florianópolis", zona: "Sur", img: "img/floripa.jpg", tags: ["playa", "familia"],
+  { region: "brasil", nombre: "Florianópolis", zona: "Sur", img: "img/floripa.jpg", tags: ["playa", "familia"],
     txt: "La isla favorita de los cordobeses: 40 playas para todos los gustos." },
-  { nombre: "Búzios", zona: "Sudeste", img: "img/buzios.jpg", tags: ["playa", "pareja"],
+  { region: "brasil", nombre: "Búzios", zona: "Sudeste", img: "img/buzios.jpg", tags: ["playa", "pareja"],
     txt: "Calas de agua turquesa, la Rua das Pedras y atardeceres únicos." },
-  { nombre: "Porto de Galinhas", zona: "Nordeste", img: "img/porto.jpg", tags: ["playa", "familia", "pareja"],
+  { region: "brasil", nombre: "Porto de Galinhas", zona: "Nordeste", img: "img/porto.jpg", tags: ["playa", "familia", "pareja"],
     txt: "Piscinas naturales de agua cálida, ideales para chicos." },
-  { nombre: "Maceió", zona: "Nordeste", img: "img/maceio.jpg", tags: ["playa", "familia"],
+  { region: "brasil", nombre: "Maceió", zona: "Nordeste", img: "img/maceio.jpg", tags: ["playa", "familia"],
     txt: "Mar verde esmeralda, playas tranquilas y excursiones en jangada." },
-  { nombre: "Salvador de Bahía", zona: "Nordeste", img: "img/salvador.jpg", tags: ["ciudad", "playa"],
+  { region: "brasil", nombre: "Salvador de Bahía", zona: "Nordeste", img: "img/salvador.jpg", tags: ["ciudad", "playa"],
     txt: "El Pelourinho, la música y la cultura bahiana más auténtica." },
-  { nombre: "Costa do Sauípe", zona: "Nordeste", img: "img/resort.jpg", tags: ["all", "familia", "pareja"],
+  { region: "brasil", nombre: "Costa do Sauípe", zona: "Nordeste", img: "img/resort.jpg", tags: ["all", "familia", "pareja"],
     txt: "Resorts all inclusive frente al mar: solo te ocupás de descansar." },
-  { nombre: "Cruceros por Brasil", zona: "Costa brasileña", img: "img/crucero.jpg", tags: ["all", "familia", "pareja"],
-    txt: "Varias ciudades en un solo viaje, con todo incluido a bordo." }
+  { region: "brasil", nombre: "Cruceros por Brasil", zona: "Costa brasileña", img: "img/crucero.jpg", tags: ["all", "familia", "pareja"],
+    txt: "Varias ciudades en un solo viaje, con todo incluido a bordo." },
+  { region: "latam", nombre: "Cusco y Machu Picchu", zona: "Perú", img: "", tags: [], ejemplo: true,
+    txt: "La capital de los incas y una de las maravillas del mundo." },
+  { region: "caribe", nombre: "Punta Cana", zona: "República Dominicana", img: "", tags: [], ejemplo: true,
+    txt: "Playas de arena blanca y resorts all inclusive frente al mar." },
+  { region: "europa", nombre: "Europa clásica", zona: "Madrid · París · Roma", img: "", tags: [], ejemplo: true,
+    txt: "Las ciudades más lindas de Europa en un solo viaje, con coordinador." },
+  { region: "asia", nombre: "Japón", zona: "Tokio · Kioto", img: "", tags: [], ejemplo: true,
+    txt: "Templos, tecnología y una cultura que sorprende en cada esquina." },
+  { region: "deportes", nombre: "Hockey: torneos y giras", zona: "Salidas grupales", img: "", tags: [], ejemplo: true,
+    txt: "Viajes para clubes y colegios, con traslados, alojamiento y coordinador." },
+  { region: "deportes", nombre: "Rugby: giras de clubes", zona: "Salidas grupales", img: "", tags: [], ejemplo: true,
+    txt: "Giras y torneos para equipos completos, con todo organizado." },
+  { region: "deportes", nombre: "Fórmula 1", zona: "Grandes Premios", img: "", tags: [], ejemplo: true,
+    txt: "Viví una carrera en vivo: entradas, aéreo y hotel en un solo paquete." }
 ];
 
 // Promociones del mes (EJEMPLO: reemplazar por las reales)

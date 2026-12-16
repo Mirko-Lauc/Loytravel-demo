@@ -29,8 +29,13 @@
     return '<label class="field"><span>' + label + "</span>" + tag + ' data-path="' + path + '"' + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") +
       (opts.area ? ">" + esc(val) + "</textarea>" : ' value="' + esc(val) + '">') + (opts.help ? "<small>" + opts.help + "</small>" : "") + "</label>";
   }
+  function fSel(path, label, val, ops) {
+    return '<label class="field"><span>' + label + '</span><select data-path="' + path + '">' + ops.map(function (o) {
+      return '<option value="' + o[0] + '"' + (o[0] === val ? " selected" : "") + ">" + o[1] + "</option>";
+    }).join("") + "</select></label>";
+  }
   function fImg(path, label, val) {
-    return '<div class="field field--img"><span>' + label + '</span><div class="imgbox"><img src="' + esc(val) + '" alt=""><button type="button" class="btn btn--sm btn--dark" data-img="' + path + '">📷 Cambiar foto</button></div></div>';
+    return '<div class="field field--img"><span>' + label + '</span><div class="imgbox"><img src="' + esc(val) + '" alt=""' + (val ? "" : " hidden") + '>' + (val ? "" : '<span class="imgbox__none">Sin foto: se ve un fondo de color</span>') + '<button type="button" class="btn btn--sm btn--dark" data-img="' + path + '">📷 Cambiar foto</button></div></div>';
   }
   function get(path) { return path.split(".").reduce(function (o, k) { return o == null ? o : o[k]; }, C); }
   function set(path, v) {
@@ -66,7 +71,7 @@
           fText(tp("hero.lead"), "Texto de presentación", t["hero.lead"], { area: true })) +
         card("Fotos de la portada", '<p class="muted">Pasan una tras otra con movimiento. Usá fotos horizontales y de buena calidad.</p><div class="row3">' +
           [1, 2, 3].map(function (i) { return '<div>' + fImg(tp("hero.f" + i), "Foto " + i, t["hero.f" + i]) + fText(tp("hero.p" + i), "Lugar de la foto", t["hero.p" + i]) + "</div>"; }).join("") + "</div>") +
-        card("Banner “Brasil te está esperando”", fText(tp("banner.titulo"), "Frase", t["banner.titulo"], { area: true, rows: 2 }) + fImg(tp("banner.foto"), "Foto de fondo", t["banner.foto"])) +
+        card("Banner de la temporada", fText(tp("banner.titulo"), "Frase", t["banner.titulo"], { area: true, rows: 2 }) + fImg(tp("banner.foto"), "Foto de fondo", t["banner.foto"])) +
         card("Títulos de secciones", fText(tp("dest.titulo"), "Título de Destinos", t["dest.titulo"]) + fText(tp("dest.sub"), "Bajada de Destinos", t["dest.sub"], { area: true, rows: 2 }) +
           fText(tp("promos.titulo"), "Título de Promociones", t["promos.titulo"]) + fText(tp("promos.sub"), "Bajada de Promociones", t["promos.sub"]));
     },
@@ -76,11 +81,10 @@
         return '<div class="item__grid"><div>' + fImg(p + "img", "Foto", d.img) + "</div><div>" +
           '<div class="row2">' + fText(p + "nombre", "Nombre", d.nombre) + fText(p + "zona", "Zona", d.zona) + "</div>" +
           fText(p + "txt", "Descripción corta", d.txt, { area: true, rows: 2 }) +
-          '<div class="field"><span>Aparece en los filtros</span><div class="checks">' +
-          [["playa", "Playa"], ["familia", "En familia"], ["pareja", "Luna de miel"], ["ciudad", "Ciudad y cultura"], ["all", "All inclusive"]].map(function (t) {
-            return '<label><input type="checkbox" data-tag="' + i + '" value="' + t[0] + '"' + (d.tags.indexOf(t[0]) > -1 ? " checked" : "") + ">" + t[1] + "</label>";
-          }).join("") + '</div></div><label class="switch"><input type="checkbox" data-big="' + i + '"' + (d.destacado ? " checked" : "") + '><span></span>Destino destacado (tarjeta grande)</label></div></div>';
-      }, { nombre: "Nuevo destino", zona: "Brasil", img: "img/maceio.jpg", tags: ["playa"], txt: "Contá en una línea por qué conviene este destino." });
+          fSel(p + "region", "Región (es el filtro de la web)", d.region, [["brasil", "Brasil"], ["latam", "Latinoamérica"], ["caribe", "Caribe"], ["europa", "Europa"], ["asia", "Asia"], ["deportes", "Deportes"]]) +
+          '<label class="switch"><input type="checkbox" data-dej="' + i + '"' + (d.ejemplo ? " checked" : "") + '><span></span>Mostrar la etiqueta “Ejemplo”</label>' +
+          '<label class="switch"><input type="checkbox" data-big="' + i + '"' + (d.destacado ? " checked" : "") + '><span></span>Destacado de la temporada (tarjeta grande)</label></div></div>';
+      }, { region: "europa", nombre: "Nuevo destino", zona: "País o ciudades", img: "", tags: [], txt: "Contá en una línea por qué conviene este destino." });
     },
     promos: function () {
       return list("PROMOS", "promoción", function (d, i) {
@@ -184,6 +188,7 @@
     }
     if (el.dataset.ej != null) { C.EQUIPO[el.dataset.ej].ejemplo = el.checked; mark(); }
     if (el.dataset.big != null) { C.DESTINOS[el.dataset.big].destacado = el.checked; mark(); }
+    if (el.dataset.dej != null) { C.DESTINOS[el.dataset.dej].ejemplo = el.checked; mark(); }
   });
 
   var imgTarget = null;
@@ -211,7 +216,7 @@
         cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
         var url = cv.toDataURL("image/jpeg", 0.72);
         setP(imgTarget.dataset.img, url);
-        imgTarget.parentNode.querySelector("img").src = url;
+        var pi = imgTarget.parentNode.querySelector("img"); pi.src = url; pi.hidden = false; var pn = imgTarget.parentNode.querySelector(".imgbox__none"); if (pn) pn.remove();
         say("Foto cargada. Tocá Guardar cambios.");
       };
       img.src = rd.result;

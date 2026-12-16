@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loytravel · Agencia de viajes en Córdoba</title>
-<meta name="description" content="Loytravel, agencia de viajes en Córdoba. Viajes a Brasil y a medida, con atención personalizada. Legajo 13782. Cotizá tu viaje por WhatsApp.">
+<meta name="description" content="Loytravel, agencia de viajes en Córdoba. Viajes a Brasil, Latinoamérica, Caribe, Europa, Asia y salidas deportivas, con atención personalizada. Legajo 13782. Cotizá tu viaje por WhatsApp.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,12 +60,12 @@
   </div>
   <div class="hero__shade"></div>
   <div class="wrap hero__in">
-    <p class="kicker reveal" data-k="hero.kicker">Temporada Brasil 2026/27</p>
-    <h1 class="hero__title"><span class="line"><span data-k="hero.t1">Tu viaje a Brasil,</span></span><span class="line"><span class="accent" data-k="hero.t2">armado a tu medida.</span></span></h1>
+    <p class="kicker reveal" data-k="hero.kicker">Viajes nacionales e internacionales</p>
+    <h1 class="hero__title"><span class="line"><span data-k="hero.t1">Tu próximo viaje,</span></span><span class="line"><span class="accent" data-k="hero.t2">armado a tu medida.</span></span></h1>
     <p class="hero__lead reveal" data-k="hero.lead">Somos una agencia de Córdoba con años de experiencia y destinos que conocemos en persona. Te asesoramos de principio a fin, y te acompañamos durante todo el viaje.</p>
     <div class="hero__btns reveal">
       <a href="#solicitatuviaje" class="btn btn--primary">Solicitá tu viaje</a>
-      <a href="#" class="btn btn--ghost" data-wa="Hola Loytravel, quiero info para viajar a Brasil">Consultar por WhatsApp</a>
+      <a href="#" class="btn btn--ghost" data-wa="Hola Loytravel, quiero info para armar un viaje">Consultar por WhatsApp</a>
     </div>
     <ul class="hero__trust reveal">
       <li><b>Legajo 13782</b><span>Agencia habilitada</span></li>
@@ -82,8 +82,8 @@
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track">
-    <span>Río de Janeiro</span><i>✦</i><span>Florianópolis</span><i>✦</i><span>Búzios</span><i>✦</i><span>Porto de Galinhas</span><i>✦</i><span>Maceió</span><i>✦</i><span>Salvador de Bahía</span><i>✦</i><span>Costa do Sauípe</span><i>✦</i><span>Cruceros</span><i>✦</i>
-    <span>Río de Janeiro</span><i>✦</i><span>Florianópolis</span><i>✦</i><span>Búzios</span><i>✦</i><span>Porto de Galinhas</span><i>✦</i><span>Maceió</span><i>✦</i><span>Salvador de Bahía</span><i>✦</i><span>Costa do Sauípe</span><i>✦</i><span>Cruceros</span><i>✦</i>
+    <span>Brasil</span><i>✦</i><span>Perú</span><i>✦</i><span>Caribe</span><i>✦</i><span>Europa</span><i>✦</i><span>Asia</span><i>✦</i><span>Hockey</span><i>✦</i><span>Rugby</span><i>✦</i><span>Fórmula 1</span><i>✦</i><span>Cruceros</span><i>✦</i>
+    <span>Brasil</span><i>✦</i><span>Perú</span><i>✦</i><span>Caribe</span><i>✦</i><span>Europa</span><i>✦</i><span>Asia</span><i>✦</i><span>Hockey</span><i>✦</i><span>Rugby</span><i>✦</i><span>Fórmula 1</span><i>✦</i><span>Cruceros</span><i>✦</i>
   </div>
 </div>
 
@@ -92,23 +92,16 @@
   <div class="wrap">
     <div class="sec__head reveal">
       <p class="kicker">Destinos</p>
-      <h2 data-k="dest.titulo">Brasil, como lo soñaste</h2>
+      <h2 data-k="dest.titulo">¿A dónde querés viajar?</h2>
       <p data-k="dest.sub">Buscá tu destino y consultanos. Te armamos el paquete con aéreos, hotel y traslados según tus fechas.</p>
     </div>
 
     <div class="search reveal" role="search">
       <label class="search__box">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <input type="search" id="q" placeholder="Buscá un destino: Río, Florianópolis, Búzios…" autocomplete="off">
+        <input type="search" id="q" placeholder="Buscá un destino: Río, Cusco, Punta Cana, Europa…" autocomplete="off">
       </label>
-      <div class="chips" id="chips">
-        <button class="chip is-on" data-f="todos">Todos</button>
-        <button class="chip" data-f="playa">Playa</button>
-        <button class="chip" data-f="familia">En familia</button>
-        <button class="chip" data-f="pareja">Luna de miel</button>
-        <button class="chip" data-f="ciudad">Ciudad y cultura</button>
-        <button class="chip" data-f="all">All inclusive</button>
-      </div>
+      <div class="chips" id="chips" aria-label="Regiones"></div>
     </div>
 
     <div class="grid-dest" id="gridDest"></div>
@@ -121,7 +114,7 @@
   <div class="wrap">
     <div class="sec__head sec__head--center reveal">
       <p class="kicker">Test de 1 minuto</p>
-      <h2>¿Qué Brasil es para vos?</h2>
+      <h2>¿Qué viaje es para vos?</h2>
       <p>Respondé 4 preguntas y te recomendamos el destino ideal. Después te armamos la propuesta por WhatsApp.</p>
     </div>
     <div class="quiz reveal" id="quiz" aria-live="polite"></div>
@@ -200,7 +193,7 @@
   <div class="wrap">
     <div class="sec__head reveal">
       <p class="kicker">Promociones del mes</p>
-      <h2 data-k="promos.titulo">Salidas destacadas de noviembre</h2>
+      <h2 data-k="promos.titulo">Salidas destacadas de la temporada</h2>
       <p data-k="promos.sub">Cupos limitados. Consultá el precio actualizado por WhatsApp.</p>
     </div>
     <div class="grid-promo" id="gridPromo"></div>
@@ -227,11 +220,11 @@
 </section>
 
 <!-- BANNER PARALLAX -->
-<section class="banner" aria-label="Brasil te espera">
+<section class="banner" aria-label="Salidas de la temporada">
   <div class="banner__bg" data-k-bg="banner.foto" style="background-image:url(img/hero-2.jpg)"></div>
   <div class="wrap banner__in reveal">
     <p class="kicker">Temporada de verano</p>
-    <h2 data-k="banner.titulo">Brasil te está esperando. Asegurá tu lugar antes de que se llenen los cupos.</h2>
+    <h2 data-k="banner.titulo">Las salidas de la temporada te están esperando. Asegurá tu lugar antes de que se llenen los cupos.</h2>
     <a href="#solicitatuviaje" class="btn btn--primary">Quiero cotizar mi viaje</a>
   </div>
 </section>
@@ -256,7 +249,7 @@
   <div class="wrap">
     <div class="sec__head reveal">
       <p class="kicker">Galería</p>
-      <h2>Postales de Brasil</h2>
+      <h2>Postales de nuestros viajes</h2>
     </div>
   </div>
   <div class="gallery" id="gallery">
@@ -297,7 +290,7 @@
       <p class="kicker">Preguntas frecuentes</p>
       <h2>Antes de viajar</h2>
       <div class="faq">
-        <details><summary>¿Qué documentación necesito para viajar a Brasil?</summary><p>Los argentinos pueden ingresar con DNI vigente (tarjeta) o pasaporte. Los menores necesitan además la documentación de autorización si no viajan con ambos padres. Te lo confirmamos según tu caso.</p></details>
+        <details><summary>¿Qué documentación necesito para viajar?</summary><p>Depende del destino. Para Brasil y la mayoría de los países de Sudamérica alcanza con el DNI vigente (tarjeta). Para el resto del mundo necesitás pasaporte y, según el país, visa. Los menores necesitan además la autorización si no viajan con ambos padres. Te lo confirmamos según tu caso.</p></details>
         <details><summary>¿Por qué no publican precios?</summary><p>Los precios cambian según la fecha, la cantidad de noches y el cupo aéreo. Preferimos cotizarte el precio real del día por WhatsApp, sin sorpresas.</p></details>
         <details><summary>¿Puedo pagar en cuotas?</summary><p>Sí, con tarjeta de crédito. También aceptamos efectivo, transferencia y dólares.</p></details>
         <details><summary>¿Incluyen asistencia al viajero?</summary><p>Te recomendamos y cotizamos la asistencia al viajero adecuada para tu destino y tu edad.</p></details>
