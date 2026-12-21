@@ -35,7 +35,7 @@
     }).join("") + "</select></label>";
   }
   function fImg(path, label, val) {
-    return '<div class="field field--img"><span>' + label + '</span><div class="imgbox"><img src="' + esc(val) + '" alt=""' + (val ? "" : " hidden") + '>' + (val ? "" : '<span class="imgbox__none">Sin foto: se ve un fondo de color</span>') + '<button type="button" class="btn btn--sm btn--dark" data-img="' + path + '">📷 Cambiar foto</button></div></div>';
+    return '<div class="field field--img"><span>' + label + '</span><div class="imgbox"><img src="' + esc(val) + '" alt=""' + (val ? "" : " hidden") + '>' + (val ? "" : '<span class="imgbox__none">Sin foto: se ve un dibujo de la región</span>') + '<button type="button" class="btn btn--sm btn--dark" data-img="' + path + '">📷 Cambiar foto</button></div></div>';
   }
   function get(path) { return path.split(".").reduce(function (o, k) { return o == null ? o : o[k]; }, C); }
   function set(path, v) {
@@ -72,8 +72,8 @@
         card("Fotos de la portada", '<p class="muted">Pasan una tras otra con movimiento. Usá fotos horizontales y de buena calidad.</p><div class="row3">' +
           [1, 2, 3].map(function (i) { return '<div>' + fImg(tp("hero.f" + i), "Foto " + i, t["hero.f" + i]) + fText(tp("hero.p" + i), "Lugar de la foto", t["hero.p" + i]) + "</div>"; }).join("") + "</div>") +
         card("Banner de la temporada", fText(tp("banner.titulo"), "Frase", t["banner.titulo"], { area: true, rows: 2 }) + fImg(tp("banner.foto"), "Foto de fondo", t["banner.foto"])) +
-        card("Sección “Salidas grupales para clubes”", fText(tp("clubes.kicker"), "Texto chico de arriba", t["clubes.kicker"]) + fText(tp("clubes.titulo"), "Título", t["clubes.titulo"]) +
-          fText(tp("clubes.sub"), "Bajada", t["clubes.sub"], { area: true, rows: 3, help: "Las salidas de esta sección se cargan en Destinos, eligiendo la región “Salida para clubes”." })) +
+        card("Sección “Viajes para clubes”", fText(tp("clubes.kicker"), "Texto chico de arriba", t["clubes.kicker"]) + fText(tp("clubes.titulo"), "Título", t["clubes.titulo"]) +
+          fText(tp("clubes.sub"), "Bajada", t["clubes.sub"], { area: true, rows: 3, help: "Las tarjetas de esta sección se cargan en Destinos, eligiendo la región “Viaje para clubes”." })) +
         card("Títulos de secciones", fText(tp("dest.titulo"), "Título de Destinos", t["dest.titulo"]) + fText(tp("dest.sub"), "Bajada de Destinos", t["dest.sub"], { area: true, rows: 2 }) +
           fText(tp("promos.titulo"), "Título de Promociones", t["promos.titulo"]) + fText(tp("promos.sub"), "Bajada de Promociones", t["promos.sub"]));
     },
@@ -83,10 +83,10 @@
         return '<div class="item__grid"><div>' + fImg(p + "img", "Foto", d.img) + "</div><div>" +
           '<div class="row2">' + fText(p + "nombre", "Nombre", d.nombre) + fText(p + "zona", "Zona", d.zona) + "</div>" +
           fText(p + "txt", "Descripción corta", d.txt, { area: true, rows: 2 }) +
-          fSel(p + "region", "Región (es el filtro de la web)", d.region, [["brasil", "Brasil"], ["latam", "Latinoamérica"], ["caribe", "Caribe"], ["europa", "Europa"], ["asia", "Asia"], ["eventos", "Eventos (Fórmula 1, recitales…)"], ["deportes", "Salida para clubes (va en la sección Clubes)"]]) +
+          fSel(p + "region", "Región (es el filtro de la web)", d.region, [["nacionales", "Nacionales (Argentina)"], ["brasil", "Brasil"], ["caribe", "Caribe"], ["latam", "Latinoamérica"], ["eeuu", "Estados Unidos"], ["europa", "Europa"], ["asia", "Asia"], ["cruceros", "Cruceros"], ["mundo", "África y Oceanía"], ["eventos", "Eventos (Fórmula 1, recitales…)"], ["deportes", "Viaje para clubes (va en la sección Clubes)"]]) +
           '<label class="switch"><input type="checkbox" data-dej="' + i + '"' + (d.ejemplo ? " checked" : "") + '><span></span>Mostrar la etiqueta “Ejemplo”</label>' +
           '<label class="switch"><input type="checkbox" data-big="' + i + '"' + (d.destacado ? " checked" : "") + '><span></span>Destacado de la temporada (tarjeta grande)</label></div></div>';
-      }, { region: "europa", nombre: "Nuevo destino", zona: "País o ciudades", img: "", tags: [], txt: "Contá en una línea por qué conviene este destino." });
+      }, { region: "nacionales", nombre: "Nuevo destino", zona: "País o ciudades", img: "", tags: [], txt: "Contá en una línea por qué conviene este destino." });
     },
     promos: function () {
       return list("PROMOS", "promoción", function (d, i) {
@@ -98,7 +98,8 @@
     },
     portal: function () {
       var t = C.textos;
-      return card("Textos de la sección", fText(tp("portal.titulo"), "Título", t["portal.titulo"]) + fText(tp("portal.sub"), "Bajada", t["portal.sub"], { area: true, rows: 2 })) +
+      return card("Portal digital en la web", fSel(tp("portal.ver"), "¿Mostrar esta sección?", t["portal.ver"] === "no" ? "no" : "si", [["si", "Sí, mostrarla"], ["no", "No, dejarla oculta"]])) +
+        card("Textos de la sección", fText(tp("portal.titulo"), "Título", t["portal.titulo"]) + fText(tp("portal.sub"), "Bajada", t["portal.sub"], { area: true, rows: 2 })) +
         '<p class="muted note">Cada tarjeta abre una galería con sus fotos y videos. Los videos se suben a YouTube y acá se pega el link.</p>' +
         list("PORTAL", "destino", function (d, i) {
           var p = "PORTAL." + i + ".";
@@ -114,7 +115,7 @@
         }, { titulo: "Nuevo destino", sub: "", img: "img/porto.jpg", fotos: [], videos: [], ejemplo: false });
     },
     opiniones: function () {
-      return '<p class="muted note">Cargá solo opiniones reales, con permiso del viajero. Mientras no haya ninguna, la web muestra los espacios de ejemplo.</p>' +
+      return '<p class="muted note">Cargá solo opiniones reales, con permiso del viajero. Mientras no haya ninguna, la sección no se ve en la web.</p>' +
         list("OPINIONES", "opinión", function (d, i) {
           var p = "OPINIONES." + i + ".";
           return fText(p + "texto", "Opinión", d.texto, { area: true, rows: 3 }) + '<div class="row2">' + fText(p + "nombre", "Nombre", d.nombre) + fText(p + "destino", "Destino", d.destino) + "</div>";

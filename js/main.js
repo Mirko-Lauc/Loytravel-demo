@@ -30,16 +30,43 @@
   var grid = document.getElementById("gridDest");
   var list = document.getElementById("listDest");
   var D = window.LOY_DESTINOS;
-  var REG = [["brasil", "Brasil"], ["latam", "Latinoamérica"], ["caribe", "Caribe"], ["europa", "Europa"], ["asia", "Asia"], ["eventos", "Eventos"], ["deportes", "Clubes"]];
+  var REG = [["nacionales", "Nacionales"], ["brasil", "Brasil"], ["caribe", "Caribe"], ["latam", "Latinoamérica"], ["eeuu", "Estados Unidos"], ["europa", "Europa"], ["asia", "Asia"], ["cruceros", "Cruceros"], ["mundo", "África y Oceanía"], ["eventos", "Eventos"], ["deportes", "Clubes"]];
   var regName = function (r) { for (var k = 0; k < REG.length; k++) if (REG[k][0] === r) return REG[k][1]; return ""; };
   D.forEach(function (d) { if (!regName(d.region)) d.region = "brasil"; });
+  // Dibujo de cada región: se ve cuando la salida todavía no tiene foto
+  var PALM = '<path d="M296 250c4-50 2-84-10-118" fill="none" stroke="#0004" stroke-width="9" stroke-linecap="round"/><path d="M286 132c-26-24-56-20-72 2 26-8 48-8 72-2Zm0 0c-10-32-38-46-64-38 28 6 46 18 64 38Zm0 0c6-34 34-50 62-42-28 6-46 20-62 42Zm0 0c26-20 56-14 70 10-24-10-46-12-70-10Z" fill="#0005"/>';
+  var SEA = '<path class="sc-mov" d="M-40 196q30-14 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0V320H-40Z" fill="#fff3"/><path d="M-40 222q30-12 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0V320H-40Z" fill="#fff3"/>';
+  var SCENES = {
+    nacionales: '<path d="M-10 230 70 110l46 62 66-104 78 116 50-60 100 106v90H-10Z" fill="#0003"/><path d="m182 68-26 41 18-6 12 12 14-10 14 11ZM70 110l-17 26 14-5 12 9 8-8Z" fill="#fffb"/><path d="M-10 226h420v90H-10Z" fill="#fff3"/><path class="sc-mov" d="M30 244h90M170 256h120M80 272h60" stroke="#fff6" stroke-width="4" stroke-linecap="round"/>',
+    brasil: SEA + PALM, caribe: SEA + PALM,
+    latam: '<path d="M-10 240 90 130l50 50 70-126 60 104 40-34 100 116v80H-10Z" fill="#0003"/><path d="M60 250v-18h34v-18h34v-18h34v-18h76v18h34v18h34v18h34v18Z" fill="#fff4"/>',
+    eeuu: '<path d="M20 260V150h40v-40h34v64h22V72h16l8-34 8 34h16v80h24v-54h44v78h22v-48h42v88h50v44Z" fill="#0004"/><path d="M72 128v90M150 92v120M222 116v90M290 150v70" stroke="#fff7" stroke-width="5" stroke-dasharray="5 11"/>',
+    europa: '<path d="M10 260v-70h50v-24q26-44 52 0v24h36v70Z" fill="#0004"/><path d="M86 122v-20" stroke="#0005" stroke-width="4"/><path d="M196 260c22-54 30-110 34-196h8c4 86 12 142 34 196h-22q-16-34-32 0Z" fill="#fff5"/><path d="M210 196h48M220 146h28" stroke="#fff8" stroke-width="5"/><path d="M290 260v-82h84v82Zm-6-82h96l-48-30Z" fill="#0004"/>',
+    asia: '<path d="m-10 250 110-130 26 24 24-20 110 126Z" fill="#fff3"/><path d="m100 120-24 28 18-4 12 10 20-10Z" fill="#fffb"/><path d="M246 260v-34h84v34Zm-22-34q30-6 40-26h48q10 20 40 26Zm34-26v-22h60v22Zm-18-22q24-6 34-24h28q10 18 34 24Zm34-24v-18h28v18Zm-14-18q20-6 28-28 8 22 28 28Z" fill="#0005"/>',
+    cruceros: SEA + '<g class="sc-bob"><path d="M90 196h230l-30 44H120Z" fill="#fffc"/><path d="M130 196v-26h150v26Zm20-26v-24h104v24Zm64-24v-26h24v26Z" fill="#fff9"/><path d="M142 183h126" stroke="#0005" stroke-width="6" stroke-dasharray="8 9"/></g>',
+    mundo: '<path d="M-10 240q110-60 210-14t210-20v110H-10Z" fill="#0003"/><path d="M272 224c2-34-2-52 0-76M272 178l30-26M272 186l-28-28" stroke="#0006" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M200 154q72-56 146 0Z" fill="#0005"/>',
+    eventos: '<g class="sc-luz"><path d="M80 40 10 260h110ZM200 30l-50 230h100ZM320 40l-40 220h110Z" fill="#fff2"/></g><path d="M-10 260q10-20 24-8 6-26 28-10 10-24 30-4 12-22 32 0 10-26 32-4 12-22 32 2 12-26 32-2 12-24 32 0 12-24 32 2 12-22 32-2 12-24 32 2 12-20 32 0 12-18 40 6v60H-10Z" fill="#0006"/>',
+    deportes: '<path d="M-10 214h420v110H-10Z" fill="#fff2"/><path d="M140 190V36M260 190V36M140 112h120" stroke="#fffb" stroke-width="8" stroke-linecap="round"/><g class="sc-bola"><ellipse cx="200" cy="72" rx="25" ry="16" transform="rotate(-28 200 72)" fill="#fff"/><path d="m190 77 20-11" stroke="#222" stroke-width="3"/></g>'
+  };
+  // Algunos destinos tienen su propio dibujo, según el nombre
+  var VARIANTES = [
+    [/catarata|iguaz/i, "linear-gradient(180deg,#7cc4e8,#3f9e6e 55%,#1f6b4c)", '<path d="M-10 120h130v180H-10ZM290 104h120v196H290Z" fill="#0f4d36"/><path d="M-10 120q20-20 40-6 20-20 44-4 24-16 46 10v14H-10ZM290 104q24-22 44-4 22-16 40 0 20-14 36 4v14H290Z" fill="#2f8a5d"/><path d="M104 128q24-16 48 0t48 0 48 0 56 0V290H104Z" fill="#e3f4fb"/><path d="M152 128q8 80-4 160M200 130q-6 80 4 160M248 128q8 80-2 160" stroke="#2f7f8f" stroke-opacity=".45" stroke-width="10" fill="none"/><path class="sc-agua" d="M122 134v156M137 130v160M170 126v164M184 130v160M216 134v156M232 130v160M264 126v164M282 130v160" stroke="#9fd3ea" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 14" fill="none"/><path class="sc-mov" d="M80 262q20-26 44-12 16-24 44-10 22-22 48-4 26-20 48 2 28-14 44 12 26-4 32 26H70Z" fill="#fffb"/>'],
+    [/salta|jujuy|norte|humahuaca/i, "linear-gradient(180deg,#5fb4e6,#f7d9a8 75%)", '<path d="M-10 170 80 96l70 50 80-64 80 56 100-40v220H-10Z" fill="#8c3b2a"/><path d="M-10 196 80 128l70 46 80-60 80 54 100-38v190H-10Z" fill="#c9613a"/><path d="M-10 222 80 160l70 42 80-56 80 52 100-36v160H-10Z" fill="#e59a4f"/><path d="M-10 248 80 192l70 38 80-52 80 50 100-34v130H-10Z" fill="#7f9a6a"/>'],
+    [/mendoza|cuyo/i, "linear-gradient(180deg,#f08a5d,#f9d29d 70%)", '<path d="M-10 200 70 110l50 50 74-92 70 92 50-46 96 86v110H-10Z" fill="#6b4a6e"/><path d="m194 68-28 35 16-4 14 11 12-9 14 2Z" fill="#fffc"/><path d="M-10 200h420v110H-10Z" fill="#4d7a3a"/><path d="M190 200-60 320M196 200 60 320M200 200 160 320M204 200l56 120M210 200l130 120M216 200l250 120" stroke="#2f5426" stroke-width="9"/>'],
+    [/torneo|encuentro|hockey/i, "", '<path d="M-10 190h420v130H-10Z" fill="#fff2"/><path d="M150 52 236 158q14 20 32 6" fill="none" stroke="#fffd" stroke-width="13" stroke-linecap="round"/><path d="M250 52 164 158q-14 20-32 6" fill="none" stroke="#FFB05C" stroke-width="13" stroke-linecap="round"/><g class="sc-bola"><circle cx="200" cy="66" r="13" fill="#fff"/></g>'],
+    [/gira/i, "", '<path d="M-10 176h420" stroke="#fff5" stroke-width="5" stroke-dasharray="26 18"/><g class="sc-bob"><rect x="110" y="72" width="190" height="84" rx="14" fill="#fffd"/><path d="M124 86h36v30h-36Zm44 0h36v30h-36Zm44 0h36v30h-36Zm44 0h34v44h-34Z" fill="#33373d"/><path d="M110 134h146" stroke="#FF8200" stroke-width="7"/><circle cx="148" cy="158" r="15" fill="#17181b" stroke="#fff" stroke-width="5"/><circle cx="262" cy="158" r="15" fill="#17181b" stroke="#fff" stroke-width="5"/></g>']
+  ];
   window.loyFoto = function (d) {
-    var r = regName(d.region) ? d.region : "brasil";
+    var r = regName(d.region) ? d.region : "brasil", dib = SCENES[r], fondo = "";
+    if (r === "nacionales" || r === "deportes") VARIANTES.some(function (v) {
+      if (!v[0].test(d.nombre) || (r === "deportes") !== !v[1]) return false;
+      dib = v[2]; fondo = v[1]; return true;
+    });
     return d.img ? '<img src="' + d.img + '" alt="' + esc(d.nombre) + '" loading="lazy">'
-      : '<div class="dest__ph dest__ph--' + r + '" aria-hidden="true"><span>' + esc(regName(r)) + "</span></div>";
+      : '<div class="dest__ph dest__ph--' + r + '"' + (fondo ? ' style="background:' + fondo + '"' : "") + ' aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">' + (r === "deportes" || r === "eventos" ? "" : '<circle cx="140" cy="92" r="22" fill="#fff5"/>') + dib + "</svg></div>";
   };
   function destCard(d, i) {
-    return '<a href="#" class="dest reveal' + (d.destacado ? " dest--big" : "") + '" data-i="' + i + '" data-wa="Hola Loytravel, quiero consultar por un viaje a ' + esc(d.nombre) + '">' +
+    return '<a href="#" class="dest reveal' + (d.destacado ? " dest--big" : "") + '" data-i="' + i + '" data-wa="Hola Loytravel, ' + (d.region === "deportes" ? "quiero consultar para nuestro club por: " : d.region === "eventos" || d.region === "cruceros" ? "quiero consultar por: " : "quiero consultar por un viaje a ") + esc(d.nombre) + '">' +
       window.loyFoto(d) + '<span class="dest__zona">' + esc(d.zona) + "</span>" + (d.ejemplo ? '<span class="dest__ej">Ejemplo</span>' : "") +
       '<div class="dest__body"><h3>' + esc(d.nombre) + "</h3><p>" + esc(d.txt) + "</p>" +
       '<span class="dest__cta">Consultar por WhatsApp <span>→</span></span></div></a>';
@@ -51,17 +78,23 @@
   list.innerHTML = D.map(function (d) { return '<option value="' + esc(d.nombre) + '">'; }).join("");
 
   var q = document.getElementById("q"), chips = document.getElementById("chips"), empty = document.getElementById("empty");
-  var filtro = "todos";
+  var filtro = "todos", TOPE = 13, abierto = false, verMas = document.getElementById("verMas");
   var norm = function (s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
-  function filtrar() {
-    var t = norm(q.value.trim()), visibles = 0;
+  function filtrar(e) {
+    var t = norm(q.value.trim()), visibles = 0, n = 0, corta = filtro === "todos" && !t && !abierto;
     grid.querySelectorAll(".dest").forEach(function (el) {
       var d = D[el.dataset.i];
       var okT = !t || norm(d.nombre + " " + d.zona + " " + d.txt + " " + regName(d.region)).indexOf(t) > -1;
       var okF = filtro === "todos" || d.region === filtro;
-      el.hidden = !(okT && okF);
-      if (!el.hidden) { visibles++; el.classList.add("is-in"); }
+      var ok = okT && okF; if (ok) n++;
+      el.hidden = !ok || (corta && n > TOPE);
+      el.classList.remove("is-filtro");
+      if (!el.hidden) {
+        if (e) { el.classList.add("is-in"); void el.offsetWidth; el.style.animationDelay = Math.min(visibles, 10) * 45 + "ms"; el.classList.add("is-filtro"); }
+        visibles++;
+      }
     });
+    verMas.hidden = !(corta && n > TOPE);
     empty.hidden = visibles > 0;
   }
   // Filtros: solo las regiones que tienen al menos una salida cargada
@@ -70,10 +103,12 @@
   }).map(function (r) { return '<button class="chip" data-f="' + r[0] + '">' + r[1] + "</button>"; }).join("") +
     '<a class="chip chip--link" href="#clubes">Clubes →</a>';
   q.addEventListener("input", filtrar);
+  verMas.addEventListener("click", function (e) { abierto = true; filtrar(e); });
+  filtrar();
   chips.addEventListener("click", function (e) {
     var b = e.target.closest(".chip"); if (!b || b.tagName === "A") return;
     chips.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("is-on", c === b); });
-    filtro = b.dataset.f; filtrar();
+    filtro = b.dataset.f; filtrar(e);
   });
 
   /* ---------- Promos ---------- */
@@ -92,7 +127,10 @@
     });
   }
 
-  /* ---------- Portal digital ---------- */
+  /* ---------- Portal digital (se muestra u oculta desde el panel) ---------- */
+  var verPortal = T["portal.ver"] !== "no";
+  document.getElementById("portal").hidden = !verPortal;
+  document.getElementById("navPortal").hidden = !verPortal;
   var P = window.LOY_PORTAL || [];
   var ytOk = function (id) { return /^[\w-]{11}$/.test(id); };
   document.getElementById("gridPortal").innerHTML = P.map(function (p, i) {
@@ -146,6 +184,7 @@
 
   /* ---------- Opiniones reales (si las cargaron en el panel) ---------- */
   if (window.LOY_OPINIONES.length) {
+    document.getElementById("opiniones").hidden = false;
     document.getElementById("gridOp").innerHTML = window.LOY_OPINIONES.map(function (o) {
       return '<blockquote class="op op--real reveal"><p>"' + esc(o.texto) + '"</p><footer>' + esc(o.nombre) + (o.destino ? " · " + esc(o.destino) : "") + "</footer></blockquote>";
     }).join("");
@@ -180,6 +219,11 @@
     "Maceió": { familia: 2, playa: 2, natural: 2, invierno: 1, largo: 1 },
     "Salvador de Bahía": { ciudad: 3, solo: 1, amigos: 1, invierno: 1, semana: 1 },
     "Costa do Sauípe": { all: 4, familia: 1, pareja: 1, semana: 1 },
+    "Cataratas del Iguazú": { natural: 4, familia: 2, corto: 2, invierno: 1 },
+    "Bariloche": { natural: 2, amigos: 2, familia: 1, invierno: 3, corto: 1, semana: 1 },
+    "Salta y Jujuy": { ciudad: 2, solo: 2, natural: 1, corto: 2, invierno: 1, primavera: 1 },
+    "Miami y Orlando": { familia: 3, ciudad: 2, amigos: 1, largo: 2 },
+    "Cancún y Riviera Maya": { all: 3, playa: 2, pareja: 1, amigos: 2, natural: 1, semana: 1 },
     "Punta Cana": { all: 3, playa: 2, pareja: 2, familia: 1, semana: 1 },
     "Cusco y Machu Picchu": { natural: 3, amigos: 2, solo: 2, ciudad: 1, invierno: 1 },
     "Europa clásica": { ciudad: 4, pareja: 1, largo: 3, primavera: 1 },
@@ -196,7 +240,7 @@
   }
   function drawResult() {
     var tags = ans.map(function (a) { return a[1]; }), best = null, bestScore = -1;
-    Object.keys(REC).forEach(function (k) {
+    Object.keys(REC).filter(function (k) { return window.LOY_DESTINOS.some(function (x) { return x.nombre === k; }); }).forEach(function (k) {
       var sc = tags.reduce(function (t, g) { return t + (REC[k][g] || 0); }, 0);
       if (sc > bestScore) { bestScore = sc; best = k; }
     });
@@ -232,8 +276,8 @@
     if (!ok) { fClub.querySelector(".is-bad").focus(); return; }
     var v = function (n, def) { return f[n].value.trim() || def; };
     window.open(waLink("Hola Loytravel! Soy " + v("nombre", "…") + " y quiero un presupuesto para el viaje de nuestro club:\n" +
-      "• Club: " + v("club", "…") + "\n• Deporte: " + f.deporte.value + "\n• Categoría: " + v("categoria", "a definir") + "\n" +
-      "• Viajeros: " + v("viajeros", "a definir") + "\n• Torneo o destino: " + v("destino", "a definir") + "\n• Fecha: " + v("fecha", "a definir")), "_blank", "noopener");
+      "• Club: " + v("club", "…") + "\n• Deporte: " + f.deporte.value + "\n• Tipo de viaje: " + f.tipo.value + "\n• Categoría o edades: " + v("categoria", "a definir") + "\n" +
+      "• Viajeros: " + v("viajeros", "a definir") + "\n• Destino o torneo: " + v("destino", "a definir") + "\n• Salen desde: " + v("desde", "a definir") + "\n• Fecha: " + v("fecha", "a definir")), "_blank", "noopener");
   });
 
   var form = document.getElementById("formViaje");
@@ -297,12 +341,22 @@
   /* ---------- Parallax y barra de progreso ---------- */
   var heroMedia = document.querySelector(".hero__media"), heroIn = document.querySelector(".hero__in");
   var bannerBg = document.querySelector(".banner__bg"), banner = document.querySelector(".banner");
+  var canalSec = document.getElementById("canal"), ruta = canalSec.querySelector("path"), avion = canalSec.querySelector(".canal__avion");
   var bar = document.getElementById("progress"), ticking = false;
+  // El avión recorre la línea punteada a medida que se baja por la página
+  function volar(h) {
+    var r = canalSec.getBoundingClientRect();
+    if (!r.height || r.bottom < 0 || r.top > h) return;
+    var L = ruta.getTotalLength(), k = Math.max(0, Math.min(1, (h - r.top) / (h + r.height))), sx = r.width / 1200, sy = ruta.ownerSVGElement.clientHeight / 220;
+    var a = ruta.getPointAtLength(L * k), b = ruta.getPointAtLength(Math.min(L, L * k + 4)), c = ruta.getPointAtLength(Math.max(0, L * k - 4));
+    avion.style.transform = "translate(" + a.x * sx + "px," + a.y * sy + "px) rotate(" + Math.atan2((b.y - c.y) * sy, (b.x - c.x) * sx) + "rad)";
+  }
   function frame() {
     var y = scrollY, h = innerHeight;
     bar.style.transform = "scaleX(" + (y / (document.documentElement.scrollHeight - h)) + ")";
     if (!reduce) {
       if (y < h) { heroMedia.style.transform = "translate3d(0," + y * 0.35 + "px,0)"; heroIn.style.transform = "translate3d(0," + y * 0.15 + "px,0)"; heroIn.style.opacity = 1 - y / (h * 0.9); }
+      volar(h);
       var r = banner.getBoundingClientRect();
       if (r.bottom > 0 && r.top < h) {
         var prog = (r.top + r.height / 2 - h / 2) / (h / 2 + r.height / 2); // -1 a 1
@@ -339,6 +393,10 @@
     if (e.target.tagName === "A") { document.body.classList.remove("menu-open"); burger.setAttribute("aria-expanded", false); }
   });
 
+  // Las tarjetas de cada grilla entran una detrás de la otra
+  document.querySelectorAll(".grid-clubes, .grid-portal, .grid-team, .grid-op").forEach(function (g) {
+    g.querySelectorAll(".reveal").forEach(function (el, i) { el.style.setProperty("--d", (i % 4) * 0.1 + "s"); });
+  });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });

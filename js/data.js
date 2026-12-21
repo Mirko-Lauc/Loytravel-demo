@@ -20,8 +20,8 @@ window.LOY_TEXTOS = {
   "dest.titulo": "¿A dónde querés viajar?",
   "dest.sub": "Buscá tu destino y consultanos. Te armamos el paquete con aéreos, hotel y traslados según tus fechas.",
   "clubes.kicker": "Clubes y deportes",
-  "clubes.titulo": "Salidas grupales para clubes",
-  "clubes.sub": "Organizamos el viaje de tu club a torneos y encuentros: transporte, hotelería y comidas para toda la delegación, con un solo contacto en la agencia.",
+  "clubes.titulo": "Viajes para clubes de hockey y rugby",
+  "clubes.sub": "Torneos, giras y campus, armados a pedido. Vos te ocupás del equipo y nosotros del viaje, con un solo contacto en la agencia.",
   "promos.titulo": "Salidas destacadas de la temporada",
   "promos.sub": "Cupos limitados. Consultá el precio actualizado por WhatsApp.",
   "nos.titulo": "Una agencia de Córdoba que te conoce por tu nombre",
@@ -32,7 +32,8 @@ window.LOY_TEXTOS = {
   "contacto.dir": "Duarte Quirós 3419, Córdoba",
   "contacto.horario": "Lunes a viernes de 10 a 13 y de 14 a 18 h",
   "contacto.ig": "@loytravelgroup",
-  "contacto.canal": "https://whatsapp.com/channel/0029VbBdvyT8KMqpcDkNhb3U",
+  "contacto.canal": "https://whatsapp.com/channel/0029Vb7KK95LI8YXiQWrCY0K",
+  "portal.ver": "no",
   "portal.titulo": "Portal digital",
   "portal.sub": "Fotos y videos de nuestros destinos, para que veas cómo se vive cada viaje antes de elegir."
 };
@@ -53,16 +54,38 @@ window.LOY_EQUIPO = [
                 { texto: "Nos consiguió buenas cuotas con tarjeta.", autor: "Cliente de ejemplo" }] }
 ];
 
-// Región: brasil · latam · caribe · europa · asia · eventos (son los filtros de la web).
-// deportes = salidas grupales para clubes: se muestran en su propia sección, no en Destinos.
+// Región: nacionales · brasil · caribe · latam · eeuu · europa · asia · cruceros · mundo · eventos (son los filtros de la web).
+// deportes = tipos de viaje para clubes: se muestran en su propia sección, no en Destinos.
 // destacado: tarjeta grande (la salida de la temporada). ejemplo: muestra la etiqueta "Ejemplo".
 window.LOY_DESTINOS = [
+  { region: "nacionales", nombre: "Cataratas del Iguazú", zona: "Misiones", img: "", tags: [], ejemplo: true, destacado: true,
+    txt: "Una de las maravillas naturales del mundo, sin salir de Argentina." },
   { region: "brasil", nombre: "Río de Janeiro", zona: "Sudeste", img: "img/rio.jpg", tags: ["ciudad", "playa", "pareja"],
-    txt: "Cristo Redentor, Pan de Azúcar y las playas de Copacabana e Ipanema.", destacado: true },
+    txt: "Cristo Redentor, Pan de Azúcar y las playas de Copacabana e Ipanema." },
+  { region: "caribe", nombre: "Punta Cana", zona: "República Dominicana", img: "", tags: [], ejemplo: true,
+    txt: "Playas de arena blanca y resorts all inclusive frente al mar." },
+  { region: "latam", nombre: "Cusco y Machu Picchu", zona: "Perú", img: "", tags: [], ejemplo: true,
+    txt: "La capital de los incas y una de las maravillas del mundo." },
+  { region: "europa", nombre: "Europa clásica", zona: "Madrid · París · Roma", img: "", tags: [], ejemplo: true,
+    txt: "Tres grandes capitales de Europa en un solo viaje." },
+  { region: "nacionales", nombre: "Bariloche", zona: "Patagonia", img: "", tags: [], ejemplo: true,
+    txt: "Lagos, bosques y montaña: nieve en invierno y senderos en verano." },
+  { region: "eeuu", nombre: "Miami y Orlando", zona: "Florida", img: "", tags: [], ejemplo: true,
+    txt: "Parques temáticos, compras y playa en el mismo viaje." },
+  { region: "asia", nombre: "Japón", zona: "Tokio · Kioto", img: "", tags: [], ejemplo: true,
+    txt: "Templos, tecnología y una cultura que sorprende en cada esquina." },
   { region: "brasil", nombre: "Florianópolis", zona: "Sur", img: "img/floripa.jpg", tags: ["playa", "familia"],
     txt: "La isla favorita de los cordobeses: 40 playas para todos los gustos." },
+  { region: "caribe", nombre: "Cancún y Riviera Maya", zona: "México", img: "", tags: [], ejemplo: true,
+    txt: "Mar turquesa, cenotes y ruinas mayas a pocos kilómetros del hotel." },
+  { region: "cruceros", nombre: "Cruceros por Brasil", zona: "Costa brasileña", img: "img/crucero.jpg", tags: ["all", "familia", "pareja"],
+    txt: "Varias ciudades en un solo viaje, con todo incluido a bordo." },
+  { region: "nacionales", nombre: "Salta y Jujuy", zona: "Norte argentino", img: "", tags: [], ejemplo: true,
+    txt: "Quebradas de colores, salinas y pueblos con historia." },
   { region: "brasil", nombre: "Búzios", zona: "Sudeste", img: "img/buzios.jpg", tags: ["playa", "pareja"],
     txt: "Calas de agua turquesa, la Rua das Pedras y atardeceres únicos." },
+  { region: "nacionales", nombre: "Mendoza", zona: "Cuyo", img: "", tags: [], ejemplo: true,
+    txt: "Bodegas, alta montaña y buena mesa al pie de los Andes." },
   { region: "brasil", nombre: "Porto de Galinhas", zona: "Nordeste", img: "img/porto.jpg", tags: ["playa", "familia", "pareja"],
     txt: "Piscinas naturales de agua cálida, ideales para chicos." },
   { region: "brasil", nombre: "Maceió", zona: "Nordeste", img: "img/maceio.jpg", tags: ["playa", "familia"],
@@ -71,26 +94,18 @@ window.LOY_DESTINOS = [
     txt: "El Pelourinho, la música y la cultura bahiana más auténtica." },
   { region: "brasil", nombre: "Costa do Sauípe", zona: "Nordeste", img: "img/resort.jpg", tags: ["all", "familia", "pareja"],
     txt: "Resorts all inclusive frente al mar: solo te ocupás de descansar." },
-  { region: "brasil", nombre: "Cruceros por Brasil", zona: "Costa brasileña", img: "img/crucero.jpg", tags: ["all", "familia", "pareja"],
-    txt: "Varias ciudades en un solo viaje, con todo incluido a bordo." },
-  { region: "latam", nombre: "Cusco y Machu Picchu", zona: "Perú", img: "", tags: [], ejemplo: true,
-    txt: "La capital de los incas y una de las maravillas del mundo." },
-  { region: "caribe", nombre: "Punta Cana", zona: "República Dominicana", img: "", tags: [], ejemplo: true,
-    txt: "Playas de arena blanca y resorts all inclusive frente al mar." },
-  { region: "europa", nombre: "Europa clásica", zona: "Madrid · París · Roma", img: "", tags: [], ejemplo: true,
-    txt: "Las ciudades más lindas de Europa en un solo viaje, con coordinador." },
-  { region: "asia", nombre: "Japón", zona: "Tokio · Kioto", img: "", tags: [], ejemplo: true,
-    txt: "Templos, tecnología y una cultura que sorprende en cada esquina." },
+  { region: "latam", nombre: "Cartagena", zona: "Colombia", img: "", tags: [], ejemplo: true,
+    txt: "Ciudad amurallada, balcones con flores e islas para pasar el día." },
   { region: "eventos", nombre: "Fórmula 1", zona: "Grandes Premios", img: "", tags: [], ejemplo: true,
     txt: "Viví una carrera en vivo: entradas, aéreo y hotel en un solo paquete." },
   { region: "eventos", nombre: "Recitales y shows", zona: "Entrada + viaje", img: "", tags: [], ejemplo: true,
     txt: "Tu banda favorita en otra ciudad, con la entrada, el traslado y el hotel." },
-  { region: "deportes", nombre: "Torneos nacionales de hockey", zona: "Abril", img: "", tags: [], ejemplo: true,
-    txt: "El viaje de todo el plantel: transporte, hotelería y comidas, organizados por la agencia." },
-  { region: "deportes", nombre: "Rugby: giras y encuentros", zona: "Todo el año", img: "", tags: [], ejemplo: true,
-    txt: "Giras y torneos para equipos completos, con todo organizado." },
-  { region: "deportes", nombre: "De Córdoba a Mendoza", zona: "Viaje de club", img: "", tags: [], ejemplo: true,
-    txt: "Un ejemplo de salida: el club viaja al torneo y nosotros nos ocupamos del resto." }
+  { region: "deportes", nombre: "Torneos y encuentros", zona: "Hockey y rugby", img: "", tags: [],
+    txt: "Llevamos a tu equipo al torneo, con el alojamiento y las comidas resueltos." },
+  { region: "deportes", nombre: "Giras de clubes", zona: "Hockey y rugby", img: "", tags: [],
+    txt: "Una gira armada a pedido, según el destino, las fechas y el presupuesto del club." },
+  { region: "deportes", nombre: "Campus y clínicas", zona: "Entrenamiento", img: "", tags: [],
+    txt: "Viajes para entrenar unos días en otro lugar, con todo el grupo." }
 ];
 
 // Promociones del mes (EJEMPLO: reemplazar por las reales)

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loytravel · Agencia de viajes en Córdoba</title>
-<meta name="description" content="Loytravel, agencia de viajes en Córdoba. Viajes a Brasil, Latinoamérica, Caribe, Europa, Asia, eventos y salidas grupales para clubes, con atención personalizada. Legajo 13782. Cotizá tu viaje por WhatsApp.">
+<meta name="description" content="Loytravel, agencia de viajes en Córdoba. Viajes por Argentina, Brasil, Caribe, Latinoamérica, Estados Unidos, Europa y Asia, cruceros y viajes para clubes, con atención personalizada. Legajo 13782. Cotizá tu viaje por WhatsApp.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +40,7 @@
       <a href="#solicitatuviaje">Solicitá tu viaje</a>
       <a href="#promos">Promos</a>
       <a href="#nosotros">Nosotros</a>
-      <a href="#portal">Portal digital</a>
+      <a href="#portal" id="navPortal">Portal digital</a>
       <a href="#equipo">Equipo</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -82,8 +82,8 @@
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track">
-    <span>Brasil</span><i>✦</i><span>Perú</span><i>✦</i><span>Caribe</span><i>✦</i><span>Europa</span><i>✦</i><span>Asia</span><i>✦</i><span>Clubes de hockey y rugby</span><i>✦</i><span>Fórmula 1</span><i>✦</i><span>Recitales</span><i>✦</i><span>Cruceros</span><i>✦</i>
-    <span>Brasil</span><i>✦</i><span>Perú</span><i>✦</i><span>Caribe</span><i>✦</i><span>Europa</span><i>✦</i><span>Asia</span><i>✦</i><span>Clubes de hockey y rugby</span><i>✦</i><span>Fórmula 1</span><i>✦</i><span>Recitales</span><i>✦</i><span>Cruceros</span><i>✦</i>
+    <span>Argentina</span><i>✦</i><span>Brasil</span><i>✦</i><span>Caribe</span><i>✦</i><span>Latinoamérica</span><i>✦</i><span>Estados Unidos</span><i>✦</i><span>Europa</span><i>✦</i><span>Asia</span><i>✦</i><span>Cruceros</span><i>✦</i><span>Clubes de hockey y rugby</span><i>✦</i><span>Eventos</span><i>✦</i>
+    <span>Argentina</span><i>✦</i><span>Brasil</span><i>✦</i><span>Caribe</span><i>✦</i><span>Latinoamérica</span><i>✦</i><span>Estados Unidos</span><i>✦</i><span>Europa</span><i>✦</i><span>Asia</span><i>✦</i><span>Cruceros</span><i>✦</i><span>Clubes de hockey y rugby</span><i>✦</i><span>Eventos</span><i>✦</i>
   </div>
 </div>
 
@@ -99,12 +99,13 @@
     <div class="search reveal" role="search">
       <label class="search__box">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <input type="search" id="q" placeholder="Buscá un destino: Río, Cusco, Punta Cana, Europa…" autocomplete="off">
+        <input type="search" id="q" placeholder="Buscá un destino: Bariloche, Río, Cusco, Europa…" autocomplete="off">
       </label>
       <div class="chips" id="chips" aria-label="Regiones"></div>
     </div>
 
     <div class="grid-dest" id="gridDest"></div>
+    <div class="vermas" id="verMas" hidden><button type="button" class="btn btn--dark">Ver todos los destinos</button></div>
     <p class="empty" id="empty" hidden>No encontramos ese destino en la lista, pero seguro te lo armamos. <a href="#" data-wa="Hola Loytravel, quiero consultar por un destino que no vi en la web">Consultanos por WhatsApp</a>.</p>
   </div>
 </section>
@@ -194,26 +195,32 @@
     <div class="split split--top">
       <div class="split__txt reveal">
         <p class="kicker" data-k="clubes.kicker">Clubes y deportes</p>
-        <h2 data-k="clubes.titulo">Salidas grupales para clubes</h2>
-        <p data-k="clubes.sub">Organizamos el viaje de tu club a torneos y encuentros: transporte, hotelería y comidas para toda la delegación, con un solo contacto en la agencia.</p>
+        <h2 data-k="clubes.titulo">Viajes para clubes de hockey y rugby</h2>
+        <p data-k="clubes.sub">Torneos, giras y campus, armados a pedido. Vos te ocupás del equipo y nosotros del viaje, con un solo contacto en la agencia.</p>
         <ul class="checks">
-          <li>Hockey, rugby y otros deportes</li>
-          <li>Un presupuesto para todo el plantel, jugadores, cuerpo técnico y familias</li>
-          <li>Nos ocupamos del hotel, el transporte y las comidas</li>
+          <li>Viajes armados a pedido, con las fechas que necesite tu equipo</li>
+          <li>Un presupuesto para todo el grupo: jugadores, cuerpo técnico y familias</li>
+          <li>El transporte se cotiza según la ciudad de donde salen</li>
         </ul>
+        <h3 class="clubes__h">Para todas las edades</h3>
+        <ul class="edades"><li>Infantiles, hasta 12</li><li>Juveniles, 13 a 18</li><li>Mayores</li><li>Veteranos y máster</li><li>Familias que acompañan</li></ul>
       </div>
       <form class="form reveal" id="formClub" novalidate>
         <div class="form__row form__row--2">
-          <label>Club o colegio<input name="club" placeholder="Nombre del club" required></label>
+          <label>Club o colegio<input name="club" placeholder="Nombre" required></label>
           <label>Deporte<select name="deporte"><option>Hockey</option><option>Rugby</option><option>Otro deporte</option></select></label>
         </div>
         <div class="form__row form__row--2">
-          <label>Categoría<input name="categoria" placeholder="Ej.: Sub 14"></label>
-          <label>Cantidad de viajeros<input name="viajeros" inputmode="numeric" placeholder="Ej.: 25"></label>
+          <label>Tipo de viaje<select name="tipo"><option>Torneo</option><option>Gira</option><option>Campus</option><option>A definir</option></select></label>
+          <label>Categoría o edades<input name="categoria" placeholder="Ej.: Sub 14"></label>
         </div>
         <div class="form__row form__row--2">
-          <label>Torneo o destino<input name="destino" placeholder="Ej.: Torneo nacional, Mendoza"></label>
+          <label>Cantidad de viajeros<input name="viajeros" inputmode="numeric" placeholder="Ej.: 25"></label>
           <label>Fecha aproximada<input name="fecha" placeholder="Ej.: abril"></label>
+        </div>
+        <div class="form__row form__row--2">
+          <label>Destino o torneo<input name="destino" placeholder="Ej.: Mendoza"></label>
+          <label>Ciudad de salida<input name="desde" placeholder="Ej.: Córdoba"></label>
         </div>
         <div class="form__row">
           <label>Tu nombre y cargo en el club<input name="nombre" placeholder="Ej.: Laura, administración" required></label>
@@ -223,6 +230,15 @@
       </form>
     </div>
     <div class="grid-clubes" id="gridClubes"></div>
+    <div class="incluye reveal">
+      <h3>Qué puede incluir el viaje</h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6m0 9h18v4M21 15v-2a3 3 0 0 0-3-3h-7v5M7 12.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3Z"/></svg><b>Alojamiento</b><span>Para todo el grupo</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7m0 0c-2 0-3-2-3-5s1-6 3-6v11Z"/></svg><b>Comidas</b><span>Según los horarios del equipo</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c1-5 4-7 8-7s7 2 8 7M9.500 17.500l2 2 3.500-3.500"/></svg><b>Coordinador</b><span>Una persona de la agencia acompaña</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3-5 3 2 5 2-1v11h10V10l2 1 2-5-5-3c-1 2-2 3-4 3S9 5 8 3Z"/></svg><b>Indumentaria</b><span>Ropa o kit de viaje</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -236,6 +252,16 @@
     </div>
     <div class="grid-promo" id="gridPromo"></div>
     <p class="demo-note">Promociones de ejemplo: las reemplazamos por las reales de Loytravel.</p>
+  </div>
+</section>
+
+<!-- CANAL DE DIFUSIÓN -->
+<section class="canal js-canal" id="canal" hidden aria-label="Canal de difusión">
+  <svg class="canal__ruta" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 190C220 20 420 210 640 110S1020 10 1220 60"/></svg>
+  <span class="canal__avion" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12c0-.8-.7-1.5-1.500-1.500H14L9 3H7l2.500 7.500H5L3.500 8.500H2L3 12l-1 3.500h1.500L5 13.500h4.500L7 21h2l5-7.500h5.500c.8 0 1.500-.7 1.500-1.500Z"/></svg></span>
+  <div class="wrap canal__in reveal">
+    <div><h2>Enterate primero de las salidas nuevas</h2><p>Sumate al canal de difusión de WhatsApp: promos y salidas directo en tu celular.</p></div>
+    <a href="#" class="btn btn--dark js-canal" hidden>Unirme al canal</a>
   </div>
 </section>
 
@@ -268,16 +294,13 @@
 </section>
 
 <!-- OPINIONES -->
-<section class="sec" id="opiniones">
+<section class="sec" id="opiniones" hidden>
   <div class="wrap">
     <div class="sec__head reveal">
       <p class="kicker">Opiniones de viajeros</p>
       <h2>Lo que cuentan al volver</h2>
     </div>
     <div class="grid-op" id="gridOp">
-      <blockquote class="op reveal"><span class="op__tag">Ejemplo</span><p>"Acá va la opinión real de un cliente de Loytravel, tomada de una captura de WhatsApp o Google."</p><footer>Nombre del cliente · Destino</footer></blockquote>
-      <blockquote class="op reveal"><span class="op__tag">Ejemplo</span><p>"Espacio para la segunda opinión real. No publicamos testimonios inventados."</p><footer>Nombre del cliente · Destino</footer></blockquote>
-      <blockquote class="op reveal"><span class="op__tag">Ejemplo</span><p>"Espacio para la tercera opinión real, con el permiso del viajero."</p><footer>Nombre del cliente · Destino</footer></blockquote>
     </div>
   </div>
 </section>
