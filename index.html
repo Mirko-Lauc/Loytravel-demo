@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/logo.png">
@@ -36,62 +36,53 @@
     <nav class="nav" id="nav" aria-label="Menú principal">
       <a href="#destinos">Destinos</a>
       <a href="#clubes">Clubes</a>
-      <a href="#como">Cómo trabajamos</a>
-      <a href="#solicitatuviaje">Solicitá tu viaje</a>
       <a href="#promos">Promos</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#portal" id="navPortal">Portal digital</a>
       <a href="#equipo">Equipo</a>
       <a href="#contacto">Contacto</a>
+      <a href="#solicitatuviaje" class="nav__viaje">Solicitá tu viaje</a>
     </nav>
-    <a class="btn btn--wa btn--sm header__cta" data-wa="Hola Loytravel, quiero consultar por un viaje" href="#">WhatsApp</a>
+    <a class="btn btn--primary btn--sm header__cta" href="#solicitatuviaje">Solicitá tu viaje</a>
     <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <main>
 
-<!-- HERO -->
+<!-- PORTADA: seis destinos en franjas (las fotos y nombres salen de hero.f1 a hero.f6) -->
 <section class="hero" id="inicio">
-  <div class="hero__media" aria-hidden="true">
-    <div class="hero__slide is-on" data-k-bg="hero.f1" style="background-image:url(img/hero-1.jpg)"></div>
-    <div class="hero__slide" data-k-bg="hero.f2" style="background-image:url(img/hero-2.jpg)"></div>
-    <div class="hero__slide" data-k-bg="hero.f3" style="background-image:url(img/hero-3.jpg)"></div>
-  </div>
-  <div class="hero__shade"></div>
-  <div class="wrap hero__in">
-    <p class="kicker reveal" data-k="hero.kicker">Viajes nacionales e internacionales</p>
-    <h1 class="hero__title"><span class="line"><span data-k="hero.t1">Tu próximo viaje,</span></span><span class="line"><span class="accent" data-k="hero.t2">armado a tu medida.</span></span></h1>
-    <p class="hero__lead reveal" data-k="hero.lead">Somos una agencia de Córdoba con años de experiencia y destinos que conocemos en persona. Te asesoramos de principio a fin, y te acompañamos durante todo el viaje.</p>
-    <div class="hero__btns reveal">
+  <div class="hero__in">
+    <p class="kicker" data-k="hero.kicker">Viajes nacionales e internacionales</p>
+    <h1><span data-k="hero.t1">Tu próximo viaje,</span> <span class="accent" data-k="hero.t2">armado a tu medida.</span></h1>
+    <p class="hero__lead" data-k="hero.lead">Somos una agencia de Córdoba con años de experiencia y destinos que conocemos en persona. Te asesoramos de principio a fin, y te acompañamos durante todo el viaje.</p>
+    <div class="hero__btns">
       <a href="#solicitatuviaje" class="btn btn--primary">Solicitá tu viaje</a>
-      <a href="#" class="btn btn--ghost" data-wa="Hola Loytravel, quiero info para armar un viaje">Consultar por WhatsApp</a>
+      <a href="#destinos" class="btn btn--ghost">Ver destinos</a>
     </div>
-    <ul class="hero__trust reveal">
-      <li><b>Legajo 13782</b><span>Agencia habilitada</span></li>
-      <li><b>Atención</b><span>personalizada</span></li>
-      <li><b>Cuotas</b><span>con tarjeta de crédito</span></li>
-    </ul>
+    <div class="hero__ctrl" id="heroCtrl">
+      <button type="button" data-h="-1" aria-label="Destino anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" data-h="p" aria-label="Pausar el carrusel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+      <button type="button" data-h="1" aria-label="Destino siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <span id="heroN"></span>
+    </div>
   </div>
-  <div class="hero__meta">
-    <span class="hero__place" id="heroPlace">Río de Janeiro · Pan de Azúcar</span>
-    <div class="hero__dots" id="heroDots"><button class="is-on" aria-label="Foto 1"></button><button aria-label="Foto 2"></button><button aria-label="Foto 3"></button></div>
-  </div>
-  <a href="#destinos" class="hero__down" aria-label="Ver destinos"></a>
+  <div class="franjas" id="franjas" role="group" aria-label="Destinos de la portada"></div>
 </section>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee__track">
-    <span>Argentina</span><i>✦</i><span>Brasil</span><i>✦</i><span>Caribe</span><i>✦</i><span>Latinoamérica</span><i>✦</i><span>Estados Unidos</span><i>✦</i><span>Europa</span><i>✦</i><span>Asia</span><i>✦</i><span>Cruceros</span><i>✦</i><span>Clubes de hockey y rugby</span><i>✦</i><span>Eventos</span><i>✦</i>
-    <span>Argentina</span><i>✦</i><span>Brasil</span><i>✦</i><span>Caribe</span><i>✦</i><span>Latinoamérica</span><i>✦</i><span>Estados Unidos</span><i>✦</i><span>Europa</span><i>✦</i><span>Asia</span><i>✦</i><span>Cruceros</span><i>✦</i><span>Clubes de hockey y rugby</span><i>✦</i><span>Eventos</span><i>✦</i>
-  </div>
-</div>
+<section class="datos" aria-label="Datos de la agencia">
+  <ul class="wrap">
+    <li><b>Legajo 13782</b>Agencia habilitada</li>
+    <li><b>Atención personalizada</b>Un asesor para tu viaje</li>
+    <li><b>Cuotas</b>Con tarjeta de crédito</li>
+    <li><b>Oficina en Córdoba</b>Duarte Quirós 3419</li>
+  </ul>
+</section>
 
 <!-- DESTINOS + BUSCADOR -->
 <section class="sec" id="destinos">
   <div class="wrap">
     <div class="sec__head reveal">
-      <p class="kicker">Destinos</p>
       <h2 data-k="dest.titulo">¿A dónde querés viajar?</h2>
       <p data-k="dest.sub">Buscá tu destino y consultanos. Te armamos el paquete con aéreos, hotel y traslados según tus fechas.</p>
     </div>
@@ -111,10 +102,9 @@
 </section>
 
 <!-- TEST -->
-<section class="sec sec--dark quiz-sec" id="test">
+<section class="sec sec--soft quiz-sec" id="test">
   <div class="wrap">
-    <div class="sec__head sec__head--center reveal">
-      <p class="kicker">Test de 1 minuto</p>
+    <div class="sec__head reveal">
       <h2>¿Qué viaje es para vos?</h2>
       <p>Respondé 4 preguntas y te recomendamos el destino ideal. Después te armamos la propuesta por WhatsApp.</p>
     </div>
@@ -123,16 +113,15 @@
 </section>
 
 <!-- CÓMO TRABAJAMOS -->
-<section class="sec sec--soft sec--steps" id="como">
+<section class="sec" id="como">
   <div class="wrap">
-    <div class="sec__head sec__head--center reveal">
-      <p class="kicker">Cómo trabajamos</p>
+    <div class="sec__head reveal">
       <h2>Tu viaje, en 3 pasos simples</h2>
     </div>
     <ol class="steps">
-      <li class="step reveal"><span class="step__n">01</span><h3>Nos contás tu idea</h3><p>Por WhatsApp, por el formulario o en la oficina. Destino, fechas y con quién viajás.</p></li>
-      <li class="step reveal"><span class="step__n">02</span><h3>Te armamos opciones</h3><p>Aéreos, hotel, traslados y asistencia. Te explicamos cada opción y elegís con calma.</p></li>
-      <li class="step reveal"><span class="step__n">03</span><h3>Viajás tranquilo</h3><p>Te acompañamos antes, durante y después del viaje. Si algo cambia, lo resolvemos.</p></li>
+      <li class="step reveal"><span class="step__n">1</span><h3>Nos contás tu idea</h3><p>Por WhatsApp, por el formulario o en la oficina. Destino, fechas y con quién viajás.</p></li>
+      <li class="step reveal"><span class="step__n">2</span><h3>Te armamos opciones</h3><p>Aéreos, hotel, traslados y asistencia. Te explicamos cada opción y elegís con calma.</p></li>
+      <li class="step reveal"><span class="step__n">3</span><h3>Viajás tranquilo</h3><p>Te acompañamos antes, durante y después del viaje. Si algo cambia, lo resolvemos.</p></li>
     </ol>
   </div>
 </section>
@@ -141,7 +130,6 @@
 <section class="sec sec--dark" id="solicitatuviaje">
   <div class="wrap split">
     <div class="split__txt reveal">
-      <p class="kicker">Viajes a medida</p>
       <h2>Solicitá tu viaje en 1 minuto</h2>
       <p>Contanos a dónde, cuándo y con quién querés viajar. Un asesor te responde por WhatsApp con opciones pensadas para vos.</p>
       <ul class="checks">
@@ -190,7 +178,7 @@
 </section>
 
 <!-- CLUBES -->
-<section class="sec sec--soft clubes" id="clubes">
+<section class="sec clubes" id="clubes">
   <div class="wrap">
     <div class="split split--top">
       <div class="split__txt reveal">
@@ -243,10 +231,9 @@
 </section>
 
 <!-- PROMOS -->
-<section class="sec" id="promos">
+<section class="sec sec--soft" id="promos">
   <div class="wrap">
     <div class="sec__head reveal">
-      <p class="kicker">Promociones del mes</p>
       <h2 data-k="promos.titulo">Salidas destacadas de la temporada</h2>
       <p data-k="promos.sub">Cupos limitados. Consultá el precio actualizado por WhatsApp.</p>
     </div>
@@ -266,11 +253,10 @@
 </section>
 
 <!-- NOSOTROS -->
-<section class="sec sec--soft" id="nosotros">
+<section class="sec" id="nosotros">
   <div class="wrap split split--img">
     <figure class="split__img reveal"><img src="img/nosotros.jpg" data-k-src="nos.foto" alt="Equipo de Loytravel" loading="lazy"><figcaption id="nosCap">Foto de ejemplo: va una del equipo de Loytravel</figcaption></figure>
     <div class="split__txt reveal">
-      <p class="kicker">Quiénes somos</p>
       <h2 data-k="nos.titulo">Una agencia de Córdoba que te conoce por tu nombre</h2>
       <p data-k="nos.texto">En Loytravel no vendemos paquetes de catálogo: escuchamos qué viaje querés y lo armamos con vos. Recorrimos en persona los destinos que recomendamos, así que te contamos lo que de verdad conviene.</p>
       <div class="pillars">
@@ -287,7 +273,6 @@
 <section class="banner" aria-label="Salidas de la temporada">
   <div class="banner__bg" data-k-bg="banner.foto" style="background-image:url(img/hero-2.jpg)"></div>
   <div class="wrap banner__in reveal">
-    <p class="kicker">Temporada de verano</p>
     <h2 data-k="banner.titulo">Las salidas de la temporada te están esperando. Asegurá tu lugar antes de que se llenen los cupos.</h2>
     <a href="#solicitatuviaje" class="btn btn--primary">Quiero cotizar mi viaje</a>
   </div>
@@ -297,7 +282,6 @@
 <section class="sec" id="opiniones" hidden>
   <div class="wrap">
     <div class="sec__head reveal">
-      <p class="kicker">Opiniones de viajeros</p>
       <h2>Lo que cuentan al volver</h2>
     </div>
     <div class="grid-op" id="gridOp">
@@ -306,23 +290,19 @@
 </section>
 
 <!-- GALERÍA -->
-<section class="sec sec--dark sec--tight" id="galeria">
-  <div class="wrap">
-    <div class="sec__head reveal">
-      <p class="kicker">Galería</p>
-      <h2>Postales de nuestros viajes</h2>
-    </div>
-  </div>
-  <div class="gallery" id="gallery">
+<section class="sec" id="galeria">
+  <div class="wrap"><div class="sec__head reveal"><h2>Postales de los destinos</h2></div></div>
+  <div class="gallery" id="gallery" tabindex="0" role="region" aria-label="Fotos de destinos, deslizá para ver más">
     <div class="gallery__track">
-      <img src="img/cristo.jpg" alt="Cristo Redentor entre montañas" loading="lazy">
-      <img src="img/buzios.jpg" alt="Playa de agua turquesa con lanchas" loading="lazy">
-      <img src="img/salvador.jpg" alt="Casas coloniales coloridas" loading="lazy">
-      <img src="img/blog-2.jpg" alt="Teleférico del Pan de Azúcar" loading="lazy">
-      <img src="img/resort.jpg" alt="Piscina de resort con palmeras" loading="lazy">
-      <img src="img/floripa.jpg" alt="Playa con palmeras y sombrillas" loading="lazy">
-      <img src="img/rio.jpg" alt="Pan de Azúcar al atardecer" loading="lazy">
-      <img src="img/porto.jpg" alt="Isla verde en el mar" loading="lazy">
+      <figure><img src="img/jujuy.jpg" alt="Purmamarca, Jujuy" loading="lazy"><figcaption>Purmamarca, Jujuy</figcaption></figure>
+      <figure><img src="img/buzios.jpg" alt="Búzios, Brasil" loading="lazy"><figcaption>Búzios, Brasil</figcaption></figure>
+      <figure><img src="img/cusco.jpg" alt="Machu Picchu, Perú" loading="lazy"><figcaption>Machu Picchu, Perú</figcaption></figure>
+      <figure><img src="img/cartagena.jpg" alt="Cartagena, Colombia" loading="lazy"><figcaption>Cartagena, Colombia</figcaption></figure>
+      <figure><img src="img/cancun.jpg" alt="Tulum, México" loading="lazy"><figcaption>Tulum, México</figcaption></figure>
+      <figure><img src="img/salvador.jpg" alt="Salvador de Bahía, Brasil" loading="lazy"><figcaption>Salvador de Bahía, Brasil</figcaption></figure>
+      <figure><img src="img/japon.jpg" alt="Monte Fuji, Japón" loading="lazy"><figcaption>Monte Fuji, Japón</figcaption></figure>
+      <figure><img src="img/mendoza.jpg" alt="Viñedos de Mendoza" loading="lazy"><figcaption>Viñedos de Mendoza</figcaption></figure>
+      <figure><img src="img/bariloche.jpg" alt="Bariloche, Río Negro" loading="lazy"><figcaption>Bariloche, Río Negro</figcaption></figure>
     </div>
   </div>
 </section>
@@ -331,7 +311,6 @@
 <section class="sec sec--dark portal" id="portal">
   <div class="wrap">
     <div class="sec__head reveal">
-      <p class="kicker">Material exclusivo</p>
       <h2 data-k="portal.titulo">Portal digital</h2>
       <p data-k="portal.sub">Fotos y videos de nuestros destinos, para que veas cómo se vive cada viaje antes de elegir.</p>
     </div>
@@ -348,7 +327,6 @@
 <section class="sec sec--soft" id="faq">
   <div class="wrap split split--top">
     <div class="reveal">
-      <p class="kicker">Preguntas frecuentes</p>
       <h2>Antes de viajar</h2>
       <div class="faq">
         <details><summary>¿Qué documentación necesito para viajar?</summary><p>Depende del destino. Para Brasil y la mayoría de los países de Sudamérica alcanza con el DNI vigente (tarjeta). Para el resto del mundo necesitás pasaporte y, según el país, visa. Los menores necesitan además la autorización si no viajan con ambos padres. Te lo confirmamos según tu caso.</p></details>
@@ -359,13 +337,12 @@
       </div>
     </div>
     <div class="pay reveal" id="pagos">
-      <p class="kicker">Formas de pago</p>
       <h3>Pagá como te quede más cómodo</h3>
       <ul class="pay__list">
-        <li><span>💳</span>Tarjeta de crédito</li>
-        <li><span>🏦</span>Transferencia</li>
-        <li><span>💵</span>Efectivo</li>
-        <li><span>🇺🇸</span>Dólares</li>
+        <li>Tarjeta de crédito</li>
+        <li>Transferencia</li>
+        <li>Efectivo</li>
+        <li>Dólares</li>
       </ul>
       <p class="pay__dolar">Cotización del dólar BNA de hoy: <b id="dolarVenta2">…</b></p>
     </div>
@@ -376,7 +353,6 @@
 <section class="sec" id="equipo">
   <div class="wrap">
     <div class="sec__head reveal">
-      <p class="kicker">Nuestro equipo</p>
       <h2>Te atiende una persona, no un call center</h2>
       <p>Elegí con quién hablar. Cada asesor te acompaña desde la primera consulta hasta que volvés.</p>
     </div>
@@ -388,7 +364,6 @@
 <section class="sec sec--dark" id="contacto">
   <div class="wrap split">
     <div class="reveal">
-      <p class="kicker">Contacto</p>
       <h2>Vení a conocernos o escribinos</h2>
       <ul class="contact">
         <li><b>Oficina</b><span data-k="contacto.dir">Duarte Quirós 3419, Córdoba</span></li>

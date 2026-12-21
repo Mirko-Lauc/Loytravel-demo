@@ -69,8 +69,8 @@
           fText(tp("hero.kicker"), "Frase chica de arriba", t["hero.kicker"]) +
           '<div class="row2">' + fText(tp("hero.t1"), "Título (línea blanca)", t["hero.t1"]) + fText(tp("hero.t2"), "Título (línea naranja)", t["hero.t2"]) + "</div>" +
           fText(tp("hero.lead"), "Texto de presentación", t["hero.lead"], { area: true })) +
-        card("Fotos de la portada", '<p class="muted">Pasan una tras otra con movimiento. Usá fotos horizontales y de buena calidad.</p><div class="row3">' +
-          [1, 2, 3].map(function (i) { return '<div>' + fImg(tp("hero.f" + i), "Foto " + i, t["hero.f" + i]) + fText(tp("hero.p" + i), "Lugar de la foto", t["hero.p" + i]) + "</div>"; }).join("") + "</div>") +
+        card("Fotos de la portada", '<p class="muted">Son seis franjas que se abren de a una. Usá fotos de buena calidad, con lo importante en el centro. En el lugar escribí “Destino · País”.</p><div class="row3">' +
+          [1, 2, 3, 4, 5, 6].map(function (i) { return '<div>' + fImg(tp("hero.f" + i), "Foto " + i, t["hero.f" + i]) + fText(tp("hero.p" + i), "Lugar de la foto", t["hero.p" + i]) + "</div>"; }).join("") + "</div>") +
         card("Banner de la temporada", fText(tp("banner.titulo"), "Frase", t["banner.titulo"], { area: true, rows: 2 }) + fImg(tp("banner.foto"), "Foto de fondo", t["banner.foto"])) +
         card("Sección “Viajes para clubes”", fText(tp("clubes.kicker"), "Texto chico de arriba", t["clubes.kicker"]) + fText(tp("clubes.titulo"), "Título", t["clubes.titulo"]) +
           fText(tp("clubes.sub"), "Bajada", t["clubes.sub"], { area: true, rows: 3, help: "Las tarjetas de esta sección se cargan en Destinos, eligiendo la región “Viaje para clubes”." })) +

@@ -67,9 +67,9 @@
   };
   function destCard(d, i) {
     return '<a href="#" class="dest reveal' + (d.destacado ? " dest--big" : "") + '" data-i="' + i + '" data-wa="Hola Loytravel, ' + (d.region === "deportes" ? "quiero consultar para nuestro club por: " : d.region === "eventos" || d.region === "cruceros" ? "quiero consultar por: " : "quiero consultar por un viaje a ") + esc(d.nombre) + '">' +
-      window.loyFoto(d) + '<span class="dest__zona">' + esc(d.zona) + "</span>" + (d.ejemplo ? '<span class="dest__ej">Ejemplo</span>' : /^img\/club-/.test(d.img) ? '<span class="dest__ej dest__ej--foto">Foto ilustrativa</span>' : "") +
-      '<div class="dest__body"><h3>' + esc(d.nombre) + "</h3><p>" + esc(d.txt) + "</p>" +
-      '<span class="dest__cta">Consultar por WhatsApp <span>→</span></span></div></a>';
+      '<span class="dest__foto">' + window.loyFoto(d) + (d.ejemplo ? '<span class="dest__ej">Ejemplo</span>' : /^img\/club-/.test(d.img) ? '<span class="dest__ej">Foto ilustrativa</span>' : "") + "</span>" +
+      '<div class="dest__body"><h3>' + esc(d.nombre) + '</h3><span class="dest__zona">' + esc(d.zona) + "</span><p>" + esc(d.txt) + "</p>" +
+      '<span class="dest__cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div></a>';
   }
   grid.innerHTML = D.map(function (d, i) { return d.region === "deportes" ? "" : destCard(d, i); }).join("");
   // Salidas para clubes: van en su propia sección
@@ -113,8 +113,8 @@
 
   /* ---------- Promos ---------- */
   document.getElementById("gridPromo").innerHTML = window.LOY_PROMOS.map(function (p) {
-    return '<article class="promo reveal"><img src="' + p.img + '" alt="" loading="lazy"><div class="promo__body">' +
-      '<span class="promo__tag">' + esc(p.etiqueta) + "</span><h3>" + esc(p.titulo) + "</h3><p>" + esc(p.detalle) + "</p>" +
+    return '<article class="promo reveal"><div class="promo__foto"><img src="' + esc(p.img) + '" alt="" loading="lazy">' +
+      (p.etiqueta ? '<span class="promo__tag">' + esc(p.etiqueta) + "</span>" : "") + '</div><div class="promo__body"><h3>' + esc(p.titulo) + "</h3><p>" + esc(p.detalle) + "</p>" +
       '<a href="#" class="btn btn--primary btn--sm" data-wa="Hola Loytravel, quiero el precio de la promo: ' + esc(p.titulo) + '">Consultar precio</a></div></article>';
   }).join("");
 
@@ -206,10 +206,10 @@
 
   /* ---------- Test: ¿Qué viaje es para vos? ---------- */
   var QZ = [
-    { q: "¿Con quién viajás?", ops: [["En pareja", "pareja", "💑"], ["En familia, con chicos", "familia", "👨‍👩‍👧"], ["Con amigos", "amigos", "🎉"], ["Solo/a", "solo", "🎒"]] },
-    { q: "¿Qué no puede faltar?", ops: [["Playa y descanso total", "playa", "🏖️"], ["Ciudad, cultura y paseos", "ciudad", "🏛️"], ["Todo incluido, sin pensar en nada", "all", "🍹"], ["Naturaleza y aguas cristalinas", "natural", "🐠"]] },
-    { q: "¿Cuántos días tenés?", ops: [["Un finde largo (3-5)", "corto", "⏱️"], ["Una semana", "semana", "📅"], ["10 días o más", "largo", "🗓️"]] },
-    { q: "¿Cuándo querés viajar?", ops: [["Verano (dic-mar)", "verano", "☀️"], ["Otoño o invierno", "invierno", "🍂"], ["Primavera", "primavera", "🌸"], ["Todavía no sé", "nose", "🤔"]] }
+    { q: "¿Con quién viajás?", ops: [["En pareja", "pareja"], ["En familia, con chicos", "familia"], ["Con amigos", "amigos"], ["Solo/a", "solo"]] },
+    { q: "¿Qué no puede faltar?", ops: [["Playa y descanso total", "playa"], ["Ciudad, cultura y paseos", "ciudad"], ["Todo incluido, sin pensar en nada", "all"], ["Naturaleza y aguas cristalinas", "natural"]] },
+    { q: "¿Cuántos días tenés?", ops: [["Un finde largo (3-5)", "corto"], ["Una semana", "semana"], ["10 días o más", "largo"]] },
+    { q: "¿Cuándo querés viajar?", ops: [["Verano (dic-mar)", "verano"], ["Otoño o invierno", "invierno"], ["Primavera", "primavera"], ["Todavía no sé", "nose"]] }
   ];
   var REC = {
     "Río de Janeiro": { ciudad: 3, amigos: 2, solo: 2, pareja: 1, corto: 1, semana: 1 },
@@ -234,7 +234,7 @@
     var d = QZ[qi];
     quiz.innerHTML = '<div class="quiz__top"><span>Pregunta ' + (qi + 1) + " de " + QZ.length + '</span><div class="quiz__bar"><i style="width:' + (qi / QZ.length * 100) + '%"></i></div></div>' +
       '<h3 class="quiz__q">' + d.q + '</h3><div class="quiz__ops">' +
-      d.ops.map(function (o, i) { return '<button type="button" class="quiz__op" data-i="' + i + '"><span class="quiz__ico">' + o[2] + "</span>" + o[0] + "</button>"; }).join("") + "</div>" +
+      d.ops.map(function (o, i) { return '<button type="button" class="quiz__op" data-i="' + i + '">' + o[0] + "</button>"; }).join("") + "</div>" +
       (qi ? '<button type="button" class="quiz__back">← Volver</button>' : "");
     quiz.classList.remove("is-anim"); void quiz.offsetWidth; quiz.classList.add("is-anim");
   }
@@ -249,7 +249,7 @@
       ans.map(function (a, i) { return "• " + QZ[i].q + " " + a[0]; }).join("\n") + "\n¿Me pasan opciones?";
     quiz.innerHTML = '<div class="quiz__res"><div class="quiz__resimg">' + window.loyFoto(d) + '</div><div class="quiz__restxt">' +
       '<span class="kicker">Tu destino ideal es</span><h3>' + esc(d.nombre) + "</h3><p>" + esc(d.txt) + "</p>" +
-      '<div class="quiz__tags">' + ans.map(function (a) { return "<span>" + a[2] + " " + esc(a[0]) + "</span>"; }).join("") + "</div>" +
+      '<div class="quiz__tags">' + ans.map(function (a) { return esc(a[0]); }).join(" · ") + "</div>" +
       '<div class="hero__btns"><a class="btn btn--primary" target="_blank" rel="noopener" href="' + waLink(msg) + '">Quiero mi propuesta para ' + esc(d.nombre) + '</a>' +
       '<button type="button" class="btn btn--ghost quiz__again">Hacer el test de nuevo</button></div></div></div>';
     quiz.classList.remove("is-anim"); void quiz.offsetWidth; quiz.classList.add("is-anim");
@@ -323,23 +323,52 @@
       bindWa(document.getElementById("dolar"));
     });
 
-  /* ---------- Hero: fotos con movimiento ---------- */
-  var slides = document.querySelectorAll(".hero__slide"), si = 0;
-  var dots = document.querySelectorAll("#heroDots button"), place = document.getElementById("heroPlace");
-  var places = [T["hero.p1"], T["hero.p2"], T["hero.p3"]]; place.textContent = places[0];
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, timer;
+  /* ---------- Portada: franjas de destinos ---------- */
+  var franjas = document.getElementById("franjas"), ctrl = document.getElementById("heroCtrl"), heroN = document.getElementById("heroN");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, timer, si = 0, pausa = reduce, encima = false;
+  var fotos = [1, 2, 3, 4, 5, 6].filter(function (i) { return T["hero.f" + i]; }).map(function (i) {
+    var p = String(T["hero.p" + i] || "").split(" · "); return { img: T["hero.f" + i], lugar: p[0], pais: p.slice(1).join(" · ") };
+  });
+  franjas.style.setProperty("--n", fotos.length);
+  franjas.innerHTML = fotos.map(function (f, i) {
+    return '<button type="button" class="franja" data-i="' + i + '" aria-label="' + esc(f.lugar + (f.pais ? ", " + f.pais : "")) + '"><img src="' + esc(f.img) + '" alt=""' + (i ? "" : ' fetchpriority="high"') + ">" +
+      '<span class="franja__v">' + esc(f.lugar) + '</span><span class="franja__h"><b>' + esc(f.lugar) + "</b><small>" + esc(f.pais) + "</small></span></button>";
+  }).join("");
+  var fr = franjas.children;
   function go(n) {
-    slides[si].classList.remove("is-on"); dots[si].classList.remove("is-on");
-    si = n; slides[si].classList.add("is-on"); dots[si].classList.add("is-on");
-    place.classList.remove("is-in"); void place.offsetWidth; place.textContent = places[si]; place.classList.add("is-in");
+    if (!fr.length) return;
+    si = (n + fr.length) % fr.length;
+    for (var i = 0; i < fr.length; i++) { fr[i].classList.toggle("is-on", i === si); fr[i].setAttribute("aria-pressed", i === si); }
+    heroN.textContent = si + 1 + " de " + fr.length;
   }
-  function auto() { clearInterval(timer); if (!reduce) timer = setInterval(function () { go((si + 1) % slides.length); }, 6500); }
-  dots.forEach(function (d, i) { d.addEventListener("click", function () { go(i); auto(); }); });
-  auto();
-  requestAnimationFrame(function () { document.body.classList.add("is-loaded"); });
+  function auto() { clearInterval(timer); if (!pausa && !encima && !document.hidden && fr.length > 1) timer = setInterval(function () { go(si + 1); }, 5000); }
+  function pintarPausa() {
+    var b = ctrl.querySelector('[data-h="p"]');
+    b.setAttribute("aria-label", pausa ? "Reanudar el carrusel" : "Pausar el carrusel");
+    b.querySelector("path").setAttribute("d", pausa ? "M8 5l11 7-11 7Z" : "M8 5v14M16 5v14");
+  }
+  franjas.addEventListener("click", function (e) { var b = e.target.closest(".franja"); if (b) { go(+b.dataset.i); auto(); } });
+  ctrl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-h]"); if (!b) return;
+    if (b.dataset.h === "p") { pausa = !pausa; pintarPausa(); } else go(si + +b.dataset.h);
+    auto();
+  });
+  // Se detiene mientras lo miran con el mouse, lo recorren con el teclado o la pestaña está oculta
+  franjas.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { encima = true; auto(); } });
+  franjas.addEventListener("pointerleave", function () { encima = false; auto(); });
+  franjas.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) { encima = true; auto(); } });
+  franjas.addEventListener("focusout", function () { encima = false; auto(); });
+  document.addEventListener("visibilitychange", auto);
+  var x0 = null;
+  franjas.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  franjas.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { go(si + (dx < 0 ? 1 : -1)); auto(); }
+  });
+  pintarPausa(); go(0); auto();
 
   /* ---------- Parallax y barra de progreso ---------- */
-  var heroMedia = document.querySelector(".hero__media"), heroIn = document.querySelector(".hero__in");
   var bannerBg = document.querySelector(".banner__bg"), banner = document.querySelector(".banner");
   var canalSec = document.getElementById("canal"), ruta = canalSec.querySelector("path"), avion = canalSec.querySelector(".canal__avion");
   var bar = document.getElementById("progress"), ticking = false;
@@ -355,7 +384,6 @@
     var y = scrollY, h = innerHeight;
     bar.style.transform = "scaleX(" + (y / (document.documentElement.scrollHeight - h)) + ")";
     if (!reduce) {
-      if (y < h) { heroMedia.style.transform = "translate3d(0," + y * 0.35 + "px,0)"; heroIn.style.transform = "translate3d(0," + y * 0.15 + "px,0)"; heroIn.style.opacity = 1 - y / (h * 0.9); }
       volar(h);
       var r = banner.getBoundingClientRect();
       if (r.bottom > 0 && r.top < h) {
@@ -368,21 +396,7 @@
   addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
   frame();
 
-  /* ---------- Tarjetas con inclinación suave (solo mouse) ---------- */
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reduce) {
-    document.querySelectorAll(".dest, .promo").forEach(function (c) {
-      c.addEventListener("mousemove", function (e) {
-        var b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - 0.5, yy = (e.clientY - b.top) / b.height - 0.5;
-        c.style.transform = "perspective(900px) rotateY(" + x * 6 + "deg) rotateX(" + -yy * 6 + "deg) translateY(-6px)";
-      });
-      c.addEventListener("mouseleave", function () { c.style.transform = ""; });
-    });
-  }
-
   /* ---------- Header, menú y animaciones ---------- */
-  var header = document.getElementById("header");
-  var onScroll = function () { header.classList.toggle("is-solid", scrollY > 40); };
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   var burger = document.getElementById("burger"), nav = document.getElementById("nav");
   burger.addEventListener("click", function () {
@@ -394,7 +408,7 @@
   });
 
   // Las tarjetas de cada grilla entran una detrás de la otra
-  document.querySelectorAll(".grid-clubes, .grid-portal, .grid-team, .grid-op").forEach(function (g) {
+  document.querySelectorAll(".grid-clubes, .grid-promo, .grid-portal, .grid-team, .grid-op").forEach(function (g) {
     g.querySelectorAll(".reveal").forEach(function (el, i) { el.style.setProperty("--d", (i % 4) * 0.1 + "s"); });
   });
   if ("IntersectionObserver" in window) {
