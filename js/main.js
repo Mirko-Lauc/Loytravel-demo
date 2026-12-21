@@ -67,7 +67,7 @@
   };
   function destCard(d, i) {
     return '<a href="#" class="dest reveal' + (d.destacado ? " dest--big" : "") + '" data-i="' + i + '" data-wa="Hola Loytravel, ' + (d.region === "deportes" ? "quiero consultar para nuestro club por: " : d.region === "eventos" || d.region === "cruceros" ? "quiero consultar por: " : "quiero consultar por un viaje a ") + esc(d.nombre) + '">' +
-      window.loyFoto(d) + '<span class="dest__zona">' + esc(d.zona) + "</span>" + (d.ejemplo ? '<span class="dest__ej">Ejemplo</span>' : "") +
+      window.loyFoto(d) + '<span class="dest__zona">' + esc(d.zona) + "</span>" + (d.ejemplo ? '<span class="dest__ej">Ejemplo</span>' : /^img\/club-/.test(d.img) ? '<span class="dest__ej dest__ej--foto">Foto ilustrativa</span>' : "") +
       '<div class="dest__body"><h3>' + esc(d.nombre) + "</h3><p>" + esc(d.txt) + "</p>" +
       '<span class="dest__cta">Consultar por WhatsApp <span>→</span></span></div></a>';
   }

@@ -608,3 +608,6 @@ h3{font-size:1.2rem}
 @keyframes sc-agua{to{stroke-dashoffset:-84}}
 @media (max-width:640px){.dest .dest__ej{right:auto;left:10px;top:42px;font-size:.6rem}.dest .dest__zona{white-space:nowrap;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}}
 @media (prefers-reduced-motion:reduce){.sc-agua{animation:none}}
+.dest__ej--foto{background:rgba(17,17,17,.72);color:#fff}
+.dest .dest__zona{background:rgba(17,17,17,.5);border-color:rgba(255,255,255,.35)}
+.grid-clubes .dest__body{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;width:100%;background:linear-gradient(180deg,transparent 15%,rgba(10,10,12,.82) 62%)}
