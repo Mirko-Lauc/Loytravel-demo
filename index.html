@@ -7,6 +7,17 @@
 <meta name="description" content="Loytravel, agencia de viajes en Córdoba. Viajes por Argentina, Brasil, Caribe, Latinoamérica, Estados Unidos, Europa y Asia, cruceros y viajes para clubes, con atención personalizada. Legajo 13782. Cotizá tu viaje por WhatsApp.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Loytravel">
+<meta property="og:title" content="Loytravel · Tu próximo viaje, armado a tu medida">
+<meta property="og:description" content="Agencia de viajes en Córdoba. Argentina, Brasil, Caribe, Latinoamérica, Estados Unidos, Europa y Asia, cruceros y viajes para clubes.">
+<meta property="og:url" content="https://mirko-lauc.github.io/Loytravel-demo/">
+<meta property="og:image" content="https://mirko-lauc.github.io/Loytravel-demo/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Loytravel", "description": "Agencia de viajes en Córdoba. Argentina, Brasil, Caribe, Latinoamérica, Estados Unidos, Europa y Asia, cruceros y viajes para clubes.", "image": "https://mirko-lauc.github.io/Loytravel-demo/img/compartir.jpg", "logo": "https://mirko-lauc.github.io/Loytravel-demo/img/logo.png", "url": "https://mirko-lauc.github.io/Loytravel-demo/", "telephone": "+5493512265069", "address": {"@type": "PostalAddress", "streetAddress": "Duarte Quirós 3419", "addressLocality": "Córdoba", "addressRegion": "Córdoba", "addressCountry": "AR"}, "openingHours": ["Mo-Fr 10:00-13:00", "Mo-Fr 14:00-18:00"], "sameAs": ["https://www.instagram.com/loytravelgroup"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -235,7 +246,7 @@
   <div class="wrap">
     <div class="sec__head reveal">
       <h2 data-k="promos.titulo">Salidas destacadas de la temporada</h2>
-      <p data-k="promos.sub">Cupos limitados. Consultá el precio actualizado por WhatsApp.</p>
+      <p data-k="promos.sub">Consultá disponibilidad y precio actualizado por WhatsApp.</p>
     </div>
     <div class="grid-promo" id="gridPromo"></div>
     <p class="demo-note">Promociones de ejemplo: las reemplazamos por las reales de Loytravel.</p>
@@ -344,7 +355,7 @@
         <li>Efectivo</li>
         <li>Dólares</li>
       </ul>
-      <p class="pay__dolar">Cotización del dólar BNA de hoy: <b id="dolarVenta2">…</b></p>
+      <p class="pay__dolar">Cotización del dólar BNA de hoy: <b id="dolarVenta2">…</b><small>Es una referencia y puede cambiar durante el día.</small></p>
     </div>
   </div>
 </section>
@@ -388,11 +399,28 @@
 
 <footer class="footer">
   <div class="wrap footer__in">
-    <div>
+    <div class="footer__marca">
       <img src="img/logo.png" alt="Loytravel" class="logo--foot" width="84" height="84" loading="lazy">
-      <p>Agencia de viajes · Córdoba, Argentina · Legajo 13782</p>
+      <p>Agencia de viajes en Córdoba. Viajes por Argentina y el mundo, armados a medida.</p>
     </div>
-    <p class="footer__by"><a href="#" class="footer__admin js-canal" hidden>Canal de difusión</a><span class="js-canal" hidden> · </span><a href="admin.html" class="footer__admin">Panel Loytravel</a> · Diseño y desarrollo: <a href="https://mirkosistemas.com" target="_blank" rel="noopener">Mirko Sistemas</a></p>
+    <nav aria-label="Destinos por región"><h3>Destinos</h3><ul id="footReg"></ul></nav>
+    <nav aria-label="Loytravel"><h3>Loytravel</h3><ul>
+      <li><a href="#clubes">Viajes para clubes</a></li>
+      <li><a href="#promos">Salidas destacadas</a></li>
+      <li><a href="#nosotros">Quiénes somos</a></li>
+      <li><a href="#como">Cómo trabajamos</a></li>
+      <li><a href="#faq">Preguntas frecuentes</a></li>
+    </ul></nav>
+    <div><h3>Contacto</h3><ul>
+      <li><a href="#" data-wa="Hola Loytravel, quiero consultar por un viaje">WhatsApp</a></li>
+      <li class="js-canal" hidden><a href="#" class="js-canal" hidden>Canal de difusión</a></li>
+      <li data-k="contacto.dir">Duarte Quirós 3419, Córdoba</li>
+      <li data-k="contacto.horario">Lunes a viernes de 10 a 13 y de 14 a 18 h</li>
+    </ul></div>
+  </div>
+  <div class="wrap footer__legal">
+    <p><span id="footLegal"></span>Legajo 13782 · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos y condiciones</a><span id="footFiscal"></span></p>
+    <p><a href="admin.html">Panel Loytravel</a> · Diseño y desarrollo: <a href="https://mirkosistemas.com" target="_blank" rel="noopener">Mirko Sistemas</a></p>
   </div>
 </footer>
 
@@ -401,6 +429,11 @@
 </a>
 
 <dialog class="modal pmodal" id="portalModal" aria-label="Material del portal digital">
+  <button class="modal__close" aria-label="Cerrar">×</button>
+  <div class="modal__body"></div>
+</dialog>
+
+<dialog class="modal dmodal" id="destModal" aria-labelledby="dmTitulo">
   <button class="modal__close" aria-label="Cerrar">×</button>
   <div class="modal__body"></div>
 </dialog>

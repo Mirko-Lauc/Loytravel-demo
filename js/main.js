@@ -21,7 +21,8 @@
 
   function bindWa(root) {
     (root || document).querySelectorAll("[data-wa]").forEach(function (a) {
-      a.href = waLink(a.getAttribute("data-wa"));
+      var num = a.getAttribute("data-wa-num");
+      a.href = num ? "https://wa.me/" + num + "?text=" + encodeURIComponent(a.getAttribute("data-wa")) : waLink(a.getAttribute("data-wa"));
       a.target = "_blank"; a.rel = "noopener";
     });
   }
@@ -62,11 +63,11 @@
       if (!v[0].test(d.nombre) || (r === "deportes") !== !v[1]) return false;
       dib = v[2]; fondo = v[1]; return true;
     });
-    return d.img ? '<img src="' + d.img + '" alt="' + esc(d.nombre) + '" loading="lazy">'
+    return d.img ? '<img src="' + esc(d.img) + '" alt="' + esc(d.nombre) + '" loading="lazy">'
       : '<div class="dest__ph dest__ph--' + r + '"' + (fondo ? ' style="background:' + fondo + '"' : "") + ' aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">' + (r === "deportes" || r === "eventos" ? "" : '<circle cx="140" cy="92" r="22" fill="#fff5"/>') + dib + "</svg></div>";
   };
   function destCard(d, i) {
-    return '<a href="#" class="dest reveal' + (d.destacado ? " dest--big" : "") + '" data-i="' + i + '" data-wa="Hola Loytravel, ' + (d.region === "deportes" ? "quiero consultar para nuestro club por: " : d.region === "eventos" || d.region === "cruceros" ? "quiero consultar por: " : "quiero consultar por un viaje a ") + esc(d.nombre) + '">' +
+    return '<a href="#" class="dest reveal' + (d.destacado ? " dest--big" : "") + '" data-i="' + i + '"' + (d.region === "deportes" ? "" : ' aria-haspopup="dialog"') + ' data-wa="Hola Loytravel, ' + (d.region === "deportes" ? "quiero consultar para nuestro club por: " : d.region === "eventos" || d.region === "cruceros" ? "quiero consultar por: " : "quiero consultar por un viaje a ") + esc(d.nombre) + '">' +
       '<span class="dest__foto">' + window.loyFoto(d) + (d.ejemplo ? '<span class="dest__ej">Ejemplo</span>' : /^img\/club-/.test(d.img) ? '<span class="dest__ej">Foto ilustrativa</span>' : "") + "</span>" +
       '<div class="dest__body"><h3>' + esc(d.nombre) + '</h3><span class="dest__zona">' + esc(d.zona) + "</span><p>" + esc(d.txt) + "</p>" +
       '<span class="dest__cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div></a>';
@@ -110,6 +111,57 @@
     chips.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("is-on", c === b); });
     filtro = b.dataset.f; filtrar(e);
   });
+
+  /* ---------- Ficha del destino: se abre al tocar una tarjeta ---------- */
+  var dm = document.getElementById("destModal"), dmBody = dm.querySelector(".modal__body");
+  function incluyeDe(d) {
+    if (d.incluye) return d.incluye;
+    if (d.region === "eventos") return "Entrada, pasajes, hotel y traslados, según lo que necesites.";
+    if (d.region === "cruceros") return "Crucero, traslados y asistencia al viajero, según lo que necesites.";
+    return "Aéreos, hotel, traslados y asistencia al viajero, según lo que necesites.";
+  }
+  function abrirFicha(i) {
+    var d = D[i], card = grid.querySelector('.dest[data-i="' + i + '"]');
+    var otros = D.map(function (x, k) { return k; }).filter(function (k) { return k !== +i && D[k].region === d.region; }).slice(0, 3);
+    dmBody.innerHTML = '<div class="ficha"><div class="ficha__foto">' + window.loyFoto(d) + (d.ejemplo ? '<span class="dest__ej">Ejemplo</span>' : "") + '</div><div class="ficha__txt">' +
+      '<p class="ficha__zona">' + esc(regName(d.region) + (d.zona ? " · " + d.zona : "")) + '</p><h2 id="dmTitulo" tabindex="-1">' + esc(d.nombre) + "</h2><p>" + esc(d.txt) + "</p>" +
+      "<dl>" + (d.epoca ? "<div><dt>Mejor época</dt><dd>" + esc(d.epoca) + "</dd></div>" : "") + "<div><dt>Qué armamos</dt><dd>" + esc(incluyeDe(d)) + "</dd></div>" +
+      "<div><dt>Precio</dt><dd>Te lo cotizamos según fecha y pasajeros.</dd></div></dl>" +
+      '<div class="ficha__btns"><button type="button" class="btn btn--primary" data-pedir="' + i + '">Pedir presupuesto</button><a class="btn btn--ghost" href="#" data-wa="' + esc(card.getAttribute("data-wa")) + '">Consultar por WhatsApp</a></div>' +
+      (otros.length ? '<div class="ficha__otros"><b>También en ' + esc(regName(d.region)) + "</b>" + otros.map(function (k) { return '<button type="button" data-ficha="' + k + '">' + esc(D[k].nombre) + "</button>"; }).join("") + "</div>" : "") + "</div></div>";
+    bindWa(dmBody);
+    if (!dm.open) { dm.showModal(); document.body.style.overflow = "hidden"; }
+    dm.scrollTop = 0; document.getElementById("dmTitulo").focus({ preventScroll: true });
+  }
+  grid.addEventListener("click", function (e) {
+    var c = e.target.closest(".dest"); if (!c || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); abrirFicha(c.dataset.i);
+  });
+  dm.addEventListener("close", function () { document.body.style.overflow = ""; });
+  dm.addEventListener("click", function (e) {
+    if (e.target === dm || e.target.closest(".modal__close")) { dm.close(); return; }
+    var o = e.target.closest("[data-ficha]"); if (o) { abrirFicha(o.dataset.ficha); return; }
+    var p = e.target.closest("[data-pedir]"); if (!p) return;
+    dm.close();
+    var campo = document.getElementById("formViaje").elements.destino;
+    campo.value = D[p.dataset.pedir].nombre; campo.classList.remove("is-bad");
+    campo.dispatchEvent(new Event("input", { bubbles: true }));
+    document.getElementById("solicitatuviaje").scrollIntoView();
+  });
+
+  /* ---------- Pie: regiones con salidas y datos legales ---------- */
+  var irA = function (f) { var b = chips.querySelector('[data-f="' + f + '"]'); if (b) b.click(); };
+  document.getElementById("footReg").innerHTML = REG.filter(function (r) { return r[0] !== "deportes" && D.some(function (d) { return d.region === r[0]; }); })
+    .map(function (r) { return '<li><a href="#destinos" data-ir="' + r[0] + '">' + r[1] + "</a></li>"; }).join("");
+  document.getElementById("footReg").addEventListener("click", function (e) { var a = e.target.closest("[data-ir]"); if (a) { q.value = ""; irA(a.dataset.ir); } });
+  document.getElementById("footLegal").textContent = [T["legal.razon"], T["legal.cuit"] && "CUIT " + T["legal.cuit"], T["legal.categoria"]].filter(Boolean).map(function (x) { return x + " · "; }).join("");
+  if (/^https?:\/\/([\w-]+\.)*(afip|arca)\.gob\.ar\/[^\s"<>]*$/.test(T["legal.fiscal"] || ""))
+    document.getElementById("footFiscal").innerHTML = ' · <a href="' + esc(T["legal.fiscal"]) + '" target="_blank" rel="noopener">Data Fiscal</a>';
+
+  /* En el celular, el botón flotante aparece después de la portada para no tapar el texto */
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+    document.body.classList.toggle("en-portada", es[0].isIntersecting);
+  }).observe(document.querySelector(".hero__in"));
 
   /* ---------- Promos ---------- */
   document.getElementById("gridPromo").innerHTML = window.LOY_PROMOS.map(function (p) {
@@ -196,12 +248,12 @@
   document.getElementById("gridTeam").innerHTML = window.LOY_EQUIPO.map(function (v) {
     var first = String(v.nombre).split(" ")[0];
     return '<article class="seller reveal">' + (v.ejemplo ? '<span class="op__tag">Ejemplo</span>' : "") +
-      '<div class="seller__top"><div class="seller__av">' + (v.foto ? '<img src="' + v.foto + '" alt="">' : USER_SVG) + '<span class="seller__on"></span></div>' +
+      '<div class="seller__top"><div class="seller__av">' + (v.foto ? '<img src="' + esc(v.foto) + '" alt="">' : USER_SVG) + '<span class="seller__on"></span></div>' +
       '<div><span class="seller__role">' + esc(v.rol) + "</span><h3>" + esc(v.nombre) + '</h3><span class="seller__esp">' + esc(v.esp) + "</span></div></div>" +
       '<div class="seller__ops">' + (v.opiniones || []).map(function (o) {
         return '<blockquote>' + STARS + "<p>“" + esc(o.texto) + "”</p><footer>— " + esc(o.autor) + "</footer></blockquote>";
       }).join("") + "</div>" +
-      '<a href="#" class="btn btn--wa btn--block" data-wa="Hola Loytravel, quiero hablar con ' + esc(first) + ' para armar un viaje">Hablar con ' + esc(first) + "</a></article>";
+      '<a href="#" class="btn btn--wa btn--block" data-wa="Hola Loytravel, quiero hablar con ' + esc(first) + ' para armar un viaje"' + (v.wa ? ' data-wa-num="' + esc(v.wa) + '"' : "") + '>Hablar con ' + esc(first) + "</a></article>";
   }).join("");
 
   /* ---------- Test: ¿Qué viaje es para vos? ---------- */

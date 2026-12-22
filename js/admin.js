@@ -83,6 +83,7 @@
         return '<div class="item__grid"><div>' + fImg(p + "img", "Foto", d.img) + "</div><div>" +
           '<div class="row2">' + fText(p + "nombre", "Nombre", d.nombre) + fText(p + "zona", "Zona", d.zona) + "</div>" +
           fText(p + "txt", "Descripción corta", d.txt, { area: true, rows: 2 }) +
+          '<div class="row2">' + fText(p + "epoca", "Mejor época (opcional)", d.epoca || "", { ph: "Diciembre a marzo" }) + fText(p + "incluye", "Qué incluye (opcional)", d.incluye || "", { ph: "Aéreo + 7 noches + traslados" }) + "</div>" +
           fSel(p + "region", "Región (es el filtro de la web)", d.region, [["nacionales", "Nacionales (Argentina)"], ["brasil", "Brasil"], ["caribe", "Caribe"], ["latam", "Latinoamérica"], ["eeuu", "Estados Unidos"], ["europa", "Europa"], ["asia", "Asia"], ["cruceros", "Cruceros"], ["mundo", "África y Oceanía"], ["eventos", "Eventos (Fórmula 1, recitales…)"], ["deportes", "Viaje para clubes (va en la sección Clubes)"]]) +
           '<label class="switch"><input type="checkbox" data-dej="' + i + '"' + (d.ejemplo ? " checked" : "") + '><span></span>Mostrar la etiqueta “Ejemplo”</label>' +
           '<label class="switch"><input type="checkbox" data-big="' + i + '"' + (d.destacado ? " checked" : "") + '><span></span>Destacado de la temporada (tarjeta grande)</label></div></div>';
@@ -143,6 +144,10 @@
       var t = C.textos;
       return card("Datos de contacto", fText(tp("contacto.dir"), "Dirección", t["contacto.dir"]) + fText(tp("contacto.horario"), "Horarios", t["contacto.horario"]) +
         fText(tp("contacto.ig"), "Instagram", t["contacto.ig"])) +
+        card("Datos legales", '<p class="muted">Se muestran en el pie de la web y en las páginas de Privacidad y Términos.</p><div class="row2">' +
+          fText(tp("legal.razon"), "Razón social", t["legal.razon"] || "") + fText(tp("legal.cuit"), "CUIT", t["legal.cuit"] || "", { ph: "30-00000000-0" }) + '</div><div class="row2">' +
+          fText(tp("legal.categoria"), "Categoría de la agencia", t["legal.categoria"] || "", { ph: "EVT" }) + fText(tp("legal.mail"), "Mail para consultas de datos personales", t["legal.mail"] || "") + "</div>" +
+          fText(tp("legal.fiscal"), "Link de Data Fiscal", t["legal.fiscal"] || "", { ph: "http://qr.afip.gob.ar/?qr=...", help: "Es el link que da ARCA con el Formulario 960/D." })) +
         card("Canal de difusión", fText(tp("contacto.canal"), "Link del canal de WhatsApp", t["contacto.canal"] || "", { ph: "https://whatsapp.com/channel/...", help: "Si lo dejás vacío, los botones del canal no se muestran." })) +
         card("WhatsApp", fText("WA", "Número de WhatsApp", C.WA, { help: "Con código de país, sin + ni espacios. Ej.: 5493512265069" }) +
           '<a class="btn btn--sm btn--dark" target="_blank" rel="noopener" href="https://wa.me/' + esc(C.WA) + '">Probar el número ↗</a>');

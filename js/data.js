@@ -26,7 +26,7 @@ window.LOY_TEXTOS = {
   "clubes.titulo": "Viajes para clubes de hockey y rugby",
   "clubes.sub": "Torneos, giras y campus, armados a pedido. Vos te ocupás del equipo y nosotros del viaje, con un solo contacto en la agencia.",
   "promos.titulo": "Salidas destacadas de la temporada",
-  "promos.sub": "Cupos limitados. Consultá el precio actualizado por WhatsApp.",
+  "promos.sub": "Consultá disponibilidad y precio actualizado por WhatsApp.",
   "nos.titulo": "Una agencia de Córdoba que te conoce por tu nombre",
   "nos.texto": "En Loytravel no vendemos paquetes de catálogo: escuchamos qué viaje querés y lo armamos con vos. Recorrimos en persona los destinos que recomendamos, así que te contamos lo que de verdad conviene.",
   "nos.foto": "img/nosotros.jpg",
@@ -36,6 +36,8 @@ window.LOY_TEXTOS = {
   "contacto.horario": "Lunes a viernes de 10 a 13 y de 14 a 18 h",
   "contacto.ig": "@loytravelgroup",
   "contacto.canal": "https://whatsapp.com/channel/0029Vb7KK95LI8YXiQWrCY0K",
+  // Datos legales: se cargan desde el panel. Mientras estén vacíos no se muestran en el pie.
+  "legal.razon": "", "legal.cuit": "", "legal.categoria": "", "legal.mail": "", "legal.fiscal": "",
   "portal.ver": "no",
   "portal.titulo": "Portal digital",
   "portal.sub": "Fotos y videos de nuestros destinos, para que veas cómo se vive cada viaje antes de elegir."
@@ -59,6 +61,7 @@ window.LOY_EQUIPO = [
 
 // Región: nacionales · brasil · caribe · latam · eeuu · europa · asia · cruceros · mundo · eventos (son los filtros de la web).
 // deportes = tipos de viaje para clubes: se muestran en su propia sección, no en Destinos.
+// epoca e incluye (opcionales): se ven en la ficha que se abre al tocar el destino.
 // destacado: tarjeta grande (la salida de la temporada). ejemplo: muestra la etiqueta "Ejemplo".
 window.LOY_DESTINOS = [
   { region: "nacionales", nombre: "Cataratas del Iguazú", zona: "Misiones", img: "img/iguazu.jpg", tags: [], ejemplo: true, destacado: true,
@@ -113,9 +116,9 @@ window.LOY_DESTINOS = [
 
 // Promociones del mes (EJEMPLO: reemplazar por las reales)
 window.LOY_PROMOS = [
-  { titulo: "Florianópolis en familia", detalle: "Aéreo desde Córdoba + 7 noches + traslados", etiqueta: "Enero", img: "img/floripa.jpg" },
-  { titulo: "Búzios para dos", detalle: "Aéreo + 7 noches con desayuno + traslados", etiqueta: "Luna de miel", img: "img/buzios.jpg" },
-  { titulo: "Costa do Sauípe all inclusive", detalle: "Aéreo + 7 noches todo incluido", etiqueta: "Últimos cupos", img: "img/resort.jpg" }
+  { titulo: "Bariloche en familia", detalle: "Aéreo + 5 noches con desayuno + traslados", etiqueta: "Nacional", img: "img/bariloche.jpg" },
+  { titulo: "Punta Cana all inclusive", detalle: "Aéreo + 7 noches todo incluido + traslados", etiqueta: "Caribe", img: "img/puntacana.jpg" },
+  { titulo: "Florianópolis en verano", detalle: "Aéreo desde Córdoba + 7 noches + traslados", etiqueta: "Brasil", img: "img/floripa.jpg" }
 ];
 
 // Portal digital (EJEMPLO: fotos de muestra hasta tener las de Loytravel)
