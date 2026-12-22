@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  document.documentElement.classList.add("js");
   /* ---------- Cambios hechos desde el panel (demo: guardados en este navegador) ---------- */
   try {
     var saved = JSON.parse(localStorage.getItem("loy_content") || "null");
@@ -51,9 +52,9 @@
   };
   // Algunos destinos tienen su propio dibujo, según el nombre
   var VARIANTES = [
-    [/catarata|iguaz/i, "linear-gradient(180deg,#7cc4e8,#3f9e6e 55%,#1f6b4c)", '<path d="M-10 120h130v180H-10ZM290 104h120v196H290Z" fill="#0f4d36"/><path d="M-10 120q20-20 40-6 20-20 44-4 24-16 46 10v14H-10ZM290 104q24-22 44-4 22-16 40 0 20-14 36 4v14H290Z" fill="#2f8a5d"/><path d="M104 128q24-16 48 0t48 0 48 0 56 0V290H104Z" fill="#e3f4fb"/><path d="M152 128q8 80-4 160M200 130q-6 80 4 160M248 128q8 80-2 160" stroke="#2f7f8f" stroke-opacity=".45" stroke-width="10" fill="none"/><path class="sc-agua" d="M122 134v156M137 130v160M170 126v164M184 130v160M216 134v156M232 130v160M264 126v164M282 130v160" stroke="#9fd3ea" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 14" fill="none"/><path class="sc-mov" d="M80 262q20-26 44-12 16-24 44-10 22-22 48-4 26-20 48 2 28-14 44 12 26-4 32 26H70Z" fill="#fffb"/>'],
-    [/salta|jujuy|norte|humahuaca/i, "linear-gradient(180deg,#5fb4e6,#f7d9a8 75%)", '<path d="M-10 170 80 96l70 50 80-64 80 56 100-40v220H-10Z" fill="#8c3b2a"/><path d="M-10 196 80 128l70 46 80-60 80 54 100-38v190H-10Z" fill="#c9613a"/><path d="M-10 222 80 160l70 42 80-56 80 52 100-36v160H-10Z" fill="#e59a4f"/><path d="M-10 248 80 192l70 38 80-52 80 50 100-34v130H-10Z" fill="#7f9a6a"/>'],
-    [/mendoza|cuyo/i, "linear-gradient(180deg,#f08a5d,#f9d29d 70%)", '<path d="M-10 200 70 110l50 50 74-92 70 92 50-46 96 86v110H-10Z" fill="#6b4a6e"/><path d="m194 68-28 35 16-4 14 11 12-9 14 2Z" fill="#fffc"/><path d="M-10 200h420v110H-10Z" fill="#4d7a3a"/><path d="M190 200-60 320M196 200 60 320M200 200 160 320M204 200l56 120M210 200l130 120M216 200l250 120" stroke="#2f5426" stroke-width="9"/>'],
+    [/catarata|iguaz/i, "#5fb0d4", '<path d="M-10 120h130v180H-10ZM290 104h120v196H290Z" fill="#0f4d36"/><path d="M-10 120q20-20 40-6 20-20 44-4 24-16 46 10v14H-10ZM290 104q24-22 44-4 22-16 40 0 20-14 36 4v14H290Z" fill="#2f8a5d"/><path d="M104 128q24-16 48 0t48 0 48 0 56 0V290H104Z" fill="#e3f4fb"/><path d="M152 128q8 80-4 160M200 130q-6 80 4 160M248 128q8 80-2 160" stroke="#2f7f8f" stroke-opacity=".45" stroke-width="10" fill="none"/><path class="sc-agua" d="M122 134v156M137 130v160M170 126v164M184 130v160M216 134v156M232 130v160M264 126v164M282 130v160" stroke="#9fd3ea" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 14" fill="none"/><path class="sc-mov" d="M80 262q20-26 44-12 16-24 44-10 22-22 48-4 26-20 48 2 28-14 44 12 26-4 32 26H70Z" fill="#fffb"/>'],
+    [/salta|jujuy|norte|humahuaca/i, "#f2cf9a", '<path d="M-10 170 80 96l70 50 80-64 80 56 100-40v220H-10Z" fill="#8c3b2a"/><path d="M-10 196 80 128l70 46 80-60 80 54 100-38v190H-10Z" fill="#c9613a"/><path d="M-10 222 80 160l70 42 80-56 80 52 100-36v160H-10Z" fill="#e59a4f"/><path d="M-10 248 80 192l70 38 80-52 80 50 100-34v130H-10Z" fill="#7f9a6a"/>'],
+    [/mendoza|cuyo/i, "#f4b183", '<path d="M-10 200 70 110l50 50 74-92 70 92 50-46 96 86v110H-10Z" fill="#6b4a6e"/><path d="m194 68-28 35 16-4 14 11 12-9 14 2Z" fill="#fffc"/><path d="M-10 200h420v110H-10Z" fill="#4d7a3a"/><path d="M190 200-60 320M196 200 60 320M200 200 160 320M204 200l56 120M210 200l130 120M216 200l250 120" stroke="#2f5426" stroke-width="9"/>'],
     [/torneo|encuentro|hockey/i, "", '<path d="M-10 190h420v130H-10Z" fill="#fff2"/><path d="M150 52 236 158q14 20 32 6" fill="none" stroke="#fffd" stroke-width="13" stroke-linecap="round"/><path d="M250 52 164 158q-14 20-32 6" fill="none" stroke="#FFB05C" stroke-width="13" stroke-linecap="round"/><g class="sc-bola"><circle cx="200" cy="66" r="13" fill="#fff"/></g>'],
     [/gira/i, "", '<path d="M-10 176h420" stroke="#fff5" stroke-width="5" stroke-dasharray="26 18"/><g class="sc-bob"><rect x="110" y="72" width="190" height="84" rx="14" fill="#fffd"/><path d="M124 86h36v30h-36Zm44 0h36v30h-36Zm44 0h36v30h-36Zm44 0h34v44h-34Z" fill="#33373d"/><path d="M110 134h146" stroke="#FF8200" stroke-width="7"/><circle cx="148" cy="158" r="15" fill="#17181b" stroke="#fff" stroke-width="5"/><circle cx="262" cy="158" r="15" fill="#17181b" stroke="#fff" stroke-width="5"/></g>']
   ];
@@ -66,11 +67,34 @@
     return d.img ? '<img src="' + esc(d.img) + '" alt="' + esc(d.nombre) + '" loading="lazy">'
       : '<div class="dest__ph dest__ph--' + r + '"' + (fondo ? ' style="background:' + fondo + '"' : "") + ' aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">' + (r === "deportes" || r === "eventos" ? "" : '<circle cx="140" cy="92" r="22" fill="#fff5"/>') + dib + "</svg></div>";
   };
+  /* ---------- Mapa del logo: la estrella es Córdoba y cada destino se mide desde ahí ----------
+     nombre (o parte), x e y en el dibujo, latitud y longitud. Un destino que no está acá se muestra igual, sin mapa. */
+  var LUGARES = [
+    [/iguaz|catarata/i, 219, 297, -25.69, -54.44], [/r[ií]o de janeiro/i, 246, 288, -22.91, -43.17], [/punta cana/i, 213, 195, 18.58, -68.4],
+    [/cus[ck]o|machu/i, 181, 268, -13.53, -71.97], [/bariloche/i, 166, 345, -41.13, -71.31], [/miami|orlando|florida/i, 184, 171, 25.76, -80.19],
+    [/jap[oó]n|tokio/i, 648, 153, 35.68, 139.69], [/florian[oó]polis/i, 233, 300, -27.6, -48.55], [/canc[uú]n|riviera maya|tulum/i, 164, 190, 21.16, -86.85],
+    [/salta|jujuy/i, 190, 292, -24.18, -65.3], [/b[uú]zios/i, 251, 286, -22.75, -41.88], [/mendoza/i, 180, 319, -32.89, -68.85],
+    [/porto de galinhas/i, 268, 254, -8.5, -35], [/macei[oó]/i, 266, 258, -9.65, -35.73], [/salvador|bah[ií]a/i, 257, 268, -12.97, -38.5],
+    [/sau[ií]pe/i, 259, 264, -12.44, -37.92], [/cartagena/i, 185, 213, 10.39, -75.51], [/torres del paine|calafate/i, 151, 384, -50.94, -73.41],
+    [/colonia/i, 206, 325, -34.47, -57.84], [/europa|par[ií]s/i, 367, 122, 48.86, 2.35]
+  ];
+  var CBA = [192, 314, -31.42, -64.18];
+  function lugar(d) {
+    var l = null;
+    if (d.region !== "eventos" && d.region !== "cruceros" && d.region !== "deportes") LUGARES.some(function (x) { return x[0].test(d.nombre) && (l = x); });
+    return l;
+  }
+  function km(l) { // distancia en línea recta, redondeada a decenas
+    var g = Math.PI / 180, a = Math.pow(Math.sin((l[3] - CBA[2]) * g / 2), 2) + Math.cos(CBA[2] * g) * Math.cos(l[3] * g) * Math.pow(Math.sin((l[4] - CBA[3]) * g / 2), 2);
+    return (Math.round(12742 * Math.asin(Math.sqrt(a)) / 10) * 10).toLocaleString("es-AR") + " km";
+  }
+
   function destCard(d, i) {
+    var l = lugar(d);
     return '<a href="#" class="dest reveal' + (d.destacado ? " dest--big" : "") + '" data-i="' + i + '"' + (d.region === "deportes" ? "" : ' aria-haspopup="dialog"') + ' data-wa="Hola Loytravel, ' + (d.region === "deportes" ? "quiero consultar para nuestro club por: " : d.region === "eventos" || d.region === "cruceros" ? "quiero consultar por: " : "quiero consultar por un viaje a ") + esc(d.nombre) + '">' +
       '<span class="dest__foto">' + window.loyFoto(d) + (d.ejemplo ? '<span class="dest__ej">Ejemplo</span>' : /^img\/club-/.test(d.img) ? '<span class="dest__ej">Foto ilustrativa</span>' : "") + "</span>" +
-      '<div class="dest__body"><h3>' + esc(d.nombre) + '</h3><span class="dest__zona">' + esc(d.zona) + "</span><p>" + esc(d.txt) + "</p>" +
-      '<span class="dest__cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div></a>';
+      '<div class="dest__body"><h3>' + esc(d.nombre) + '</h3><span class="dest__zona">' + esc(d.zona) + "</span>" +
+      (l ? '<span class="dest__km">' + km(l) + "</span>" : "") + "<p>" + esc(d.txt) + "</p></div></a>";
   }
   grid.innerHTML = D.map(function (d, i) { return d.region === "deportes" ? "" : destCard(d, i); }).join("");
   // Salidas para clubes: van en su propia sección
@@ -79,7 +103,7 @@
   list.innerHTML = D.map(function (d) { return '<option value="' + esc(d.nombre) + '">'; }).join("");
 
   var q = document.getElementById("q"), chips = document.getElementById("chips"), empty = document.getElementById("empty");
-  var filtro = "todos", TOPE = 13, abierto = false, verMas = document.getElementById("verMas");
+  var filtro = "todos", TOPE = 9, abierto = false, verMas = document.getElementById("verMas");
   var norm = function (s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
   function filtrar(e) {
     var t = norm(q.value.trim()), visibles = 0, n = 0, corta = filtro === "todos" && !t && !abierto;
@@ -97,12 +121,14 @@
     });
     verMas.hidden = !(corta && n > TOPE);
     empty.hidden = visibles > 0;
+    grid.classList.toggle("is-una", visibles === 1);
+    if (e) mapaFiltro();
   }
   // Filtros: solo las regiones que tienen al menos una salida cargada
   chips.innerHTML = '<button class="chip is-on" data-f="todos">Todos</button>' + REG.filter(function (r) {
     return r[0] !== "deportes" && D.some(function (d) { return d.region === r[0]; });
   }).map(function (r) { return '<button class="chip" data-f="' + r[0] + '">' + r[1] + "</button>"; }).join("") +
-    '<a class="chip chip--link" href="#clubes">Clubes →</a>';
+    '<a class="chip" href="#clubes">Clubes</a>';
   q.addEventListener("input", filtrar);
   verMas.addEventListener("click", function (e) { abierto = true; filtrar(e); });
   filtrar();
@@ -111,6 +137,66 @@
     chips.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("is-on", c === b); });
     filtro = b.dataset.f; filtrar(e);
   });
+
+  /* ---------- Mapa: la ruta sale de Córdoba hacia el destino que se está mirando ---------- */
+  var quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var mapa = document.getElementById("mapa"), mRuta = document.getElementById("mapaRuta"), mAvion = document.getElementById("mapaAvion"), mEst = document.getElementById("mapaEstrella"), mKm = document.getElementById("mapaKm"), mPts = document.getElementById("mapaPts");
+  var vista = [0, 0, 773, 433], cuadro = 0, activo = null, TODO = [0, 0, 773, 433];
+  mEst.setAttribute("d", "M0-10 2.35-3.24 9.51-3.09 3.8 1.24 5.88 8.09 0 4 -5.88 8.09-3.8 1.24-9.51-3.09-2.35-3.24Z");
+  mAvion.setAttribute("d", "M21 12c0-.8-.7-1.5-1.500-1.500H14L9 3H7l2.500 7.500H5L3.500 8.500H2L3 12l-1 3.500h1.500L5 13.500h4.500L7 21h2l5-7.500h5.500c.8 0 1.500-.7 1.500-1.500Z");
+  mPts.innerHTML = D.map(function (d, i) { var l = lugar(d); return l ? '<circle class="mapa__pt" data-p="' + i + '" cx="' + l[1] + '" cy="' + l[2] + '"/>' : ""; }).join("");
+  function encuadre(pts) { // zoom que muestra Córdoba y los puntos pedidos
+    var xs = pts.map(function (p) { return p[0]; }).concat(CBA[0]), ys = pts.map(function (p) { return p[1]; }).concat(CBA[1]);
+    var x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), y0 = Math.min.apply(0, ys), y1 = Math.max.apply(0, ys);
+    var w = Math.max((x1 - x0) * 1.5, (y1 - y0) * 1.7 * 1.35, 250), h = w * 433 / 773;
+    if (w > 640) return TODO;
+    return [Math.max(0, Math.min(773 - w, (x0 + x1 - w) / 2)), Math.max(0, Math.min(433 - h, (y0 + y1 - h) / 2)), w, h];
+  }
+  function pintar(l, k, v) {
+    var z = v[2] / 773; mapa.setAttribute("viewBox", v.join(" "));
+    mEst.setAttribute("transform", "translate(" + CBA[0] + " " + CBA[1] + ") scale(" + 1.5 * z + ")");
+    mPts.querySelectorAll("circle").forEach(function (c) { c.setAttribute("r", 4.6 * z); });
+    mRuta.style.display = mAvion.style.display = l ? "" : "none";
+    if (!l) return;
+    var dx = l[1] - CBA[0], dy = l[2] - CBA[1], c = [CBA[0] + dx / 2 + dy * 0.22, CBA[1] + dy / 2 - Math.abs(dx) * 0.22 - 6];
+    mRuta.setAttribute("d", "M" + CBA[0] + " " + CBA[1] + "Q" + c[0] + " " + c[1] + " " + l[1] + " " + l[2]);
+    var L = mRuta.getTotalLength(), p = mRuta.getPointAtLength(L * k), a = mRuta.getPointAtLength(Math.max(0, L * k - 1)), b = mRuta.getPointAtLength(Math.min(L, L * k + 1));
+    mRuta.setAttribute("stroke-width", 3 * z); mRuta.setAttribute("stroke-dasharray", L * k + " " + (L + 9));
+    mAvion.setAttribute("transform", "translate(" + p.x + " " + p.y + ") rotate(" + Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + ") scale(" + 1.5 * z + ") translate(-12 -12)");
+  }
+  function volarA(i, pts) { // i: destino a mostrar (o null) · pts: puntos que tienen que entrar en el mapa
+    var l = i == null ? null : lugar(D[i]), de = vista.slice(), a = l && !pts ? encuadre([[l[1], l[2]]]) : pts && pts.length ? encuadre(pts) : TODO, t0 = null;
+    activo = i;
+    mPts.querySelectorAll("circle").forEach(function (c) { c.classList.toggle("is-on", +c.dataset.p === i); });
+    mKm.innerHTML = l ? "<b>" + esc(D[i].nombre) + "</b>A " + km(l) + " de Córdoba, en línea recta" : "<b>Salimos desde Córdoba</b>Elegí una región o un destino y te mostramos el recorrido";
+    cancelAnimationFrame(cuadro);
+    if (quieto) { vista = a; pintar(l, 1, a); return; }
+    cuadro = requestAnimationFrame(function paso(t) {
+      t0 = t0 || t; var k = Math.min(1, (t - t0) / 1300), e = 1 - Math.pow(1 - k, 3);
+      vista = de.map(function (v, n) { return v + (a[n] - v) * Math.min(1, e * 1.25); });
+      pintar(l, Math.max(0.02, e), vista);
+      if (k < 1) cuadro = requestAnimationFrame(paso);
+    });
+  }
+  function mostrar(i) { if (i !== activo && lugar(D[i])) volarA(i); }
+  grid.addEventListener("pointerover", function (e) { var c = e.target.closest(".dest"); if (c && e.pointerType === "mouse") mostrar(+c.dataset.i); });
+  grid.addEventListener("focusin", function (e) { var c = e.target.closest(".dest"); if (c) mostrar(+c.dataset.i); });
+  if ("IntersectionObserver" in window) { // al bajar, el mapa sigue al destino que pasa por el centro de la pantalla
+    var mira = new IntersectionObserver(function (es) {
+      if (getComputedStyle(mapa.parentNode).position !== "sticky") return;
+      es.forEach(function (x) { if (x.isIntersecting && scrollY > 40 && Date.now() > espera) mostrar(+x.target.dataset.i); });
+    }, { rootMargin: "-49% 0px -49% 0px" });
+    grid.querySelectorAll(".dest").forEach(function (c) { mira.observe(c); });
+  }
+  var espera = 0; // recién elegida una región, el mapa se queda en ella hasta que se vuelve a bajar
+  function mapaFiltro() { // al elegir una región: se acerca a la zona y marca sus destinos
+    var vis = []; espera = Date.now() + 1500;
+    grid.querySelectorAll(".dest").forEach(function (el) { if (!el.hidden || filtro === "todos" && !q.value) vis.push(+el.dataset.i); });
+    mPts.querySelectorAll("circle").forEach(function (c) { c.classList.toggle("is-off", vis.indexOf(+c.dataset.p) < 0); });
+    var con = vis.filter(function (i) { return lugar(D[i]); }), pts = con.map(function (i) { var l = lugar(D[i]); return [l[1], l[2]]; });
+    if (filtro === "todos" && !q.value.trim()) volarA(null); else volarA(con.length ? con[0] : null, pts);
+  }
+  mapaFiltro();
 
   /* ---------- Ficha del destino: se abre al tocar una tarjeta ---------- */
   var dm = document.getElementById("destModal"), dmBody = dm.querySelector(".modal__body");
@@ -126,8 +212,8 @@
     dmBody.innerHTML = '<div class="ficha"><div class="ficha__foto">' + window.loyFoto(d) + (d.ejemplo ? '<span class="dest__ej">Ejemplo</span>' : "") + '</div><div class="ficha__txt">' +
       '<p class="ficha__zona">' + esc(regName(d.region) + (d.zona ? " · " + d.zona : "")) + '</p><h2 id="dmTitulo" tabindex="-1">' + esc(d.nombre) + "</h2><p>" + esc(d.txt) + "</p>" +
       "<dl>" + (d.epoca ? "<div><dt>Mejor época</dt><dd>" + esc(d.epoca) + "</dd></div>" : "") + "<div><dt>Qué armamos</dt><dd>" + esc(incluyeDe(d)) + "</dd></div>" +
-      "<div><dt>Precio</dt><dd>Te lo cotizamos según fecha y pasajeros.</dd></div></dl>" +
-      '<div class="ficha__btns"><button type="button" class="btn btn--primary" data-pedir="' + i + '">Pedir presupuesto</button><a class="btn btn--ghost" href="#" data-wa="' + esc(card.getAttribute("data-wa")) + '">Consultar por WhatsApp</a></div>' +
+      (lugar(d) ? "<div><dt>Desde Córdoba</dt><dd>" + km(lugar(d)) + " en línea recta</dd></div>" : "") + "<div><dt>Precio</dt><dd>Te lo cotizamos según fecha y pasajeros.</dd></div></dl>" +
+      '<div class="ficha__btns"><button type="button" class="btn btn--primary" data-pedir="' + i + '">Pedir presupuesto</button><a class="btn" href="#" data-wa="' + esc(card.getAttribute("data-wa")) + '">Consultar por WhatsApp</a></div>' +
       (otros.length ? '<div class="ficha__otros"><b>También en ' + esc(regName(d.region)) + "</b>" + otros.map(function (k) { return '<button type="button" data-ficha="' + k + '">' + esc(D[k].nombre) + "</button>"; }).join("") + "</div>" : "") + "</div></div>";
     bindWa(dmBody);
     if (!dm.open) { dm.showModal(); document.body.style.overflow = "hidden"; }
@@ -149,6 +235,13 @@
     document.getElementById("solicitatuviaje").scrollIntoView();
   });
 
+  // Galería: cada foto abre la ficha de su destino (si sigue cargado)
+  document.getElementById("gallery").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-destino]"); if (!b) return;
+    var i = D.findIndex(function (d) { return d.nombre === b.dataset.destino; });
+    if (i > -1) abrirFicha(i); else document.getElementById("destinos").scrollIntoView();
+  });
+
   /* ---------- Pie: regiones con salidas y datos legales ---------- */
   var irA = function (f) { var b = chips.querySelector('[data-f="' + f + '"]'); if (b) b.click(); };
   document.getElementById("footReg").innerHTML = REG.filter(function (r) { return r[0] !== "deportes" && D.some(function (d) { return d.region === r[0]; }); })
@@ -166,7 +259,7 @@
   /* ---------- Promos ---------- */
   document.getElementById("gridPromo").innerHTML = window.LOY_PROMOS.map(function (p) {
     return '<article class="promo reveal"><div class="promo__foto"><img src="' + esc(p.img) + '" alt="" loading="lazy">' +
-      (p.etiqueta ? '<span class="promo__tag">' + esc(p.etiqueta) + "</span>" : "") + '</div><div class="promo__body"><h3>' + esc(p.titulo) + "</h3><p>" + esc(p.detalle) + "</p>" +
+      '</div><div class="promo__body"><h3>' + esc(p.titulo) + "</h3><p>" + (p.etiqueta ? "<b>" + esc(p.etiqueta) + ".</b> " : "") + esc(p.detalle) + "</p>" +
       '<a href="#" class="btn btn--primary btn--sm" data-wa="Hola Loytravel, quiero el precio de la promo: ' + esc(p.titulo) + '">Consultar precio</a></div></article>';
   }).join("");
 
@@ -188,7 +281,7 @@
   document.getElementById("gridPortal").innerHTML = P.map(function (p, i) {
     return '<button type="button" class="pcard reveal" data-portal="' + i + '">' +
       (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy">' : "") +
-      '<span class="pcard__n">' + ("0" + (i + 1)).slice(-2) + "</span>" + (p.ejemplo ? '<span class="op__tag">Ejemplo</span>' : "") +
+      (p.ejemplo ? '<span class="op__tag">Ejemplo</span>' : "") +
       '<span class="pcard__body"><small>' + esc(p.sub || "") + "</small><h3>" + esc(p.titulo || "") + '</h3><span class="pcard__cta">Ver material</span></span></button>';
   }).join("");
   document.getElementById("portalNote").hidden = !P.some(function (p) { return p.ejemplo; });
@@ -198,7 +291,7 @@
     var bt = e.target.closest("[data-portal]"); if (!bt) return;
     var p = P[bt.dataset.portal], fotos = p.fotos || [], vids = (p.videos || []).filter(ytOk);
     lbFotos = fotos;
-    pmodal.querySelector(".modal__body").innerHTML = '<div class="pmodal__in"><div><p class="kicker">Portal digital' + (p.sub ? " · " + esc(p.sub) : "") + "</p><h3>" + esc(p.titulo) + "</h3></div>" +
+    pmodal.querySelector(".modal__body").innerHTML = '<div class="pmodal__in"><div><h3>' + esc(p.titulo) + "</h3><p>" + esc(p.sub || "") + "</p></div>" +
       (fotos.length ? '<h4>Fotos</h4><div class="pgal">' + fotos.map(function (f, j) {
         return '<button type="button" data-ph="' + j + '" aria-label="Ampliar foto ' + (j + 1) + '"><img src="' + esc(f) + '" alt="" loading="lazy"></button>';
       }).join("") + "</div>" : "") +
@@ -243,17 +336,14 @@
   }
 
   /* ---------- Equipo de ventas ---------- */
-  var USER_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="12"/><path d="M10 56c2-12 11-18 22-18s20 6 22 18"/></svg>';
-  var STARS = '<span class="stars" aria-label="5 de 5">★★★★★</span>';
   document.getElementById("gridTeam").innerHTML = window.LOY_EQUIPO.map(function (v) {
     var first = String(v.nombre).split(" ")[0];
-    return '<article class="seller reveal">' + (v.ejemplo ? '<span class="op__tag">Ejemplo</span>' : "") +
-      '<div class="seller__top"><div class="seller__av">' + (v.foto ? '<img src="' + esc(v.foto) + '" alt="">' : USER_SVG) + '<span class="seller__on"></span></div>' +
-      '<div><span class="seller__role">' + esc(v.rol) + "</span><h3>" + esc(v.nombre) + '</h3><span class="seller__esp">' + esc(v.esp) + "</span></div></div>" +
+    return '<article class="seller reveal"><div class="seller__top">' + (v.foto ? '<div class="seller__av"><img src="' + esc(v.foto) + '" alt=""></div>' : "") +
+      "<div><h3>" + esc(v.nombre) + '</h3><span class="seller__role">' + esc(v.rol) + (v.ejemplo ? " (ejemplo)" : "") + "</span><p>" + esc(v.esp) + "</p></div></div>" +
       '<div class="seller__ops">' + (v.opiniones || []).map(function (o) {
-        return '<blockquote>' + STARS + "<p>“" + esc(o.texto) + "”</p><footer>— " + esc(o.autor) + "</footer></blockquote>";
+        return "<blockquote><p>“" + esc(o.texto) + "”</p><footer>" + esc(o.autor) + "</footer></blockquote>";
       }).join("") + "</div>" +
-      '<a href="#" class="btn btn--wa btn--block" data-wa="Hola Loytravel, quiero hablar con ' + esc(first) + ' para armar un viaje"' + (v.wa ? ' data-wa-num="' + esc(v.wa) + '"' : "") + '>Hablar con ' + esc(first) + "</a></article>";
+      '<a href="#" class="btn" data-wa="Hola Loytravel, quiero hablar con ' + esc(first) + ' para armar un viaje"' + (v.wa ? ' data-wa-num="' + esc(v.wa) + '"' : "") + ">Hablar con " + esc(first) + "</a></article>";
   }).join("");
 
   /* ---------- Test: ¿Qué viaje es para vos? ---------- */
@@ -282,28 +372,37 @@
     "Japón": { ciudad: 3, solo: 2, largo: 3, primavera: 2 }
   };
   var quiz = document.getElementById("quiz"), qi = 0, ans = [];
-  function drawQ() {
-    var d = QZ[qi];
-    quiz.innerHTML = '<div class="quiz__top"><span>Pregunta ' + (qi + 1) + " de " + QZ.length + '</span><div class="quiz__bar"><i style="width:' + (qi / QZ.length * 100) + '%"></i></div></div>' +
-      '<h3 class="quiz__q">' + d.q + '</h3><div class="quiz__ops">' +
-      d.ops.map(function (o, i) { return '<button type="button" class="quiz__op" data-i="' + i + '">' + o[0] + "</button>"; }).join("") + "</div>" +
-      (qi ? '<button type="button" class="quiz__back">← Volver</button>' : "");
-    quiz.classList.remove("is-anim"); void quiz.offsetWidth; quiz.classList.add("is-anim");
-  }
-  function drawResult() {
+  // La foto muestra el destino que por ahora mejor va con las respuestas
+  var qFoto = document.getElementById("quizFoto"), qActual = "";
+  function mejor() {
     var tags = ans.map(function (a) { return a[1]; }), best = null, bestScore = -1;
     Object.keys(REC).filter(function (k) { return window.LOY_DESTINOS.some(function (x) { return x.nombre === k; }); }).forEach(function (k) {
       var sc = tags.reduce(function (t, g) { return t + (REC[k][g] || 0); }, 0);
       if (sc > bestScore) { bestScore = sc; best = k; }
     });
-    var d = window.LOY_DESTINOS.filter(function (x) { return x.nombre === best; })[0] || window.LOY_DESTINOS[0];
+    return window.LOY_DESTINOS.filter(function (x) { return x.nombre === best; })[0] || window.LOY_DESTINOS[0];
+  }
+  function ponerFoto(d) {
+    if (d.nombre === qActual) return;
+    qActual = d.nombre; qFoto.insertAdjacentHTML("beforeend", window.loyFoto(d));
+    while (qFoto.children.length > 2) qFoto.firstElementChild.remove();
+  }
+  function drawQ() {
+    var d = QZ[qi];
+    quiz.innerHTML = '<h3 class="quiz__q">' + d.q + '</h3><div class="quiz__ops">' +
+      d.ops.map(function (o, i) { return '<button type="button" class="quiz__op" data-i="' + i + '">' + o[0] + "</button>"; }).join("") + "</div>" +
+      '<div class="quiz__pie">' + (qi ? '<button type="button" class="quiz__back">Volver</button>' : "") + "<span>Pregunta " + (qi + 1) + " de " + QZ.length + "</span></div>";
+    ponerFoto(mejor());
+    quiz.classList.remove("is-anim"); void quiz.offsetWidth; quiz.classList.add("is-anim");
+  }
+  function drawResult() {
+    var d = mejor(); ponerFoto(d);
     var msg = "Hola Loytravel! Hice el test de la web y me salió " + d.nombre + ".\n" +
       ans.map(function (a, i) { return "• " + QZ[i].q + " " + a[0]; }).join("\n") + "\n¿Me pasan opciones?";
-    quiz.innerHTML = '<div class="quiz__res"><div class="quiz__resimg">' + window.loyFoto(d) + '</div><div class="quiz__restxt">' +
-      '<span class="kicker">Tu destino ideal es</span><h3>' + esc(d.nombre) + "</h3><p>" + esc(d.txt) + "</p>" +
-      '<div class="quiz__tags">' + ans.map(function (a) { return esc(a[0]); }).join(" · ") + "</div>" +
-      '<div class="hero__btns"><a class="btn btn--primary" target="_blank" rel="noopener" href="' + waLink(msg) + '">Quiero mi propuesta para ' + esc(d.nombre) + '</a>' +
-      '<button type="button" class="btn btn--ghost quiz__again">Hacer el test de nuevo</button></div></div></div>';
+    quiz.innerHTML = '<div class="quiz__res"><h3>' + esc(d.nombre) + "</h3><p>Es el destino que mejor va con lo que elegiste. " + esc(d.txt) + "</p>" +
+      '<p class="quiz__tags">' + ans.map(function (a) { return esc(a[0]); }).join(" · ") + "</p>" +
+      '<div class="hero__btns"><a class="btn btn--primary" target="_blank" rel="noopener" href="' + waLink(msg) + '">Quiero mi propuesta</a>' +
+      '<button type="button" class="btn btn--claro quiz__again">Hacer el test de nuevo</button></div></div>';
     quiz.classList.remove("is-anim"); void quiz.offsetWidth; quiz.classList.add("is-anim");
   }
   quiz.addEventListener("click", function (e) {
@@ -346,7 +445,7 @@
   var prev = document.getElementById("waPrev");
   function pintarPrev() {
     var h = new Date(), hh = ("0" + h.getHours()).slice(-2) + ":" + ("0" + h.getMinutes()).slice(-2);
-    prev.innerHTML = esc(armarMsg()).replace(/\n/g, "<br>") + '<span class="waprev__time">' + hh + " ✓✓</span>";
+    prev.innerHTML = esc(armarMsg()).replace(/\n/g, "<br>") + '<span class="waprev__time">' + hh + "</span>";
   }
   form.addEventListener("input", pintarPrev); form.addEventListener("change", pintarPrev); pintarPrev();
   form.addEventListener("submit", function (e) {
@@ -423,7 +522,7 @@
   /* ---------- Parallax y barra de progreso ---------- */
   var bannerBg = document.querySelector(".banner__bg"), banner = document.querySelector(".banner");
   var canalSec = document.getElementById("canal"), ruta = canalSec.querySelector("path"), avion = canalSec.querySelector(".canal__avion");
-  var bar = document.getElementById("progress"), ticking = false;
+  var ticking = false;
   // El avión recorre la línea punteada a medida que se baja por la página
   function volar(h) {
     var r = canalSec.getBoundingClientRect();
@@ -433,8 +532,7 @@
     avion.style.transform = "translate(" + a.x * sx + "px," + a.y * sy + "px) rotate(" + Math.atan2((b.y - c.y) * sy, (b.x - c.x) * sx) + "rad)";
   }
   function frame() {
-    var y = scrollY, h = innerHeight;
-    bar.style.transform = "scaleX(" + (y / (document.documentElement.scrollHeight - h)) + ")";
+    var h = innerHeight;
     if (!reduce) {
       volar(h);
       var r = banner.getBoundingClientRect();
@@ -460,7 +558,7 @@
   });
 
   // Las tarjetas de cada grilla entran una detrás de la otra
-  document.querySelectorAll(".grid-clubes, .grid-promo, .grid-portal, .grid-team, .grid-op").forEach(function (g) {
+  document.querySelectorAll(".steps, .gallery, .grid-clubes, .grid-promo, .grid-portal, .grid-op").forEach(function (g) {
     g.querySelectorAll(".reveal").forEach(function (el, i) { el.style.setProperty("--d", (i % 4) * 0.1 + "s"); });
   });
   if ("IntersectionObserver" in window) {

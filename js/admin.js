@@ -66,13 +66,12 @@
     portada: function () {
       var t = C.textos;
       return card("Textos de la portada",
-          fText(tp("hero.kicker"), "Frase chica de arriba", t["hero.kicker"]) +
-          '<div class="row2">' + fText(tp("hero.t1"), "Título (línea blanca)", t["hero.t1"]) + fText(tp("hero.t2"), "Título (línea naranja)", t["hero.t2"]) + "</div>" +
+          '<div class="row2">' + fText(tp("hero.t1"), "Título, primer renglón (hasta 20 letras)", t["hero.t1"]) + fText(tp("hero.t2"), "Título, segundo renglón (hasta 20 letras)", t["hero.t2"]) + "</div>" +
           fText(tp("hero.lead"), "Texto de presentación", t["hero.lead"], { area: true })) +
         card("Fotos de la portada", '<p class="muted">Son seis franjas que se abren de a una. Usá fotos de buena calidad, con lo importante en el centro. En el lugar escribí “Destino · País”.</p><div class="row3">' +
           [1, 2, 3, 4, 5, 6].map(function (i) { return '<div>' + fImg(tp("hero.f" + i), "Foto " + i, t["hero.f" + i]) + fText(tp("hero.p" + i), "Lugar de la foto", t["hero.p" + i]) + "</div>"; }).join("") + "</div>") +
-        card("Banner de la temporada", fText(tp("banner.titulo"), "Frase", t["banner.titulo"], { area: true, rows: 2 }) + fImg(tp("banner.foto"), "Foto de fondo", t["banner.foto"])) +
-        card("Sección “Viajes para clubes”", fText(tp("clubes.kicker"), "Texto chico de arriba", t["clubes.kicker"]) + fText(tp("clubes.titulo"), "Título", t["clubes.titulo"]) +
+        card("Banner de la temporada", fText(tp("banner.titulo"), "Título (corto, hasta 35 letras)", t["banner.titulo"]) + fImg(tp("banner.foto"), "Foto de fondo", t["banner.foto"])) +
+        card("Sección “Viajes para clubes”", fText(tp("clubes.titulo"), "Título", t["clubes.titulo"]) +
           fText(tp("clubes.sub"), "Bajada", t["clubes.sub"], { area: true, rows: 3, help: "Las tarjetas de esta sección se cargan en Destinos, eligiendo la región “Viaje para clubes”." })) +
         card("Títulos de secciones", fText(tp("dest.titulo"), "Título de Destinos", t["dest.titulo"]) + fText(tp("dest.sub"), "Bajada de Destinos", t["dest.sub"], { area: true, rows: 2 }) +
           fText(tp("promos.titulo"), "Título de Promociones", t["promos.titulo"]) + fText(tp("promos.sub"), "Bajada de Promociones", t["promos.sub"]));
@@ -123,7 +122,7 @@
         }, { texto: "", nombre: "", destino: "" });
     },
     equipo: function () {
-      return '<p class="muted note">Cada asesor aparece con su foto (o el ícono de usuario si no cargás una), su especialidad, opiniones de sus clientes y un botón para hablar con él por WhatsApp.</p>' +
+      return '<p class="muted note">Cada asesor aparece con su foto (si la cargás), su especialidad, opiniones de sus clientes y un botón para hablar con él por WhatsApp.</p>' +
         list("EQUIPO", "asesor", function (d, i) {
           var p = "EQUIPO." + i + ".";
           return '<div class="item__grid"><div>' + fImg(p + "foto", "Foto (opcional)", d.foto || "img/favicon.png") + "</div><div>" +
@@ -138,7 +137,7 @@
     nosotros: function () {
       var t = C.textos;
       return card("Quiénes somos", '<div class="item__grid"><div>' + fImg(tp("nos.foto"), "Foto del equipo u oficina", t["nos.foto"]) + "</div><div>" +
-        fText(tp("nos.titulo"), "Título", t["nos.titulo"]) + fText(tp("nos.texto"), "Texto", t["nos.texto"], { area: true, rows: 6 }) + "</div></div>");
+        fText(tp("nos.titulo"), "Título (corto, hasta 30 letras)", t["nos.titulo"]) + fText(tp("nos.texto"), "Texto", t["nos.texto"], { area: true, rows: 6 }) + "</div></div>");
     },
     contacto: function () {
       var t = C.textos;

@@ -26,13 +26,10 @@
 <link rel="apple-touch-icon" href="img/logo.png">
 </head>
 <body>
-<div class="progress" id="progress"></div>
-
 <!-- Barra superior: dólar del día -->
 <div class="topbar">
   <div class="wrap topbar__in">
     <span class="dolar" id="dolar" aria-live="polite">
-      <span class="dolar__dot"></span>
       Dólar BNA hoy: <b id="dolarCompra">…</b> compra · <b id="dolarVenta">…</b> venta
     </span>
     <span class="topbar__legajo">Agencia habilitada · Legajo 13782</span>
@@ -64,10 +61,10 @@
 <!-- PORTADA: seis destinos en franjas (las fotos y nombres salen de hero.f1 a hero.f6) -->
 <section class="hero" id="inicio">
   <div class="hero__in">
-    <p class="kicker" data-k="hero.kicker">Viajes nacionales e internacionales</p>
-    <h1><span data-k="hero.t1">Tu próximo viaje,</span> <span class="accent" data-k="hero.t2">armado a tu medida.</span></h1>
-    <p class="hero__lead" data-k="hero.lead">Somos una agencia de Córdoba con años de experiencia y destinos que conocemos en persona. Te asesoramos de principio a fin, y te acompañamos durante todo el viaje.</p>
-    <div class="hero__btns">
+    <h1><span data-k="hero.t1">Tu próximo viaje,</span> <span data-k="hero.t2">armado a tu medida</span></h1>
+    <div>
+    <p class="hero__lead" data-k="hero.lead">Somos una agencia de Córdoba. Te asesoramos de principio a fin y te acompañamos durante todo el viaje, en Argentina y en el mundo.</p>
+    <div class="hero__fila"><div class="hero__btns">
       <a href="#solicitatuviaje" class="btn btn--primary">Solicitá tu viaje</a>
       <a href="#destinos" class="btn btn--ghost">Ver destinos</a>
     </div>
@@ -76,36 +73,26 @@
       <button type="button" data-h="p" aria-label="Pausar el carrusel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
       <button type="button" data-h="1" aria-label="Destino siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       <span id="heroN"></span>
+    </div></div>
     </div>
   </div>
   <div class="franjas" id="franjas" role="group" aria-label="Destinos de la portada"></div>
 </section>
 
-<section class="datos" aria-label="Datos de la agencia">
-  <ul class="wrap">
-    <li><b>Legajo 13782</b>Agencia habilitada</li>
-    <li><b>Atención personalizada</b>Un asesor para tu viaje</li>
-    <li><b>Cuotas</b>Con tarjeta de crédito</li>
-    <li><b>Oficina en Córdoba</b>Duarte Quirós 3419</li>
-  </ul>
-</section>
-
-<!-- DESTINOS + BUSCADOR -->
-<section class="sec" id="destinos">
-  <div class="wrap">
-    <div class="sec__head reveal">
-      <h2 data-k="dest.titulo">¿A dónde querés viajar?</h2>
-      <p data-k="dest.sub">Buscá tu destino y consultanos. Te armamos el paquete con aéreos, hotel y traslados según tus fechas.</p>
-    </div>
-
-    <div class="search reveal" role="search">
-      <label class="search__box">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <input type="search" id="q" placeholder="Buscá un destino: Bariloche, Río, Cusco, Europa…" autocomplete="off">
-      </label>
-      <div class="chips" id="chips" aria-label="Regiones"></div>
-    </div>
-
+<!-- DESTINOS: el mapa del logo queda fijo, con la estrella en Córdoba, y los destinos pasan al costado -->
+<section class="destinos" id="destinos">
+  <div class="mapa">
+    <h2 data-k="dest.titulo">¿A dónde querés viajar?</h2>
+    <label class="search__box" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input type="search" id="q" placeholder="Bariloche, Río, Cusco, Europa…" aria-label="Buscar un destino" autocomplete="off">
+    </label>
+    <div class="chips" id="chips" role="group" aria-label="Regiones"></div>
+    <svg class="mapa__dibujo" id="mapa" viewBox="0 0 773 433" aria-hidden="true"><path class="mapa__tierra" d="M547 15Q550 11 552 11Q555 12 556 14Q558 16 564 17Q569 18 570 20Q570 23 568 27Q567 31 575 33Q584 35 590 34Q597 33 602 39Q607 44 613 44Q620 43 624 40Q628 38 633 39Q639 40 643 43Q647 45 652 46Q658 46 661 49Q664 51 669 51Q674 51 677 52Q680 53 684 51Q687 50 703 57Q719 64 719 66Q720 69 719 69Q718 70 713 69Q709 68 706 68Q703 69 703 73Q703 78 692 84Q682 90 682 95Q683 101 680 106Q677 111 675 111Q673 110 672 107Q670 103 671 100Q671 96 674 91Q677 87 675 85Q674 83 672 83Q669 84 666 87Q664 91 655 91Q646 90 641 93Q637 96 635 98Q633 101 633 103Q633 105 640 107Q646 110 647 114Q649 118 647 118Q646 119 643 125Q640 132 634 137Q628 141 628 148Q628 155 622 150Q617 145 615 144Q613 144 610 144Q608 145 612 155Q617 165 617 168Q617 171 614 177Q610 183 600 186Q590 189 590 191Q590 193 593 198Q597 203 597 206Q597 209 595 211Q593 213 591 212Q589 212 586 210Q583 207 579 207Q575 208 574 204Q572 201 569 199Q565 197 562 192Q558 188 554 187Q551 186 543 192Q536 198 534 205Q532 212 530 213Q528 214 526 211Q524 209 519 199Q515 190 510 185Q504 181 500 179Q497 178 489 177Q482 177 473 173Q464 170 464 171Q464 173 467 176Q470 180 476 180Q481 180 483 184Q485 187 481 191Q477 196 465 200Q453 205 454 208Q456 210 462 210Q468 210 468 212Q468 214 466 219Q463 224 454 234Q445 244 445 247Q444 250 446 260Q448 270 442 276Q436 282 436 287Q436 292 432 299Q428 305 430 310Q432 314 427 315Q422 315 416 319Q410 324 403 324Q396 325 394 323Q392 322 392 317Q391 312 386 297Q381 281 381 276Q381 271 382 265Q384 259 383 254Q382 250 379 244Q376 239 375 233Q375 227 369 223Q362 220 356 222Q351 223 343 223Q336 223 332 221Q329 219 324 212Q320 206 320 198Q321 189 322 185Q324 181 336 168Q348 155 345 152Q342 149 342 143Q342 138 344 137Q346 136 350 135Q355 135 356 133Q358 132 357 130Q356 128 352 128Q348 128 347 126Q346 124 353 122Q360 120 370 111Q381 103 384 104Q387 105 393 105Q399 105 405 99Q410 94 411 91Q412 89 409 86Q406 83 406 79Q406 76 408 72Q410 69 408 69Q407 69 403 74Q399 79 398 80Q397 82 398 86Q399 90 395 95Q392 100 390 99Q387 99 385 96Q384 92 380 92Q377 93 375 91Q374 90 374 86Q375 82 381 76Q387 70 390 64Q393 59 397 54Q401 50 406 48Q411 46 414 46Q418 46 421 48Q423 50 431 54Q439 57 442 61Q445 64 447 62Q449 60 453 60Q456 60 459 58Q463 56 468 56Q474 56 477 53Q481 51 485 51Q490 52 490 48Q490 45 492 41Q494 37 496 37Q498 37 500 40Q503 43 508 40Q514 37 515 35Q516 33 523 27Q530 21 533 20Q537 18 541 19Q545 19 547 15ZM472 21Q475 19 482 17Q489 15 489 17Q489 18 484 20Q480 22 476 26Q471 30 470 32Q468 34 468 39Q469 43 466 43Q464 43 463 41Q463 38 466 31Q470 24 472 21ZM142 30Q145 28 147 28Q150 28 155 32Q159 35 165 36Q172 37 173 41Q174 46 174 48Q174 51 171 52Q169 54 170 56Q172 58 175 58Q178 57 181 54Q184 52 186 47Q189 42 190 43Q192 44 193 48Q195 52 197 55Q199 58 201 58Q203 58 206 54Q209 51 210 52Q211 52 210 56Q210 60 203 64Q197 67 189 74Q182 80 180 84Q178 87 178 90Q179 94 186 98Q193 102 195 107Q198 111 201 111Q204 111 206 105Q208 99 209 91Q210 84 211 82Q213 80 215 80Q218 79 221 81Q225 84 226 87Q228 91 233 91Q238 91 239 95Q241 100 245 104Q249 108 247 112Q246 116 248 118Q251 121 250 122Q250 124 248 124Q246 125 244 123Q243 122 243 119Q243 115 235 116Q228 117 227 119Q226 120 228 125Q229 130 223 131Q218 133 212 138Q206 143 202 148Q198 154 192 158Q186 163 184 168Q183 173 178 170Q174 167 165 168Q155 169 152 171Q149 173 147 177Q145 182 145 185Q145 188 147 190Q149 192 151 192Q154 192 157 190Q161 188 163 188Q165 189 163 193Q162 197 166 199Q169 201 169 207Q168 212 160 206Q151 200 140 196Q129 192 126 184Q123 176 114 165Q105 155 104 152Q103 150 103 144Q103 139 106 129Q109 119 107 117Q106 116 105 112Q105 108 102 102Q99 95 89 90Q80 85 73 86Q66 87 63 91Q59 94 57 95Q54 95 50 93Q46 90 44 88Q43 85 43 82Q44 80 48 77Q53 75 50 72Q47 70 47 69Q47 68 51 66Q56 64 55 60Q55 56 64 50Q73 45 85 47Q98 49 104 51Q110 54 119 51Q129 49 135 50Q141 52 144 53Q148 54 149 56Q151 59 155 59Q159 60 160 58Q161 56 156 54Q151 53 151 50Q151 47 149 44Q147 41 143 42Q139 42 138 41Q138 41 139 36Q140 32 142 30ZM193 32Q195 30 197 31Q199 31 199 33Q199 34 195 36Q192 38 190 40Q189 42 184 40Q180 39 180 38Q180 36 181 34Q183 32 187 33Q191 34 193 32ZM211 33Q217 34 220 33Q223 32 224 35Q225 37 231 42Q237 47 238 51Q239 56 242 59Q245 63 245 65Q244 67 241 67Q238 67 238 72Q238 77 236 78Q235 80 233 80Q231 80 224 75Q217 71 217 69Q217 68 221 64Q226 61 225 57Q224 53 221 51Q217 49 214 50Q210 51 206 47Q202 43 202 40Q202 38 203 35Q205 33 211 33ZM327 68Q331 66 334 67Q336 68 336 70Q336 72 333 74Q330 75 327 75Q325 75 324 72Q323 69 327 68ZM352 97Q353 95 355 96Q358 97 359 100Q359 104 361 106Q363 108 363 111Q363 114 361 115Q360 116 358 116Q356 116 354 114Q353 113 354 109Q354 105 353 103Q351 100 352 97ZM645 153Q650 148 652 148Q654 149 653 152Q653 155 650 156Q648 158 643 158Q639 159 645 153ZM185 212Q191 209 204 211Q217 213 220 215Q223 218 229 220Q235 223 237 228Q240 234 253 239Q267 244 269 247Q271 250 264 259Q258 269 257 274Q257 279 253 283Q249 287 243 289Q238 291 235 294Q232 297 229 302Q226 308 221 313Q217 319 214 321Q212 323 208 325Q203 326 203 329Q203 332 201 334Q200 337 195 338Q190 340 185 344Q181 349 181 353Q182 358 176 362Q170 366 170 370Q171 375 166 381Q161 388 159 392Q158 396 157 397Q156 399 152 399Q148 400 146 396Q145 393 147 381Q149 370 152 366Q156 362 158 350Q160 338 164 328Q169 319 175 301Q181 283 180 280Q180 276 175 271Q171 265 168 254Q165 243 167 239Q169 235 174 230Q178 225 179 220Q180 215 185 212ZM582 224Q582 221 585 223Q588 225 588 228Q589 232 592 236Q595 240 595 243Q596 246 593 245Q590 244 583 237Q577 230 576 228Q576 227 579 227Q582 227 582 224ZM610 227Q616 222 618 222Q621 223 622 229Q623 235 621 238Q619 241 616 242Q613 242 609 240Q605 238 605 235Q604 233 610 227ZM666 240Q669 239 674 239Q678 240 684 243Q690 246 693 249Q696 253 690 254Q684 255 681 254Q678 254 670 248Q662 242 666 240ZM659 265Q663 262 666 262Q670 263 672 266Q674 270 677 272Q681 275 683 275Q685 275 686 270Q687 266 688 266Q690 266 695 272Q699 278 710 288Q720 298 722 301Q724 305 725 310Q726 316 724 321Q722 325 722 329Q722 332 720 335Q719 337 711 337Q703 338 696 332Q690 326 685 324Q681 323 677 320Q674 317 666 318Q658 320 649 323Q640 326 637 325Q634 324 633 318Q631 312 628 306Q625 301 625 294Q625 288 627 286Q630 284 634 283Q639 282 643 276Q648 270 651 269Q655 268 659 265ZM462 271Q467 267 468 267Q470 268 469 276Q468 284 466 289Q465 295 462 296Q459 297 458 294Q456 292 457 284Q458 276 462 271ZM155 404Q157 401 159 403Q162 406 161 408Q160 410 158 410Q156 410 155 409Q154 408 155 404Z"/><g id="mapaPts"></g><path class="mapa__ruta" id="mapaRuta"/><path class="mapa__estrella" id="mapaEstrella"/><path class="mapa__avion" id="mapaAvion"/></svg>
+    <p class="mapa__km" id="mapaKm"></p>
+  </div>
+  <div class="destinos__lista">
+    <p class="destinos__sub" data-k="dest.sub">Te armamos el paquete con aéreos, hotel y traslados según tus fechas.</p>
     <div class="grid-dest" id="gridDest"></div>
     <div class="vermas" id="verMas" hidden><button type="button" class="btn btn--dark">Ver todos los destinos</button></div>
     <p class="empty" id="empty" hidden>No encontramos ese destino en la lista, pero seguro te lo armamos. <a href="#" data-wa="Hola Loytravel, quiero consultar por un destino que no vi en la web">Consultanos por WhatsApp</a>.</p>
@@ -113,11 +100,12 @@
 </section>
 
 <!-- TEST -->
-<section class="sec sec--soft quiz-sec" id="test">
-  <div class="wrap">
-    <div class="sec__head reveal">
+<section class="quiz-sec" id="test">
+  <div class="quiz__foto" id="quizFoto" aria-hidden="true"></div>
+  <div class="quiz__lado">
+    <div class="reveal">
       <h2>¿Qué viaje es para vos?</h2>
-      <p>Respondé 4 preguntas y te recomendamos el destino ideal. Después te armamos la propuesta por WhatsApp.</p>
+      <p>Son cuatro preguntas. La foto va cambiando al destino que más se acerca a lo que elegís.</p>
     </div>
     <div class="quiz reveal" id="quiz" aria-live="polite"></div>
   </div>
@@ -125,14 +113,12 @@
 
 <!-- CÓMO TRABAJAMOS -->
 <section class="sec" id="como">
-  <div class="wrap">
-    <div class="sec__head reveal">
-      <h2>Tu viaje, en 3 pasos simples</h2>
-    </div>
+  <div class="wrap como">
+    <h2 class="reveal">Así armamos tu viaje</h2>
     <ol class="steps">
-      <li class="step reveal"><span class="step__n">1</span><h3>Nos contás tu idea</h3><p>Por WhatsApp, por el formulario o en la oficina. Destino, fechas y con quién viajás.</p></li>
-      <li class="step reveal"><span class="step__n">2</span><h3>Te armamos opciones</h3><p>Aéreos, hotel, traslados y asistencia. Te explicamos cada opción y elegís con calma.</p></li>
-      <li class="step reveal"><span class="step__n">3</span><h3>Viajás tranquilo</h3><p>Te acompañamos antes, durante y después del viaje. Si algo cambia, lo resolvemos.</p></li>
+      <li class="step reveal"><h3>Nos contás tu idea</h3><p>Por WhatsApp, por el formulario o en la oficina. Destino, fechas y con quién viajás.</p></li>
+      <li class="step reveal"><h3>Te armamos opciones</h3><p>Aéreos, hotel, traslados y asistencia. Te explicamos cada opción y elegís con calma.</p></li>
+      <li class="step reveal"><h3>Viajás tranquilo</h3><p>Te acompañamos antes, durante y después del viaje. Si algo cambia, lo resolvemos.</p></li>
     </ol>
   </div>
 </section>
@@ -140,19 +126,13 @@
 <!-- SOLICITÁ TU VIAJE -->
 <section class="sec sec--dark" id="solicitatuviaje">
   <div class="wrap split">
-    <div class="split__txt reveal">
+    <div class="pedido__txt reveal">
       <h2>Solicitá tu viaje en 1 minuto</h2>
-      <p>Contanos a dónde, cuándo y con quién querés viajar. Un asesor te responde por WhatsApp con opciones pensadas para vos.</p>
-      <ul class="checks">
-        <li>Sin compromiso y sin costo</li>
-        <li>Paquetes con aéreos, hotel, traslados y asistencia</li>
-        <li>Pagás en pesos o dólares, con cuotas con tarjeta</li>
-      </ul>
-      <div class="waprev" aria-label="Vista previa del mensaje">
-        <div class="waprev__head"><img src="img/logo.png" alt=""><div><b>Loytravel</b><small>en línea</small></div></div>
+      <p>Contanos a dónde, cuándo y con quién querés viajar. Un asesor te responde por WhatsApp con opciones pensadas para vos, sin costo y sin compromiso.</p>
+      <div class="waprev" data-ui aria-label="Vista previa del mensaje">
+        <div class="waprev__head"><img src="img/logo.png" alt=""><div><b>Loytravel</b><small>Así le llega tu consulta</small></div></div>
         <div class="waprev__chat">
           <div class="waprev__bubble" id="waPrev"></div>
-          <span class="waprev__hint">Así le llega tu consulta a Loytravel ✓✓</span>
         </div>
       </div>
     </div>
@@ -191,20 +171,26 @@
 <!-- CLUBES -->
 <section class="sec clubes" id="clubes">
   <div class="wrap">
-    <div class="split split--top">
-      <div class="split__txt reveal">
-        <p class="kicker" data-k="clubes.kicker">Clubes y deportes</p>
-        <h2 data-k="clubes.titulo">Viajes para clubes de hockey y rugby</h2>
-        <p data-k="clubes.sub">Torneos, giras y campus, armados a pedido. Vos te ocupás del equipo y nosotros del viaje, con un solo contacto en la agencia.</p>
-        <ul class="checks">
-          <li>Viajes armados a pedido, con las fechas que necesite tu equipo</li>
-          <li>Un presupuesto para todo el grupo: jugadores, cuerpo técnico y familias</li>
-          <li>El transporte se cotiza según la ciudad de donde salen</li>
-        </ul>
-        <h3 class="clubes__h">Para todas las edades</h3>
-        <ul class="edades"><li>Infantiles, hasta 12</li><li>Juveniles, 13 a 18</li><li>Mayores</li><li>Veteranos y máster</li><li>Familias que acompañan</li></ul>
-      </div>
-      <form class="form reveal" id="formClub" novalidate>
+    <div class="sec__head">
+      <h2 class="reveal" data-k="clubes.titulo">Viajes para clubes de hockey y rugby</h2>
+      <p class="reveal" data-k="clubes.sub">Torneos, giras y campus, armados a pedido.</p>
+    </div>
+  </div>
+  <div class="grid-clubes" id="gridClubes"></div>
+  <div class="clubes__pedido"><div class="wrap split">
+    <div class="reveal">
+      <h3>Un presupuesto para todo el grupo</h3>
+      <p>Jugadores, cuerpo técnico y familias, con las fechas que necesite tu equipo. El transporte se cotiza según la ciudad de donde salen.</p>
+      <dl class="incluye">
+        <div><dt>Alojamiento</dt><dd>Para todo el grupo</dd></div>
+        <div><dt>Comidas</dt><dd>Según los horarios del equipo</dd></div>
+        <div><dt>Coordinador</dt><dd>Una persona de la agencia acompaña</dd></div>
+        <div><dt>Indumentaria</dt><dd>Ropa o kit de viaje</dd></div>
+      </dl>
+      <h3>Para todas las edades</h3>
+      <p>Infantiles hasta 12, juveniles de 13 a 18, mayores, veteranos y máster. También las familias que acompañan.</p>
+    </div>
+    <form class="form reveal" id="formClub" novalidate>
         <div class="form__row form__row--2">
           <label>Club o colegio<input name="club" placeholder="Nombre" required></label>
           <label>Deporte<select name="deporte"><option>Hockey</option><option>Rugby</option><option>Otro deporte</option></select></label>
@@ -227,18 +213,7 @@
         <button class="btn btn--primary btn--block" type="submit">Pedir presupuesto por WhatsApp</button>
         <p class="form__note">Se abre WhatsApp con el pedido ya escrito. Solo tocás enviar.</p>
       </form>
-    </div>
-    <div class="grid-clubes" id="gridClubes"></div>
-    <div class="incluye reveal">
-      <h3>Qué puede incluir el viaje</h3>
-      <ul>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6m0 9h18v4M21 15v-2a3 3 0 0 0-3-3h-7v5M7 12.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3Z"/></svg><b>Alojamiento</b><span>Para todo el grupo</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7m0 0c-2 0-3-2-3-5s1-6 3-6v11Z"/></svg><b>Comidas</b><span>Según los horarios del equipo</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c1-5 4-7 8-7s7 2 8 7M9.500 17.500l2 2 3.500-3.500"/></svg><b>Coordinador</b><span>Una persona de la agencia acompaña</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3-5 3 2 5 2-1v11h10V10l2 1 2-5-5-3c-1 2-2 3-4 3S9 5 8 3Z"/></svg><b>Indumentaria</b><span>Ropa o kit de viaje</span></li>
-      </ul>
-    </div>
-  </div>
+  </div></div>
 </section>
 
 <!-- PROMOS -->
@@ -265,18 +240,17 @@
 
 <!-- NOSOTROS -->
 <section class="sec" id="nosotros">
-  <div class="wrap split split--img">
-    <figure class="split__img reveal"><img src="img/nosotros.jpg" data-k-src="nos.foto" alt="Equipo de Loytravel" loading="lazy"><figcaption id="nosCap">Foto de ejemplo: va una del equipo de Loytravel</figcaption></figure>
-    <div class="split__txt reveal">
-      <h2 data-k="nos.titulo">Una agencia de Córdoba que te conoce por tu nombre</h2>
-      <p data-k="nos.texto">En Loytravel no vendemos paquetes de catálogo: escuchamos qué viaje querés y lo armamos con vos. Recorrimos en persona los destinos que recomendamos, así que te contamos lo que de verdad conviene.</p>
-      <div class="pillars">
-        <div><b>Atención personalizada</b><span>Un asesor te acompaña desde la primera consulta hasta la vuelta.</span></div>
-        <div><b>Años de experiencia</b><span>Sabemos resolver cuando algo cambia en el camino.</span></div>
-        <div><b>Destinos conocidos</b><span>Te recomendamos lo que vimos con nuestros propios ojos.</span></div>
+  <div class="wrap nos">
+    <div class="nos__txt">
+      <h2 class="reveal" data-k="nos.titulo">Te conocemos por tu nombre</h2>
+      <p class="reveal" data-k="nos.texto">No vendemos paquetes de catálogo: escuchamos qué viaje querés y lo armamos con vos. Recorrimos en persona los destinos que recomendamos.</p>
+      <div class="pillars reveal">
+        <div><b>Atención personalizada</b>Un asesor te acompaña desde la primera consulta hasta la vuelta.</div>
+        <div><b>Años de experiencia</b>Sabemos resolver cuando algo cambia en el camino.</div>
+        <div><b>Agencia habilitada</b>Legajo 13782, con oficina en Duarte Quirós 3419, Córdoba.</div>
       </div>
-      <p class="legajo">Agencia de viajes habilitada · <b>Legajo 13782</b></p>
     </div>
+    <figure class="reveal"><img src="img/nosotros.jpg" data-k-src="nos.foto" alt="Equipo de Loytravel" loading="lazy"><figcaption id="nosCap">Foto de ejemplo: va una del equipo de Loytravel</figcaption></figure>
   </div>
 </section>
 
@@ -284,7 +258,7 @@
 <section class="banner" aria-label="Salidas de la temporada">
   <div class="banner__bg" data-k-bg="banner.foto" style="background-image:url(img/hero-2.jpg)"></div>
   <div class="wrap banner__in reveal">
-    <h2 data-k="banner.titulo">Las salidas de la temporada te están esperando. Asegurá tu lugar antes de que se llenen los cupos.</h2>
+    <h2 data-k="banner.titulo">Asegurá tu lugar para la temporada</h2>
     <a href="#solicitatuviaje" class="btn btn--primary">Quiero cotizar mi viaje</a>
   </div>
 </section>
@@ -300,20 +274,17 @@
   </div>
 </section>
 
-<!-- GALERÍA -->
+<!-- GALERÍA: cada foto abre la ficha de su destino -->
 <section class="sec" id="galeria">
-  <div class="wrap"><div class="sec__head reveal"><h2>Postales de los destinos</h2></div></div>
-  <div class="gallery" id="gallery" tabindex="0" role="region" aria-label="Fotos de destinos, deslizá para ver más">
-    <div class="gallery__track">
-      <figure><img src="img/jujuy.jpg" alt="Purmamarca, Jujuy" loading="lazy"><figcaption>Purmamarca, Jujuy</figcaption></figure>
-      <figure><img src="img/buzios.jpg" alt="Búzios, Brasil" loading="lazy"><figcaption>Búzios, Brasil</figcaption></figure>
-      <figure><img src="img/cusco.jpg" alt="Machu Picchu, Perú" loading="lazy"><figcaption>Machu Picchu, Perú</figcaption></figure>
-      <figure><img src="img/cartagena.jpg" alt="Cartagena, Colombia" loading="lazy"><figcaption>Cartagena, Colombia</figcaption></figure>
-      <figure><img src="img/cancun.jpg" alt="Tulum, México" loading="lazy"><figcaption>Tulum, México</figcaption></figure>
-      <figure><img src="img/salvador.jpg" alt="Salvador de Bahía, Brasil" loading="lazy"><figcaption>Salvador de Bahía, Brasil</figcaption></figure>
-      <figure><img src="img/japon.jpg" alt="Monte Fuji, Japón" loading="lazy"><figcaption>Monte Fuji, Japón</figcaption></figure>
-      <figure><img src="img/mendoza.jpg" alt="Viñedos de Mendoza" loading="lazy"><figcaption>Viñedos de Mendoza</figcaption></figure>
-      <figure><img src="img/bariloche.jpg" alt="Bariloche, Río Negro" loading="lazy"><figcaption>Bariloche, Río Negro</figcaption></figure>
+  <div class="wrap">
+    <h2 class="reveal" style="margin-bottom:clamp(2rem,4vw,3.4rem)">Postales de los destinos</h2>
+    <div class="gallery" id="gallery">
+      <button type="button" class="reveal" data-destino="Salta y Jujuy"><span><img src="img/jujuy.jpg" alt="" loading="lazy"></span><b>Purmamarca, Jujuy</b></button>
+      <button type="button" class="reveal" data-destino="Cartagena"><span><img src="img/cartagena.jpg" alt="" loading="lazy"></span><b>Cartagena, Colombia</b></button>
+      <button type="button" class="reveal" data-destino="Búzios"><span><img src="img/buzios.jpg" alt="" loading="lazy"></span><b>Búzios, Brasil</b></button>
+      <button type="button" class="reveal" data-destino="Mendoza"><span><img src="img/mendoza.jpg" alt="" loading="lazy"></span><b>Viñedos de Mendoza</b></button>
+      <button type="button" class="reveal" data-destino="Torres del Paine"><span><img src="img/chile.jpg" alt="" loading="lazy"></span><b>Torres del Paine, Chile</b></button>
+      <button type="button" class="reveal" data-destino="Salvador de Bahía"><span><img src="img/salvador.jpg" alt="" loading="lazy"></span><b>Salvador de Bahía, Brasil</b></button>
     </div>
   </div>
 </section>
@@ -336,17 +307,16 @@
 
 <!-- FAQ + PAGOS -->
 <section class="sec sec--soft" id="faq">
-  <div class="wrap split split--top">
-    <div class="reveal">
-      <h2>Antes de viajar</h2>
-      <div class="faq">
-        <details><summary>¿Qué documentación necesito para viajar?</summary><p>Depende del destino. Para Brasil y la mayoría de los países de Sudamérica alcanza con el DNI vigente (tarjeta). Para el resto del mundo necesitás pasaporte y, según el país, visa. Los menores necesitan además la autorización si no viajan con ambos padres. Te lo confirmamos según tu caso.</p></details>
-        <details><summary>¿Por qué no publican precios?</summary><p>Los precios cambian según la fecha, la cantidad de noches y el cupo aéreo. Preferimos cotizarte el precio real del día por WhatsApp, sin sorpresas.</p></details>
-        <details><summary>¿Puedo pagar en cuotas?</summary><p>Sí, con tarjeta de crédito. También aceptamos efectivo, transferencia y dólares.</p></details>
-        <details><summary>¿Incluyen asistencia al viajero?</summary><p>Te recomendamos y cotizamos la asistencia al viajero adecuada para tu destino y tu edad.</p></details>
-        <details><summary>¿Puedo ir a la oficina?</summary><p>Claro. Estamos en Duarte Quirós 3419, Córdoba, de lunes a viernes de 10 a 13 y de 14 a 18 h.</p></details>
-      </div>
-    </div>
+  <div class="wrap">
+    <h2 class="reveal">Antes de viajar</h2>
+    <div class="faq-grid">
+    <dl class="faq reveal">
+      <div><dt>¿Qué documentación necesito para viajar?</dt><dd>Depende del destino. Para Brasil y la mayoría de los países de Sudamérica alcanza con el DNI vigente (tarjeta). Para el resto del mundo necesitás pasaporte y, según el país, visa. Los menores necesitan además la autorización si no viajan con ambos padres. Te lo confirmamos según tu caso.</dd></div>
+      <div><dt>¿Por qué no publican precios?</dt><dd>Los precios cambian según la fecha, la cantidad de noches y el cupo aéreo. Preferimos cotizarte el precio real del día por WhatsApp, sin sorpresas.</dd></div>
+      <div><dt>¿Puedo pagar en cuotas?</dt><dd>Sí, con tarjeta de crédito. También aceptamos efectivo, transferencia y dólares.</dd></div>
+      <div><dt>¿Incluyen asistencia al viajero?</dt><dd>Te recomendamos y cotizamos la asistencia al viajero adecuada para tu destino y tu edad.</dd></div>
+      <div><dt>¿Puedo ir a la oficina?</dt><dd>Claro. Estamos en Duarte Quirós 3419, Córdoba, de lunes a viernes de 10 a 13 y de 14 a 18 h.</dd></div>
+    </dl>
     <div class="pay reveal" id="pagos">
       <h3>Pagá como te quede más cómodo</h3>
       <ul class="pay__list">
@@ -357,6 +327,7 @@
       </ul>
       <p class="pay__dolar">Cotización del dólar BNA de hoy: <b id="dolarVenta2">…</b><small>Es una referencia y puede cambiar durante el día.</small></p>
     </div>
+    </div>
   </div>
 </section>
 
@@ -364,34 +335,31 @@
 <section class="sec" id="equipo">
   <div class="wrap">
     <div class="sec__head reveal">
-      <h2>Te atiende una persona, no un call center</h2>
-      <p>Elegí con quién hablar. Cada asesor te acompaña desde la primera consulta hasta que volvés.</p>
+      <h2>Te atiende una persona</h2>
+      <p>No hay call center: elegís con quién hablar. Cada asesor te acompaña desde la primera consulta hasta que volvés.</p>
     </div>
     <div class="grid-team" id="gridTeam"></div>
   </div>
 </section>
 
 <!-- CONTACTO -->
-<section class="sec sec--dark" id="contacto">
-  <div class="wrap split">
-    <div class="reveal">
-      <h2>Vení a conocernos o escribinos</h2>
-      <ul class="contact">
-        <li><b>Oficina</b><span data-k="contacto.dir">Duarte Quirós 3419, Córdoba</span></li>
+<section class="contacto" id="contacto">
+  <div class="wrap">
+    <h2 class="reveal" data-k="contacto.dir">Duarte Quirós 3419, Córdoba</h2>
+    <div class="contacto__in">
+      <div class="reveal">
+        <p>Vení a conocernos o escribinos.</p>
+        <div class="hero__btns">
+          <a href="#" class="btn btn--dark" data-wa="Hola Loytravel, quiero hacer una consulta">Escribinos por WhatsApp</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Duarte+Quir%C3%B3s+3419%2C+C%C3%B3rdoba%2C+Argentina" class="btn btn--claro" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>
+      <ul class="contact reveal">
         <li><b>Horarios</b><span data-k="contacto.horario">Lunes a viernes de 10 a 13 y de 14 a 18 h</span></li>
         <li><b>Instagram</b><span data-k="contacto.ig">@loytravelgroup</span></li>
         <li><b>Legajo</b><span>13782</span></li>
       </ul>
-      <div class="hero__btns">
-        <a href="#" class="btn btn--wa" data-wa="Hola Loytravel, quiero hacer una consulta">Escribinos por WhatsApp</a>
-        <a href="#" class="btn btn--ghost js-canal" hidden>Canal de difusión</a>
-        <a href="https://www.google.com/maps/search/?api=1&query=Duarte+Quir%C3%B3s+3419%2C+C%C3%B3rdoba%2C+Argentina" class="btn btn--ghost" target="_blank" rel="noopener">Cómo llegar</a>
-      </div>
     </div>
-    <a class="map reveal" href="https://www.google.com/maps/search/?api=1&query=Duarte+Quir%C3%B3s+3419%2C+C%C3%B3rdoba%2C+Argentina" target="_blank" rel="noopener" aria-label="Abrir ubicación en Google Maps">
-      <span class="map__pin"></span>
-      <span class="map__label">Duarte Quirós 3419<br><small>Tocá para abrir en Google Maps</small></span>
-    </a>
   </div>
 </section>
 
@@ -406,7 +374,7 @@
     <nav aria-label="Destinos por región"><h3>Destinos</h3><ul id="footReg"></ul></nav>
     <nav aria-label="Loytravel"><h3>Loytravel</h3><ul>
       <li><a href="#clubes">Viajes para clubes</a></li>
-      <li><a href="#promos">Salidas destacadas</a></li>
+      <li><a href="#promos">Salidas de la temporada</a></li>
       <li><a href="#nosotros">Quiénes somos</a></li>
       <li><a href="#como">Cómo trabajamos</a></li>
       <li><a href="#faq">Preguntas frecuentes</a></li>
