@@ -1,31 +1,60 @@
 (function () {
   "use strict";
   document.documentElement.classList.add("js");
-  /* ---------- Cambios hechos desde el panel (demo: guardados en este navegador) ---------- */
-  try {
-    var saved = JSON.parse(localStorage.getItem("loy_content") || "null");
-    if (saved) {
-      if (saved.textos) Object.assign(window.LOY_TEXTOS, saved.textos);
-      ["DESTINOS", "PROMOS", "PORTAL", "OPINIONES", "EQUIPO"].forEach(function (k) { if (Array.isArray(saved[k])) window["LOY_" + k] = saved[k]; });
-      if (saved.WA) window.LOY_WA = saved.WA;
-    }
-  } catch (e) {}
-  var T = window.LOY_TEXTOS;
-  document.querySelectorAll("[data-k]").forEach(function (el) { var v = T[el.dataset.k]; if (v != null) el.textContent = v; });
-  document.querySelectorAll("[data-k-src]").forEach(function (el) { var v = T[el.dataset.kSrc]; if (v) el.src = v; });
+  /* ---------- Cambios hechos desde el panel ----------
+     LOY_SAVED: lo publicado. Con ?vista=1, la vista previa del panel muestra el borrador. */
+  var saved = window.LOY_SAVED, vista = /[?&]vista=1/.test(location.search), PAGOS0 = window.LOY_TEXTOS["pagos.lista"];
+  if (vista) try { saved = JSON.parse(parent.LOY_VISTA); } catch (e) { vista = false; }
+  var LISTAS = ["DESTINOS", "PROMOS", "PORTAL", "OPINIONES", "EQUIPO", "FAQ", "GALERIA"];
+  if (saved && typeof saved === "object") {
+    if (saved.textos) Object.assign(window.LOY_TEXTOS, saved.textos);
+    LISTAS.forEach(function (k) { if (Array.isArray(saved[k])) window["LOY_" + k] = saved[k]; });
+    if (saved.WA) window.LOY_WA = saved.WA;
+  }
+  LISTAS.forEach(function (k) { window["LOY_" + k] = window["LOY_" + k].filter(function (x) { return !x.oculto; }); });
+  var hoy = window.LOY_hoy();
+  window.LOY_PROMOS = window.LOY_PROMOS.filter(function (p) { return !p.vence || p.vence >= hoy; });
+  var T = window.LOY_TEXTOS, ocultar = []; // secciones sin contenido o apagadas desde el panel
+  // Parte de la foto que siempre se ve (se elige en el panel)
+  var foco = function (f) { return /^\d{1,3}% \d{1,3}%$/.test(f || "") ? ' style="object-position:' + f + '"' : ""; };
+  document.querySelectorAll("[data-k]").forEach(function (el) {
+    var v = T[el.dataset.k]; if (v == null) return;
+    el.textContent = v;
+    if (!v.trim()) el.hidden = true;
+  });
+  document.querySelectorAll("[data-par]").forEach(function (el) { if (!el.textContent.trim()) el.hidden = true; });
+  document.querySelectorAll("[data-k-src]").forEach(function (el) { var v = T[el.dataset.kSrc]; if (v) el.src = v; if (T["foco." + el.dataset.kSrc]) el.style.objectPosition = T["foco." + el.dataset.kSrc]; });
   // La foto del banner se carga recién cuando falta poco para llegar
   document.querySelectorAll("[data-k-bg]").forEach(function (el) {
-    var v = T[el.dataset.kBg], poner = function () { el.style.backgroundImage = "url(" + JSON.stringify(v) + ")"; }; if (!v) return;
+    var v = T[el.dataset.kBg], poner = function () { el.style.backgroundImage = "url(" + JSON.stringify(v) + ")"; if (T["foco." + el.dataset.kBg]) el.style.backgroundPosition = T["foco." + el.dataset.kBg]; }; if (!v) return;
     if (!("IntersectionObserver" in window)) { poner(); return; }
     new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { poner(); o.disconnect(); } }, { rootMargin: "1200px 0px" }).observe(el);
   });
-  if (T["nos.foto"] && T["nos.foto"] !== "img/nosotros.jpg") document.getElementById("nosCap").hidden = true;
+  if (T["nos.foto"] !== "img/nosotros.jpg") document.getElementById("nosCap").hidden = true;
+  if (!T["nos.foto"]) document.querySelector(".nos").classList.add("nos--sola");
 
   var WA = window.LOY_WA;
   document.querySelectorAll('[data-k="contacto.ig"]').forEach(function (el) {
     var u = el.textContent.trim().replace(/^@/, "");
     if (/^[\w.]{1,30}$/.test(u)) el.innerHTML = '<a href="https://www.instagram.com/' + u + '/" target="_blank" rel="noopener">@' + u + "</a>";
   });
+  // Redes, mail y teléfono: aparecen solo si están cargados
+  document.querySelectorAll("[data-link]").forEach(function (el) {
+    var k = el.dataset.link, v = String(T[k] || "").trim(), a = el.querySelector("a");
+    if (k === "contacto.mail" ? /^[^\s@"<>]+@[^\s@"<>]+\.[a-z]{2,}$/i.test(v) : k === "contacto.tel" ? v.replace(/\D/g, "").length > 6 : /^https:\/\/([\w-]+\.)*(facebook|tiktok|youtube)\.com\//.test(v)) {
+      el.hidden = false;
+      if (k === "contacto.mail") { a.href = "mailto:" + v; a.textContent = v; }
+      else if (k === "contacto.tel") { a.href = "tel:" + v.replace(/[^\d+]/g, ""); a.textContent = v; }
+      else { a.href = v; a.target = "_blank"; a.rel = "noopener"; }
+    }
+  });
+  if (T["contacto.dir"]) document.getElementById("comoLlegar").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(T["contacto.dir"] + ", Argentina");
+  if (saved) try { // ficha para Google con los datos al día
+    var ficha = document.querySelector('script[type="application/ld+json"]'), J = JSON.parse(ficha.textContent);
+    J.telephone = "+" + WA; J.address.streetAddress = String(T["contacto.dir"]).split(",")[0];
+    J.sameAs = [document.querySelector('[data-k="contacto.ig"] a'), T["contacto.fb"], T["contacto.tt"], T["contacto.yt"]].map(function (x) { return x && x.href || x; }).filter(Boolean);
+    ficha.textContent = JSON.stringify(J);
+  } catch (e) {}
   var waLink = function (msg) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
 
@@ -73,30 +102,10 @@
       if (!v[0].test(d.nombre) || (r === "deportes") !== !v[1]) return false;
       dib = v[2]; fondo = v[1]; return true;
     });
-    return d.img ? '<img src="' + esc(d.img) + '" alt="' + esc(d.nombre) + '" loading="lazy">'
+    return d.img ? '<img src="' + esc(d.img) + '" alt="' + esc(d.nombre) + '" loading="lazy"' + foco(d.foco) + '>'
       : '<div class="dest__ph dest__ph--' + r + '"' + (fondo ? ' style="background:' + fondo + '"' : "") + ' aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">' + (r === "deportes" || r === "eventos" ? "" : '<circle cx="140" cy="92" r="22" fill="#fff5"/>') + dib + "</svg></div>";
   };
-  /* ---------- Mapa del logo: la estrella es Córdoba y cada destino se mide desde ahí ----------
-     nombre (o parte), x e y en el dibujo, latitud y longitud. Un destino que no está acá se muestra igual, sin mapa. */
-  var LUGARES = [
-    [/iguaz|catarata/i, 219, 297, -25.69, -54.44], [/r[ií]o de janeiro/i, 246, 288, -22.91, -43.17], [/punta cana/i, 213, 195, 18.58, -68.4],
-    [/cus[ck]o|machu/i, 181, 268, -13.53, -71.97], [/bariloche/i, 166, 345, -41.13, -71.31], [/miami|orlando|florida/i, 184, 171, 25.76, -80.19],
-    [/jap[oó]n|tokio/i, 648, 153, 35.68, 139.69], [/florian[oó]polis/i, 233, 300, -27.6, -48.55], [/canc[uú]n|riviera maya|tulum/i, 164, 190, 21.16, -86.85],
-    [/salta|jujuy/i, 190, 292, -24.18, -65.3], [/b[uú]zios/i, 251, 286, -22.75, -41.88], [/mendoza/i, 180, 319, -32.89, -68.85],
-    [/porto de galinhas/i, 268, 254, -8.5, -35], [/macei[oó]/i, 266, 258, -9.65, -35.73], [/salvador|bah[ií]a/i, 257, 268, -12.97, -38.5],
-    [/sau[ií]pe/i, 259, 264, -12.44, -37.92], [/cartagena/i, 185, 213, 10.39, -75.51], [/torres del paine|calafate/i, 151, 384, -50.94, -73.41],
-    [/colonia/i, 206, 325, -34.47, -57.84], [/europa|par[ií]s/i, 367, 122, 48.86, 2.35]
-  ];
-  var CBA = [192, 314, -31.42, -64.18];
-  function lugar(d) {
-    var l = null;
-    if (d.region !== "eventos" && d.region !== "cruceros" && d.region !== "deportes") LUGARES.some(function (x) { return x[0].test(d.nombre) && (l = x); });
-    return l;
-  }
-  function km(l) { // distancia en línea recta, redondeada a decenas
-    var g = Math.PI / 180, a = Math.pow(Math.sin((l[3] - CBA[2]) * g / 2), 2) + Math.cos(CBA[2] * g) * Math.cos(l[3] * g) * Math.pow(Math.sin((l[4] - CBA[3]) * g / 2), 2);
-    return (Math.round(12742 * Math.asin(Math.sqrt(a)) / 10) * 10).toLocaleString("es-AR") + " km";
-  }
+  var CBA = window.LOY_CBA, lugar = window.LOY_lugar, km = window.LOY_km; // base.js
 
   function destCard(d, i) {
     var l = lugar(d);
@@ -244,7 +253,11 @@
     document.getElementById("solicitatuviaje").scrollIntoView();
   });
 
-  // Galería: cada foto abre la ficha de su destino (si sigue cargado)
+  /* ---------- Galería ---------- */
+  document.getElementById("gallery").innerHTML = window.LOY_GALERIA.filter(function (g) { return g.img; }).map(function (g) {
+    return '<button type="button" class="reveal" data-destino="' + esc(g.destino) + '"><span><img src="' + esc(g.img) + '" alt="" loading="lazy"' + foco(g.foco) + "></span><b>" + esc(g.pie) + "</b></button>";
+  }).join("") || (ocultar.push("galeria"), "");
+  // Cada foto abre la ficha de su destino (si sigue cargado)
   document.getElementById("gallery").addEventListener("click", function (e) {
     var b = e.target.closest("[data-destino]"); if (!b) return;
     var i = D.findIndex(function (d) { return d.nombre === b.dataset.destino; });
@@ -273,11 +286,23 @@
   }
 
   /* ---------- Promos ---------- */
-  document.getElementById("gridPromo").innerHTML = window.LOY_PROMOS.map(function (p) {
-    return '<article class="promo reveal"><div class="promo__foto"><img src="' + esc(p.img) + '" alt="" loading="lazy">' +
-      '</div><div class="promo__body"><h3>' + esc(p.titulo) + "</h3><p>" + (p.etiqueta ? "<b>" + esc(p.etiqueta) + ".</b> " : "") + esc(p.detalle) + "</p>" +
+  var PR = window.LOY_PROMOS;
+  var dia = function (f) { var x = f.split("-"); return +x[2] + "/" + +x[1] + "/" + x[0]; };
+  document.getElementById("gridPromo").innerHTML = PR.map(function (p) {
+    return '<article class="promo reveal"><div class="promo__foto">' + (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy"' + foco(p.foco) + ">" : "") +
+      '</div><div class="promo__body"><h3>' + esc(p.titulo) + "</h3><p>" + (p.etiqueta ? "<b>" + esc(p.etiqueta) + ".</b> " : "") + esc(p.detalle) + (p.vence ? " <small>Válida hasta el " + dia(p.vence) + ".</small>" : "") + "</p>" +
       '<a href="#" class="btn btn--primary btn--sm" data-wa="Hola Loytravel, quiero el precio de la promo: ' + esc(p.titulo) + '">Consultar precio</a></div></article>';
   }).join("");
+  document.getElementById("promoNote").hidden = !PR.some(function (p) { return p.ejemplo; });
+  if (!PR.length) ocultar.push("promos");
+
+  /* ---------- Preguntas frecuentes y formas de pago ---------- */
+  document.getElementById("faqLista").innerHTML = window.LOY_FAQ.map(function (f) { return "<div><dt>" + esc(f.p) + "</dt><dd>" + esc(f.r) + "</dd></div>"; }).join("");
+  var pagos = (T["pagos.lista"] || "").split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+  document.getElementById("pagosLista").innerHTML = pagos.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+  if (T["pagos.lista"] !== PAGOS0 && pagos.length) document.getElementById("formViaje").elements.pago.innerHTML = pagos.map(function (x) { return "<option>" + esc(x) + "</option>"; }).join("");
+  if (!pagos.length) document.getElementById("pagos").hidden = true;
+  if (!window.LOY_FAQ.length && !pagos.length) ocultar.push("faq");
 
   /* ---------- Canal de difusión ---------- */
   var canal = String(T["contacto.canal"] || "").trim();
@@ -290,13 +315,12 @@
 
   /* ---------- Portal digital (se muestra u oculta desde el panel) ---------- */
   var verPortal = T["portal.ver"] !== "no";
-  document.getElementById("portal").hidden = !verPortal;
-  document.getElementById("navPortal").hidden = !verPortal;
   var P = window.LOY_PORTAL || [];
+  if (!verPortal || !P.length) ocultar.push("portal");
   var ytOk = function (id) { return /^[\w-]{11}$/.test(id); };
   document.getElementById("gridPortal").innerHTML = P.map(function (p, i) {
     return '<button type="button" class="pcard reveal" data-portal="' + i + '">' +
-      (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy">' : "") +
+      (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy"' + foco(p.foco) + ">" : "") +
       (p.ejemplo ? '<span class="op__tag">Ejemplo</span>' : "") +
       '<span class="pcard__body"><small>' + esc(p.sub || "") + "</small><h3>" + esc(p.titulo || "") + '</h3><span class="pcard__cta">Ver material</span></span></button>';
   }).join("");
@@ -344,17 +368,18 @@
   });
 
   /* ---------- Opiniones reales (si las cargaron en el panel) ---------- */
-  if (window.LOY_OPINIONES.length) {
-    document.getElementById("opiniones").hidden = false;
+  if (!window.LOY_OPINIONES.length) ocultar.push("opiniones");
+  else {
     document.getElementById("gridOp").innerHTML = window.LOY_OPINIONES.map(function (o) {
       return '<blockquote class="op op--real reveal"><p>“' + esc(o.texto) + '”</p><footer>' + esc(o.nombre) + (o.destino ? " · " + esc(o.destino) : "") + "</footer></blockquote>";
     }).join("");
   }
 
   /* ---------- Equipo de ventas ---------- */
+  if (!window.LOY_EQUIPO.length) ocultar.push("equipo");
   document.getElementById("gridTeam").innerHTML = window.LOY_EQUIPO.map(function (v) {
     var first = String(v.nombre).split(" ")[0];
-    return '<article class="seller reveal"><div class="seller__top">' + (v.foto ? '<div class="seller__av"><img src="' + esc(v.foto) + '" alt=""></div>' : "") +
+    return '<article class="seller reveal"><div class="seller__top">' + (v.foto ? '<div class="seller__av"><img src="' + esc(v.foto) + '" alt=""' + foco(v.foco) + "></div>" : "") +
       "<div><h3>" + esc(v.nombre) + '</h3><span class="seller__role">' + esc(v.rol) + (v.ejemplo ? " (ejemplo)" : "") + "</span><p>" + esc(v.esp) + "</p></div></div>" +
       '<div class="seller__ops">' + (v.opiniones || []).map(function (o) {
         return "<blockquote><p>“" + esc(o.texto) + "”</p><footer>" + esc(o.autor) + "</footer></blockquote>";
@@ -369,36 +394,21 @@
     { q: "¿Cuántos días tenés?", ops: [["Un finde largo (3-5)", "corto"], ["Una semana", "semana"], ["10 días o más", "largo"]] },
     { q: "¿Cuándo querés viajar?", ops: [["Verano (dic-mar)", "verano"], ["Otoño o invierno", "invierno"], ["Primavera", "primavera"], ["Todavía no sé", "nose"]] }
   ];
-  var REC = {
-    "Río de Janeiro": { ciudad: 3, amigos: 2, solo: 2, pareja: 1, corto: 1, semana: 1 },
-    "Florianópolis": { playa: 2, familia: 2, amigos: 2, verano: 2, corto: 2, semana: 1 },
-    "Búzios": { pareja: 3, playa: 2, natural: 1, semana: 1 },
-    "Porto de Galinhas": { familia: 3, natural: 3, playa: 1, largo: 1 },
-    "Maceió": { familia: 2, playa: 2, natural: 2, invierno: 1, largo: 1 },
-    "Salvador de Bahía": { ciudad: 3, solo: 1, amigos: 1, invierno: 1, semana: 1 },
-    "Costa do Sauípe": { all: 4, familia: 1, pareja: 1, semana: 1 },
-    "Cataratas del Iguazú": { natural: 4, familia: 2, corto: 2, invierno: 1 },
-    "Bariloche": { natural: 2, amigos: 2, familia: 1, invierno: 3, corto: 1, semana: 1 },
-    "Salta y Jujuy": { ciudad: 2, solo: 2, natural: 1, corto: 2, invierno: 1, primavera: 1 },
-    "Miami y Orlando": { familia: 3, ciudad: 2, amigos: 1, largo: 2 },
-    "Cancún y Riviera Maya": { all: 3, playa: 2, pareja: 1, amigos: 2, natural: 1, semana: 1 },
-    "Punta Cana": { all: 3, playa: 2, pareja: 2, familia: 1, semana: 1 },
-    "Cusco y Machu Picchu": { natural: 3, amigos: 2, solo: 2, ciudad: 1, invierno: 1 },
-    "Europa clásica": { ciudad: 4, pareja: 1, largo: 3, primavera: 1 },
-    "Japón": { ciudad: 3, solo: 2, largo: 3, primavera: 2 }
-  };
   var quiz = document.getElementById("quiz"), qi = 0, ans = [];
   // La foto muestra el destino que por ahora mejor va con las respuestas
   var qFoto = document.getElementById("quizFoto"), qActual = "";
   function mejor() {
     var tags = ans.map(function (a) { return a[1]; }), best = null, bestScore = -1;
-    Object.keys(REC).filter(function (k) { return window.LOY_DESTINOS.some(function (x) { return x.nombre === k; }); }).forEach(function (k) {
-      var sc = tags.reduce(function (t, g) { return t + (REC[k][g] || 0); }, 0);
-      if (sc > bestScore) { bestScore = sc; best = k; }
+    D.forEach(function (x) {
+      if (x.region === "deportes") return;
+      var p = window.LOY_puntaje(x); if (!Object.keys(p).length) return;
+      var sc = tags.reduce(function (t, g) { return t + (p[g] || 0); }, 0);
+      if (sc > bestScore) { bestScore = sc; best = x; }
     });
-    return window.LOY_DESTINOS.filter(function (x) { return x.nombre === best; })[0] || window.LOY_DESTINOS[0];
+    return best || D.filter(function (x) { return x.region !== "deportes"; })[0];
   }
   function ponerFoto(d) {
+    if (!d) return;
     if (d.nombre === qActual) return;
     qActual = d.nombre; qFoto.insertAdjacentHTML("beforeend", window.loyFoto(d));
     while (qFoto.children.length > 2) qFoto.firstElementChild.remove();
@@ -428,7 +438,7 @@
     if (e.target.closest(".quiz__back")) { qi--; drawQ(); foco(); return; }
     if (e.target.closest(".quiz__again")) { qi = 0; ans = []; drawQ(); foco(); }
   });
-  drawQ();
+  if (mejor()) drawQ(); else ocultar.push("test");
 
   bindWa();
 
@@ -506,20 +516,20 @@
   var franjas = document.getElementById("franjas"), ctrl = document.getElementById("heroCtrl"), heroN = document.getElementById("heroN");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, timer, si = 0, pausa = reduce, encima = false;
   var fotos = [1, 2, 3, 4, 5, 6].filter(function (i) { return T["hero.f" + i]; }).map(function (i) {
-    var p = String(T["hero.p" + i] || "").split(" · "); return { img: T["hero.f" + i], lugar: p[0], pais: p.slice(1).join(" · ") };
+    var p = String(T["hero.p" + i] || "").split(" · "); return { foco: T["foco.hero.f" + i], img: T["hero.f" + i], lugar: p[0], pais: p.slice(1).join(" · ") };
   });
   // Las fotos que vienen con la web tienen una versión liviana para celular; las que se suben desde el panel van como están
-  function fotoPortada(src, primera) {
-    return "<picture>" + (/^img\/portada-[a-z]+\.webp$/.test(src) ? '<source media="(max-width:860px)" srcset="' + src.replace(".webp", "-cel.webp") + '">' : "") + '<img src="' + esc(src) + '" alt=""' + (primera ? ' fetchpriority="high"' : "") + "></picture>";
+  function fotoPortada(src, primera, pf) {
+    return "<picture>" + (/^img\/portada-[a-z]+\.webp$/.test(src) ? '<source media="(max-width:860px)" srcset="' + src.replace(".webp", "-cel.webp") + '">' : "") + '<img src="' + esc(src) + '" alt=""' + (primera ? ' fetchpriority="high"' : "") + foco(pf) + "></picture>";
   }
   franjas.style.setProperty("--n", fotos.length);
   franjas.innerHTML = fotos.map(function (f, i) {
-    return '<button type="button" class="franja" data-i="' + i + '" aria-label="' + esc(f.lugar + (f.pais ? ", " + f.pais : "")) + '">' + (i ? "" : fotoPortada(f.img, true)) +
+    return '<button type="button" class="franja" data-i="' + i + '" aria-label="' + esc(f.lugar + (f.pais ? ", " + f.pais : "")) + '">' + (i ? "" : fotoPortada(f.img, true, f.foco)) +
       '<span class="franja__v">' + esc(f.lugar) + '</span><span class="franja__h"><b>' + esc(f.lugar) + "</b><small>" + esc(f.pais) + "</small></span></button>";
   }).join("");
   var fr = franjas.children;
   // Primero la foto grande; las otras cinco, apenas termina
-  function resto() { for (var i = 1; i < fr.length; i++) if (!fr[i].querySelector("img")) fr[i].insertAdjacentHTML("afterbegin", fotoPortada(fotos[i].img)); }
+  function resto() { for (var i = 1; i < fr.length; i++) if (!fr[i].querySelector("img")) fr[i].insertAdjacentHTML("afterbegin", fotoPortada(fotos[i].img, false, fotos[i].foco)); }
   var una = franjas.querySelector("img");
   if (una && !una.complete) { una.addEventListener("load", resto); una.addEventListener("error", resto); setTimeout(resto, 4000); } else resto();
   function go(n) {
@@ -582,6 +592,16 @@
   addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
   frame();
 
+  /* ---------- Secciones apagadas desde el panel o sin contenido: se van también del menú y del pie ---------- */
+  ["test", "como", "clubes", "promos", "nosotros", "temporada", "opiniones", "galeria", "faq", "equipo"].forEach(function (s) { if (T["ver." + s] === "no") ocultar.push(s); });
+  if (T["ver.canal"] === "no") document.querySelectorAll(".js-canal").forEach(function (x) { x.hidden = true; });
+  if (T["ver.dolar"] === "no") document.querySelectorAll("#dolar, .pay__dolar").forEach(function (x) { x.hidden = true; });
+  if (!D.some(function (d) { return d.region === "deportes"; })) gridClubes.hidden = true;
+  ["test", "como", "clubes", "promos", "nosotros", "temporada", "opiniones", "galeria", "portal", "faq", "equipo"].forEach(function (s) {
+    var no = ocultar.indexOf(s) > -1; document.getElementById(s).hidden = no;
+    document.querySelectorAll('a[href="#' + s + '"]').forEach(function (a) { (a.closest("li") || a).hidden = no; });
+  });
+
   /* ---------- Header, menú y animaciones ---------- */
 
   var burger = document.getElementById("burger"), nav = document.getElementById("nav");
@@ -603,6 +623,7 @@
     g.querySelectorAll(".reveal").forEach(function (el, i) { el.style.setProperty("--d", (i % 4) * 0.1 + "s"); });
   });
   if ("IntersectionObserver" in window) {
+    if (vista && location.hash) { var destino = document.getElementById(location.hash.slice(1)); if (destino) setTimeout(function () { destino.scrollIntoView(); }, 60); }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });

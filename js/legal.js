@@ -2,7 +2,6 @@
 (function () {
   "use strict";
   var T = window.LOY_TEXTOS || {}, s = window.LOY_SAVED;
-  try { s = JSON.parse(localStorage.getItem("loy_content") || "null"); } catch (e) {}
   if (s && s.textos) Object.assign(T, s.textos);
   document.querySelectorAll("[data-l]").forEach(function (el) {
     var v = String(T[el.dataset.l] || "").trim(); if (!v) return;

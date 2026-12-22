@@ -545,3 +545,10 @@ h1,h2,h3{overflow-wrap:break-word}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .canal__avion,.franja:not(.is-on) .franja__h,.franja.is-on .franja__v{display:none}
 }
+
+/* ---------- Contenido que se maneja desde el panel ---------- */
+.nos__txt>p,.faq dd,.op p{white-space:pre-line}
+.nos--sola{grid-template-columns:minmax(0,1fr)}
+.nos--sola figure{display:none}
+.promo small{white-space:nowrap;font-size:var(--t1)}
+.grid-promo>.promo:only-child{grid-column:1/-1}

@@ -68,8 +68,8 @@
     <div>
     <p class="hero__lead" data-k="hero.lead">Somos una agencia de Córdoba. Te asesoramos de principio a fin y te acompañamos durante todo el viaje, en Argentina y en el mundo.</p>
     <div class="hero__fila"><div class="hero__btns">
-      <a href="#solicitatuviaje" class="btn btn--primary">Solicitá tu viaje</a>
-      <a href="#destinos" class="btn btn--ghost">Ver destinos</a>
+      <a href="#solicitatuviaje" class="btn btn--primary" data-k="hero.b1">Solicitá tu viaje</a>
+      <a href="#destinos" class="btn btn--ghost" data-k="hero.b2">Ver destinos</a>
     </div>
     <div class="hero__ctrl" id="heroCtrl">
       <button type="button" data-h="-1" aria-label="Destino anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
@@ -107,8 +107,8 @@
   <div class="quiz__foto" id="quizFoto" aria-hidden="true"></div>
   <div class="quiz__lado">
     <div class="reveal">
-      <h2>¿Qué viaje es para vos?</h2>
-      <p>Son cuatro preguntas. La foto va cambiando al destino que más se acerca a lo que elegís.</p>
+      <h2 data-k="test.titulo">¿Qué viaje es para vos?</h2>
+      <p data-k="test.texto">Son cuatro preguntas. La foto va cambiando al destino que más se acerca a lo que elegís.</p>
     </div>
     <div class="quiz reveal" id="quiz"></div>
   </div>
@@ -117,11 +117,11 @@
 <!-- CÓMO TRABAJAMOS -->
 <section class="sec" id="como">
   <div class="wrap como">
-    <h2 class="reveal">Así armamos tu viaje</h2>
+    <h2 class="reveal" data-k="como.titulo">Así armamos tu viaje</h2>
     <ol class="steps">
-      <li class="step reveal"><h3>Nos contás tu idea</h3><p>Por WhatsApp, por el formulario o en la oficina. Destino, fechas y con quién viajás.</p></li>
-      <li class="step reveal"><h3>Te armamos opciones</h3><p>Aéreos, hotel, traslados y asistencia. Te explicamos cada opción y elegís con calma.</p></li>
-      <li class="step reveal"><h3>Viajás tranquilo</h3><p>Te acompañamos antes, durante y después del viaje. Si algo cambia, lo resolvemos.</p></li>
+      <li class="step reveal"><h3 data-k="como.t1">Nos contás tu idea</h3><p data-k="como.x1">Por WhatsApp, por el formulario o en la oficina. Destino, fechas y con quién viajás.</p></li>
+      <li class="step reveal"><h3 data-k="como.t2">Te armamos opciones</h3><p data-k="como.x2">Aéreos, hotel, traslados y asistencia. Te explicamos cada opción y elegís con calma.</p></li>
+      <li class="step reveal"><h3 data-k="como.t3">Viajás tranquilo</h3><p data-k="como.x3">Te acompañamos antes, durante y después del viaje. Si algo cambia, lo resolvemos.</p></li>
     </ol>
   </div>
 </section>
@@ -130,8 +130,8 @@
 <section class="sec sec--dark" id="solicitatuviaje">
   <div class="wrap split">
     <div class="pedido__txt reveal">
-      <h2>Solicitá tu viaje en 1 minuto</h2>
-      <p>Contanos a dónde, cuándo y con quién querés viajar. Un asesor te responde por WhatsApp con opciones pensadas para vos, sin costo y sin compromiso.</p>
+      <h2 data-k="pedido.titulo">Solicitá tu viaje en 1 minuto</h2>
+      <p data-k="pedido.texto">Contanos a dónde, cuándo y con quién querés viajar. Un asesor te responde por WhatsApp con opciones pensadas para vos, sin costo y sin compromiso.</p>
       <div class="waprev" data-ui role="group" aria-label="Vista previa del mensaje">
         <div class="waprev__head"><img src="img/logo-web.webp" alt=""><div><b>Loytravel</b><small>Así le llega tu consulta</small></div></div>
         <div class="waprev__chat">
@@ -176,22 +176,22 @@
   <div class="wrap">
     <div class="sec__head">
       <h2 class="reveal" data-k="clubes.titulo">Viajes para clubes de hockey y rugby</h2>
-      <p class="reveal" data-k="clubes.sub">Torneos, giras y campus, armados a pedido.</p>
+      <p class="reveal" data-k="clubes.sub">Torneos, giras y campus, armados a pedido. Vos te ocupás del equipo y nosotros del viaje, con un solo contacto en la agencia.</p>
     </div>
   </div>
   <div class="grid-clubes" id="gridClubes"></div>
   <div class="clubes__pedido"><div class="wrap split">
     <div class="reveal">
-      <h3>Un presupuesto para todo el grupo</h3>
-      <p>Jugadores, cuerpo técnico y familias, con las fechas que necesite tu equipo. El transporte se cotiza según la ciudad de donde salen.</p>
+      <h3 data-k="clubes.t1">Un presupuesto para todo el grupo</h3>
+      <p data-k="clubes.x1">Jugadores, cuerpo técnico y familias, con las fechas que necesite tu equipo. El transporte se cotiza según la ciudad de donde salen.</p>
       <dl class="incluye">
-        <div><dt>Alojamiento</dt><dd>Para todo el grupo</dd></div>
-        <div><dt>Comidas</dt><dd>Según los horarios del equipo</dd></div>
-        <div><dt>Coordinador</dt><dd>Una persona de la agencia acompaña</dd></div>
-        <div><dt>Indumentaria</dt><dd>Ropa o kit de viaje</dd></div>
+        <div data-par><dt data-k="incl.t1">Alojamiento</dt><dd data-k="incl.x1">Para todo el grupo</dd></div>
+        <div data-par><dt data-k="incl.t2">Comidas</dt><dd data-k="incl.x2">Según los horarios del equipo</dd></div>
+        <div data-par><dt data-k="incl.t3">Coordinador</dt><dd data-k="incl.x3">Una persona de la agencia acompaña</dd></div>
+        <div data-par><dt data-k="incl.t4">Indumentaria</dt><dd data-k="incl.x4">Ropa o kit de viaje</dd></div>
       </dl>
-      <h3>Para todas las edades</h3>
-      <p>Infantiles hasta 12, juveniles de 13 a 18, mayores, veteranos y máster. También las familias que acompañan.</p>
+      <h3 data-k="clubes.t2">Para todas las edades</h3>
+      <p data-k="clubes.x2">Infantiles hasta 12, juveniles de 13 a 18, mayores, veteranos y máster. También las familias que acompañan.</p>
     </div>
     <form class="form reveal" id="formClub" novalidate>
         <div class="form__row form__row--2">
@@ -223,11 +223,11 @@
 <section class="sec sec--soft" id="promos">
   <div class="wrap">
     <div class="sec__head reveal">
-      <h2 data-k="promos.titulo">Salidas destacadas de la temporada</h2>
+      <h2 data-k="promos.titulo">Salidas de la temporada</h2>
       <p data-k="promos.sub">Consultá disponibilidad y precio actualizado por WhatsApp.</p>
     </div>
     <div class="grid-promo" id="gridPromo"></div>
-    <p class="demo-note">Promociones de ejemplo: las reemplazamos por las reales de Loytravel.</p>
+    <p class="demo-note" id="promoNote">Promociones de ejemplo: las reemplazamos por las reales de Loytravel.</p>
   </div>
 </section>
 
@@ -236,7 +236,7 @@
   <svg class="canal__ruta" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 190C220 20 420 210 640 110S1020 10 1220 60"/></svg>
   <span class="canal__avion" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12c0-.8-.7-1.5-1.500-1.500H14L9 3H7l2.500 7.500H5L3.500 8.500H2L3 12l-1 3.500h1.500L5 13.500h4.500L7 21h2l5-7.500h5.500c.8 0 1.500-.7 1.500-1.500Z"/></svg></span>
   <div class="wrap canal__in reveal">
-    <div><h2>Enterate primero de las salidas nuevas</h2><p>Sumate al canal de difusión de WhatsApp: promos y salidas directo en tu celular.</p></div>
+    <div><h2 data-k="canal.titulo">Enterate primero de las salidas nuevas</h2><p data-k="canal.texto">Sumate al canal de difusión de WhatsApp: promos y salidas directo en tu celular.</p></div>
     <a href="#" class="btn btn--dark js-canal" hidden>Unirme al canal</a>
   </div>
 </section>
@@ -248,9 +248,9 @@
       <h2 class="reveal" data-k="nos.titulo">Te conocemos por tu nombre</h2>
       <p class="reveal" data-k="nos.texto">No vendemos paquetes de catálogo: escuchamos qué viaje querés y lo armamos con vos. Recorrimos en persona los destinos que recomendamos.</p>
       <div class="pillars reveal">
-        <div><b>Atención personalizada</b>Un asesor te acompaña desde la primera consulta hasta la vuelta.</div>
-        <div><b>Años de experiencia</b>Sabemos resolver cuando algo cambia en el camino.</div>
-        <div><b>Agencia habilitada</b>Legajo 13782, con oficina en Duarte Quirós 3419, Córdoba.</div>
+        <div data-par><b data-k="pilar.t1">Atención personalizada</b><span data-k="pilar.x1">Un asesor te acompaña desde la primera consulta hasta la vuelta.</span></div>
+        <div data-par><b data-k="pilar.t2">Años de experiencia</b><span data-k="pilar.x2">Sabemos resolver cuando algo cambia en el camino.</span></div>
+        <div data-par><b data-k="pilar.t3">Agencia habilitada</b><span data-k="pilar.x3">Legajo 13782, con oficina en Duarte Quirós 3419, Córdoba.</span></div>
       </div>
     </div>
     <figure class="reveal"><img src="img/nosotros.jpg" data-k-src="nos.foto" alt="Equipo de Loytravel" loading="lazy"><figcaption id="nosCap">Foto de ejemplo: va una del equipo de Loytravel</figcaption></figure>
@@ -258,11 +258,11 @@
 </section>
 
 <!-- BANNER PARALLAX -->
-<section class="banner" aria-label="Salidas de la temporada">
+<section class="banner" id="temporada" aria-label="Salidas de la temporada">
   <div class="banner__bg" data-k-bg="banner.foto"></div>
   <div class="wrap banner__in reveal">
     <h2 data-k="banner.titulo">Asegurá tu lugar para la temporada</h2>
-    <a href="#solicitatuviaje" class="btn btn--primary">Quiero cotizar mi viaje</a>
+    <a href="#solicitatuviaje" class="btn btn--primary" data-k="banner.boton">Quiero cotizar mi viaje</a>
   </div>
 </section>
 
@@ -270,7 +270,7 @@
 <section class="sec" id="opiniones" hidden>
   <div class="wrap">
     <div class="sec__head reveal">
-      <h2>Lo que cuentan al volver</h2>
+      <h2 data-k="op.titulo">Lo que cuentan al volver</h2>
     </div>
     <div class="grid-op" id="gridOp">
     </div>
@@ -280,7 +280,7 @@
 <!-- GALERÍA: cada foto abre la ficha de su destino -->
 <section class="sec" id="galeria">
   <div class="wrap">
-    <h2 class="reveal" style="margin-bottom:clamp(2rem,4vw,3.4rem)">Postales de los destinos</h2>
+    <h2 class="reveal" style="margin-bottom:clamp(2rem,4vw,3.4rem)" data-k="gal.titulo">Postales de los destinos</h2>
     <div class="gallery" id="gallery">
       <button type="button" class="reveal" data-destino="Salta y Jujuy"><span><img src="img/jujuy.jpg" alt="" loading="lazy"></span><b>Purmamarca, Jujuy</b></button>
       <button type="button" class="reveal" data-destino="Cartagena"><span><img src="img/cartagena.jpg" alt="" loading="lazy"></span><b>Cartagena, Colombia</b></button>
@@ -311,9 +311,9 @@
 <!-- FAQ + PAGOS -->
 <section class="sec sec--soft" id="faq">
   <div class="wrap">
-    <h2 class="reveal">Antes de viajar</h2>
+    <h2 class="reveal" data-k="faq.titulo">Antes de viajar</h2>
     <div class="faq-grid">
-    <dl class="faq reveal">
+    <dl class="faq reveal" id="faqLista">
       <div><dt>¿Qué documentación necesito para viajar?</dt><dd>Depende del destino. Para Brasil y la mayoría de los países de Sudamérica alcanza con el DNI vigente (tarjeta). Para el resto del mundo necesitás pasaporte y, según el país, visa. Los menores necesitan además la autorización si no viajan con ambos padres. Te lo confirmamos según tu caso.</dd></div>
       <div><dt>¿Por qué no publican precios?</dt><dd>Los precios cambian según la fecha, la cantidad de noches y el cupo aéreo. Preferimos cotizarte el precio real del día por WhatsApp, sin sorpresas.</dd></div>
       <div><dt>¿Puedo pagar en cuotas?</dt><dd>Sí, con tarjeta de crédito. También aceptamos efectivo, transferencia y dólares.</dd></div>
@@ -321,8 +321,8 @@
       <div><dt>¿Puedo ir a la oficina?</dt><dd>Claro. Estamos en Duarte Quirós 3419, Córdoba, de lunes a viernes de 10 a 13 y de 14 a 18 h.</dd></div>
     </dl>
     <div class="pay reveal" id="pagos">
-      <h3>Pagá como te quede más cómodo</h3>
-      <ul class="pay__list">
+      <h3 data-k="pagos.titulo">Pagá como te quede más cómodo</h3>
+      <ul class="pay__list" id="pagosLista">
         <li>Tarjeta de crédito</li>
         <li>Transferencia</li>
         <li>Efectivo</li>
@@ -338,8 +338,8 @@
 <section class="sec" id="equipo">
   <div class="wrap">
     <div class="sec__head reveal">
-      <h2>Te atiende una persona</h2>
-      <p>No hay call center: elegís con quién hablar. Cada asesor te acompaña desde la primera consulta hasta que volvés.</p>
+      <h2 data-k="equipo.titulo">Te atiende una persona</h2>
+      <p data-k="equipo.texto">No hay call center: elegís con quién hablar. Cada asesor te acompaña desde la primera consulta hasta que volvés.</p>
     </div>
     <div class="grid-team" id="gridTeam"></div>
   </div>
@@ -351,15 +351,17 @@
     <h2 class="reveal" data-k="contacto.dir">Duarte Quirós 3419, Córdoba</h2>
     <div class="contacto__in">
       <div class="reveal">
-        <p>Vení a conocernos o escribinos.</p>
+        <p data-k="contacto.frase">Vení a conocernos o escribinos.</p>
         <div class="hero__btns">
           <a href="#" class="btn btn--dark" data-wa="Hola Loytravel, quiero hacer una consulta">Escribinos por WhatsApp</a>
-          <a href="https://www.google.com/maps/search/?api=1&query=Duarte+Quir%C3%B3s+3419%2C+C%C3%B3rdoba%2C+Argentina" class="btn btn--claro" target="_blank" rel="noopener">Cómo llegar</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Duarte+Quir%C3%B3s+3419%2C+C%C3%B3rdoba%2C+Argentina" class="btn btn--claro" id="comoLlegar" target="_blank" rel="noopener">Cómo llegar</a>
         </div>
       </div>
       <ul class="contact reveal">
         <li><b>Horarios</b><span data-k="contacto.horario">Lunes a viernes de 10 a 13 y de 14 a 18 h</span></li>
         <li><b>Instagram</b><span data-k="contacto.ig">@loytravelgroup</span></li>
+        <li data-link="contacto.tel" hidden><b>Teléfono</b><a href="#"></a></li>
+        <li data-link="contacto.mail" hidden><b>Mail</b><a href="#"></a></li>
         <li><b>Legajo</b><span>13782</span></li>
       </ul>
     </div>
@@ -372,7 +374,7 @@
   <div class="wrap footer__in">
     <div class="footer__marca">
       <img src="img/logo-web.webp" alt="Loytravel" class="logo--foot" width="84" height="84" loading="lazy">
-      <p>Agencia de viajes en Córdoba. Viajes por Argentina y el mundo, armados a medida.</p>
+      <p data-k="pie.texto">Agencia de viajes en Córdoba. Viajes por Argentina y el mundo, armados a medida.</p>
     </div>
     <nav aria-label="Destinos por región"><h3>Destinos</h3><ul id="footReg"></ul></nav>
     <nav aria-label="Loytravel"><h3>Loytravel</h3><ul>
@@ -385,6 +387,9 @@
     <div><h3>Contacto</h3><ul>
       <li><a href="#" data-wa="Hola Loytravel, quiero consultar por un viaje">WhatsApp</a></li>
       <li class="js-canal" hidden><a href="#" class="js-canal" hidden>Canal de difusión</a></li>
+      <li data-link="contacto.fb" hidden><a href="#">Facebook</a></li>
+      <li data-link="contacto.tt" hidden><a href="#">TikTok</a></li>
+      <li data-link="contacto.yt" hidden><a href="#">YouTube</a></li>
       <li data-k="contacto.dir">Duarte Quirós 3419, Córdoba</li>
       <li data-k="contacto.horario">Lunes a viernes de 10 a 13 y de 14 a 18 h</li>
     </ul></div>
@@ -418,6 +423,8 @@
 </dialog>
 
 <script src="js/data.js"></script>
+<script src="js/base.js"></script>
+<script src="js/datos-demo.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* =========================================================
    CONTENIDO EDITABLE DE LOYTRAVEL
-   Para el sitio final esto se carga desde una planilla de Google
-   que Loytravel edita sin tocar código.
+   Es el contenido de base. Lo que Loytravel cambia en el panel
+   se guarda en Cloudflare y se carga encima de esto (/api/datos).
    ========================================================= */
 
 // Número de WhatsApp (formato internacional, sin + ni espacios)
@@ -34,6 +34,55 @@ window.LOY_TEXTOS = {
   "contacto.horario": "Lunes a viernes de 10 a 13 y de 14 a 18 h",
   "contacto.ig": "@loytravelgroup",
   "contacto.canal": "https://whatsapp.com/channel/0029Vb7KK95LI8YXiQWrCY0K",
+  // Resto de los textos de la web
+  "hero.b1": "Solicitá tu viaje",
+  "hero.b2": "Ver destinos",
+  "test.titulo": "¿Qué viaje es para vos?",
+  "test.texto": "Son cuatro preguntas. La foto va cambiando al destino que más se acerca a lo que elegís.",
+  "como.titulo": "Así armamos tu viaje",
+  "como.t1": "Nos contás tu idea",
+  "como.x1": "Por WhatsApp, por el formulario o en la oficina. Destino, fechas y con quién viajás.",
+  "como.t2": "Te armamos opciones",
+  "como.x2": "Aéreos, hotel, traslados y asistencia. Te explicamos cada opción y elegís con calma.",
+  "como.t3": "Viajás tranquilo",
+  "como.x3": "Te acompañamos antes, durante y después del viaje. Si algo cambia, lo resolvemos.",
+  "pedido.titulo": "Solicitá tu viaje en 1 minuto",
+  "pedido.texto": "Contanos a dónde, cuándo y con quién querés viajar. Un asesor te responde por WhatsApp con opciones pensadas para vos, sin costo y sin compromiso.",
+  "clubes.t1": "Un presupuesto para todo el grupo",
+  "clubes.x1": "Jugadores, cuerpo técnico y familias, con las fechas que necesite tu equipo. El transporte se cotiza según la ciudad de donde salen.",
+  "clubes.t2": "Para todas las edades",
+  "clubes.x2": "Infantiles hasta 12, juveniles de 13 a 18, mayores, veteranos y máster. También las familias que acompañan.",
+  "incl.t1": "Alojamiento",
+  "incl.x1": "Para todo el grupo",
+  "incl.t2": "Comidas",
+  "incl.x2": "Según los horarios del equipo",
+  "incl.t3": "Coordinador",
+  "incl.x3": "Una persona de la agencia acompaña",
+  "incl.t4": "Indumentaria",
+  "incl.x4": "Ropa o kit de viaje",
+  "canal.titulo": "Enterate primero de las salidas nuevas",
+  "canal.texto": "Sumate al canal de difusión de WhatsApp: promos y salidas directo en tu celular.",
+  "pilar.t1": "Atención personalizada",
+  "pilar.x1": "Un asesor te acompaña desde la primera consulta hasta la vuelta.",
+  "pilar.t2": "Años de experiencia",
+  "pilar.x2": "Sabemos resolver cuando algo cambia en el camino.",
+  "pilar.t3": "Agencia habilitada",
+  "pilar.x3": "Legajo 13782, con oficina en Duarte Quirós 3419, Córdoba.",
+  "banner.boton": "Quiero cotizar mi viaje",
+  "op.titulo": "Lo que cuentan al volver",
+  "gal.titulo": "Postales de los destinos",
+  "faq.titulo": "Antes de viajar",
+  "pagos.titulo": "Pagá como te quede más cómodo",
+  "pagos.lista": "Tarjeta de crédito\nTransferencia\nEfectivo\nDólares",
+  "equipo.titulo": "Te atiende una persona",
+  "equipo.texto": "No hay call center: elegís con quién hablar. Cada asesor te acompaña desde la primera consulta hasta que volvés.",
+  "contacto.frase": "Vení a conocernos o escribinos.",
+  "pie.texto": "Agencia de viajes en Córdoba. Viajes por Argentina y el mundo, armados a medida.",
+  "contacto.fb": "",
+  "contacto.tt": "",
+  "contacto.yt": "",
+  "contacto.mail": "",
+  "contacto.tel": "",
   // Datos legales: se cargan desde el panel. Mientras estén vacíos no se muestran en el pie.
   "legal.razon": "", "legal.cuit": "", "legal.categoria": "", "legal.mail": "", "legal.fiscal": "",
   "portal.ver": "no",
@@ -41,7 +90,7 @@ window.LOY_TEXTOS = {
   "portal.sub": "Fotos y videos de nuestros destinos, para que veas cómo se vive cada viaje antes de elegir."
 };
 
-// Opiniones reales de viajeros (vacío = se muestran los espacios de ejemplo)
+// Opiniones reales de viajeros (vacío = la sección no se ve)
 window.LOY_OPINIONES = [];
 
 // Equipo de ventas (EJEMPLO: nombres y opiniones de muestra hasta tener los reales)
@@ -118,9 +167,9 @@ window.LOY_DESTINOS = [
 
 // Promociones del mes (EJEMPLO: reemplazar por las reales)
 window.LOY_PROMOS = [
-  { titulo: "Bariloche en familia", detalle: "Aéreo + 5 noches con desayuno + traslados", etiqueta: "Nacional", img: "img/bariloche.jpg" },
-  { titulo: "Punta Cana all inclusive", detalle: "Aéreo + 7 noches todo incluido + traslados", etiqueta: "Caribe", img: "img/puntacana.jpg" },
-  { titulo: "Florianópolis en verano", detalle: "Aéreo desde Córdoba + 7 noches + traslados", etiqueta: "Brasil", img: "img/floripa.jpg" }
+  { ejemplo: true, titulo: "Bariloche en familia", detalle: "Aéreo + 5 noches con desayuno + traslados", etiqueta: "Nacional", img: "img/bariloche.jpg" },
+  { ejemplo: true, titulo: "Punta Cana all inclusive", detalle: "Aéreo + 7 noches todo incluido + traslados", etiqueta: "Caribe", img: "img/puntacana.jpg" },
+  { ejemplo: true, titulo: "Florianópolis en verano", detalle: "Aéreo desde Córdoba + 7 noches + traslados", etiqueta: "Brasil", img: "img/floripa.jpg" }
 ];
 
 // Portal digital (EJEMPLO: fotos de muestra hasta tener las de Loytravel)
@@ -134,4 +183,28 @@ window.LOY_PORTAL = [
     fotos: ["img/maceio.jpg", "img/porto.jpg", "img/salvador.jpg", "img/resort.jpg"], videos: [] },
   { titulo: "Florianópolis", sub: "Sur de Brasil", img: "img/floripa.jpg", ejemplo: true,
     fotos: ["img/floripa.jpg", "img/blog-1.jpg"], videos: [] }
+];
+
+// Preguntas frecuentes
+window.LOY_FAQ = [
+  { p: "¿Qué documentación necesito para viajar?",
+    r: "Depende del destino. Para Brasil y la mayoría de los países de Sudamérica alcanza con el DNI vigente (tarjeta). Para el resto del mundo necesitás pasaporte y, según el país, visa. Los menores necesitan además la autorización si no viajan con ambos padres. Te lo confirmamos según tu caso." },
+  { p: "¿Por qué no publican precios?",
+    r: "Los precios cambian según la fecha, la cantidad de noches y el cupo aéreo. Preferimos cotizarte el precio real del día por WhatsApp, sin sorpresas." },
+  { p: "¿Puedo pagar en cuotas?",
+    r: "Sí, con tarjeta de crédito. También aceptamos efectivo, transferencia y dólares." },
+  { p: "¿Incluyen asistencia al viajero?",
+    r: "Te recomendamos y cotizamos la asistencia al viajero adecuada para tu destino y tu edad." },
+  { p: "¿Puedo ir a la oficina?",
+    r: "Claro. Estamos en Duarte Quirós 3419, Córdoba, de lunes a viernes de 10 a 13 y de 14 a 18 h." }
+];
+
+// Galería "Postales": pie de foto y destino que abre al tocarla
+window.LOY_GALERIA = [
+  { img: "img/jujuy.jpg", pie: "Purmamarca, Jujuy", destino: "Salta y Jujuy" },
+  { img: "img/cartagena.jpg", pie: "Cartagena, Colombia", destino: "Cartagena" },
+  { img: "img/buzios.jpg", pie: "Búzios, Brasil", destino: "Búzios" },
+  { img: "img/mendoza.jpg", pie: "Viñedos de Mendoza", destino: "Mendoza" },
+  { img: "img/chile.jpg", pie: "Torres del Paine, Chile", destino: "Torres del Paine" },
+  { img: "img/salvador.jpg", pie: "Salvador de Bahía, Brasil", destino: "Salvador de Bahía" }
 ];
