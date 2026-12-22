@@ -251,7 +251,7 @@ b{font-weight:600}
 .pillars b{display:block;color:var(--negro);margin-bottom:.2rem}
 
 /* Banner de temporada */
-.banner{position:relative;overflow:hidden;color:#fff;min-height:min(86vh,760px);display:flex;align-items:flex-end;padding:7rem 0 clamp(2.4rem,5vw,4.4rem)}
+.banner{position:relative;overflow:hidden;color:#fff;min-height:min(86svh,760px);display:flex;align-items:flex-end;padding:7rem 0 clamp(2.4rem,5vw,4.4rem)}
 .banner__bg{position:absolute;inset:-20% 0;background-size:cover;background-position:center;will-change:transform}
 .banner::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0) 70%);z-index:1}
 .banner__in{position:relative;z-index:2;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:1.6rem 4rem;flex-wrap:wrap}
@@ -340,7 +340,7 @@ b{font-weight:600}
 }
 
 /* Ventanas del portal */
-.modal{border:0;border-radius:var(--r);width:min(980px,100% - 32px);max-height:88vh;margin:auto;overflow:auto}
+.modal{border:0;border-radius:var(--r);width:min(980px,100% - 32px);max-height:88dvh;margin:auto;overflow:auto}
 .modal::backdrop{background:rgba(0,0,0,.75)}
 .modal__close{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;width:44px;height:44px;border-radius:var(--r);border:0;background:var(--negro);color:#fff;font-size:1.6rem;cursor:pointer;z-index:2}
 .pmodal__in{padding:1.8rem 1.6rem 2rem;display:grid;gap:1.2rem}
@@ -423,6 +423,38 @@ b{font-weight:600}
 .doc .falta{background:#FFE7CC;padding:.05rem .35rem;border-radius:2px}
 .doc__aviso{background:#FFE7CC;padding:1rem 1.2rem}
 
+
+/* Terminación: foco visible sobre cualquier fondo, cortes de texto, toque y avisos */
+:root{--foco:#121212}
+.topbar,.header,.hero,.mapa,.sec--dark,.pay,.banner,.footer,.lightbox,.doc-head{--foco:var(--naranja)}
+.form,.contacto,.canal{--foco:#121212}
+:focus-visible,.search__box:focus-within,.form input:focus,.form select:focus{outline-color:var(--foco)}
+.pills input:focus-visible+span{outline-color:var(--foco)}
+.pills input:checked:focus-visible+span{outline-color:var(--naranja)}
+main:focus,.quiz__q:focus,.quiz__res h3:focus{outline:0}
+.saltar{position:fixed;left:12px;top:-80px;z-index:90;background:#fff;color:#121212;padding:.9rem 1.3rem;font-weight:600;transition:top .15s ease-out}
+.saltar:focus{top:12px}
+a,button,select,input,label{touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,130,0,.18)}
+p,li,dd,figcaption,blockquote{text-wrap:pretty}
+h1,h2,h3{overflow-wrap:break-word}
+.topbar b,.pay__dolar b,.waprev__time,.lightbox__count,.quiz__pie{font-variant-numeric:tabular-nums}
+.btn{transition:background-color .15s ease-out,color .15s ease-out,transform .15s ease-out}
+.btn:active,.quiz__op:active,.hero__ctrl button:active,.wa-float:active{transform:scale(.96)}
+.quiz__op:active{transform:scale(.985)}
+.hero__ctrl button{transition:color .15s,transform .15s}
+.quiz__op{transition:background-color .15s ease-out,color .15s ease-out,transform .15s ease-out}
+.quiz__op:hover{padding-left:1.3rem}
+.contact a{text-underline-offset:4px;display:inline-block;padding:.5rem 0;margin:-.5rem 0}
+.footer__legal a{display:inline-block;padding:.55rem 0;margin:-.3rem 0}
+.falta-dato{color:#b3261e;font-size:var(--t1);font-weight:500;line-height:1.3}
+.form__row:has(.falta-dato) label{justify-content:flex-start}
+@media (max-width:560px){#formViaje .form__row--2:has([name=pago]){grid-template-columns:1fr}}
+.modal,.lightbox{overscroll-behavior:contain}
+.tapa-boton .wa-float{opacity:0;pointer-events:none;visibility:hidden}
+@media (prefers-reduced-motion:no-preference){
+  .dmodal{opacity:0;transition:opacity .15s ease-out,overlay .15s allow-discrete,display .15s allow-discrete}
+  .dmodal[open]{opacity:1}
+}
 
 /* Pantallas medianas y chicas */
 @media (max-width:1180px){

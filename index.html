@@ -6,7 +6,7 @@
 <title>Loytravel · Agencia de viajes en Córdoba</title>
 <meta name="description" content="Loytravel, agencia de viajes en Córdoba. Viajes por Argentina, Brasil, Caribe, Latinoamérica, Estados Unidos, Europa y Asia, cruceros y viajes para clubes, con atención personalizada. Legajo 13782. Cotizá tu viaje por WhatsApp.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="Loytravel">
@@ -26,6 +26,7 @@
 <link rel="apple-touch-icon" href="img/logo.png">
 </head>
 <body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
 <!-- Barra superior: dólar del día -->
 <div class="topbar">
   <div class="wrap topbar__in">
@@ -52,11 +53,11 @@
       <a href="#solicitatuviaje" class="nav__viaje">Solicitá tu viaje</a>
     </nav>
     <a class="btn btn--primary btn--sm header__cta" href="#solicitatuviaje">Solicitá tu viaje</a>
-    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   </div>
 </header>
 
-<main>
+<main id="contenido" tabindex="-1">
 
 <!-- PORTADA: seis destinos en franjas (las fotos y nombres salen de hero.f1 a hero.f6) -->
 <section class="hero" id="inicio">
@@ -83,7 +84,7 @@
 <section class="destinos" id="destinos">
   <div class="mapa">
     <h2 data-k="dest.titulo">¿A dónde querés viajar?</h2>
-    <label class="search__box" role="search">
+    <label class="search__box">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input type="search" id="q" placeholder="Bariloche, Río, Cusco, Europa…" aria-label="Buscar un destino" autocomplete="off">
     </label>
@@ -107,7 +108,7 @@
       <h2>¿Qué viaje es para vos?</h2>
       <p>Son cuatro preguntas. La foto va cambiando al destino que más se acerca a lo que elegís.</p>
     </div>
-    <div class="quiz reveal" id="quiz" aria-live="polite"></div>
+    <div class="quiz reveal" id="quiz"></div>
   </div>
 </section>
 
@@ -142,7 +143,7 @@
         <datalist id="listDest"></datalist>
       </div>
       <div class="form__row form__row--2">
-        <label>¿Cuándo?<input name="fecha" placeholder="Ej.: enero, 10 noches"></label>
+        <label>¿Cuándo?<input name="fecha" placeholder="Ej.: enero"></label>
         <label>Salida desde<input name="desde" value="Córdoba"></label>
       </div>
       <div class="form__row form__row--2">
@@ -151,7 +152,7 @@
       </div>
       <div class="form__row">
         <span class="lbl">Tipo de viaje</span>
-        <div class="pills">
+        <div class="pills" role="radiogroup" aria-label="Tipo de viaje">
           <label><input type="radio" name="tipo" value="Playa y descanso" checked><span>Playa</span></label>
           <label><input type="radio" name="tipo" value="En familia"><span>Familia</span></label>
           <label><input type="radio" name="tipo" value="Luna de miel"><span>Pareja</span></label>
@@ -159,7 +160,7 @@
         </div>
       </div>
       <div class="form__row form__row--2">
-        <label>Tu nombre<input name="nombre" required placeholder="Nombre"></label>
+        <label>Tu nombre<input name="nombre" required autocomplete="given-name" placeholder="Nombre"></label>
         <label>Pago preferido<select name="pago"><option>Tarjeta en cuotas</option><option>Transferencia</option><option>Efectivo</option><option>Dólares</option></select></label>
       </div>
       <button class="btn btn--primary btn--block" type="submit">Enviar consulta por WhatsApp</button>
@@ -256,7 +257,7 @@
 
 <!-- BANNER PARALLAX -->
 <section class="banner" aria-label="Salidas de la temporada">
-  <div class="banner__bg" data-k-bg="banner.foto" style="background-image:url(img/hero-2.jpg)"></div>
+  <div class="banner__bg" data-k-bg="banner.foto" style="background-image:url(img/hero-2.webp)"></div>
   <div class="wrap banner__in reveal">
     <h2 data-k="banner.titulo">Asegurá tu lugar para la temporada</h2>
     <a href="#solicitatuviaje" class="btn btn--primary">Quiero cotizar mi viaje</a>

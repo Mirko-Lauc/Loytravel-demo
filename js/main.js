@@ -17,6 +17,10 @@
   if (T["nos.foto"] && T["nos.foto"] !== "img/nosotros.jpg") document.getElementById("nosCap").hidden = true;
 
   var WA = window.LOY_WA;
+  document.querySelectorAll('[data-k="contacto.ig"]').forEach(function (el) {
+    var u = el.textContent.trim().replace(/^@/, "");
+    if (/^[\w.]{1,30}$/.test(u)) el.innerHTML = '<a href="https://www.instagram.com/' + u + '/" target="_blank" rel="noopener">@' + u + "</a>";
+  });
   var waLink = function (msg) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
 
@@ -125,16 +129,16 @@
     if (e) mapaFiltro();
   }
   // Filtros: solo las regiones que tienen al menos una salida cargada
-  chips.innerHTML = '<button class="chip is-on" data-f="todos">Todos</button>' + REG.filter(function (r) {
+  chips.innerHTML = '<button type="button" class="chip is-on" aria-pressed="true" data-f="todos">Todos</button>' + REG.filter(function (r) {
     return r[0] !== "deportes" && D.some(function (d) { return d.region === r[0]; });
-  }).map(function (r) { return '<button class="chip" data-f="' + r[0] + '">' + r[1] + "</button>"; }).join("") +
+  }).map(function (r) { return '<button type="button" class="chip" aria-pressed="false" data-f="' + r[0] + '">' + r[1] + "</button>"; }).join("") +
     '<a class="chip" href="#clubes">Clubes</a>';
   q.addEventListener("input", filtrar);
-  verMas.addEventListener("click", function (e) { abierto = true; filtrar(e); });
+  verMas.addEventListener("click", function (e) { abierto = true; filtrar(e); var nueva = grid.querySelectorAll(".dest")[TOPE]; if (nueva) nueva.focus({ preventScroll: true }); });
   filtrar();
   chips.addEventListener("click", function (e) {
     var b = e.target.closest(".chip"); if (!b || b.tagName === "A") return;
-    chips.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("is-on", c === b); });
+    chips.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("is-on", c === b); if (c.tagName !== "A") c.setAttribute("aria-pressed", c === b); });
     filtro = b.dataset.f; filtrar(e);
   });
 
@@ -230,7 +234,7 @@
     var p = e.target.closest("[data-pedir]"); if (!p) return;
     dm.close();
     var campo = document.getElementById("formViaje").elements.destino;
-    campo.value = D[p.dataset.pedir].nombre; campo.classList.remove("is-bad");
+    campo.value = D[p.dataset.pedir].nombre;
     campo.dispatchEvent(new Event("input", { bubbles: true }));
     document.getElementById("solicitatuviaje").scrollIntoView();
   });
@@ -255,6 +259,13 @@
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
     document.body.classList.toggle("en-portada", es[0].isIntersecting);
   }).observe(document.querySelector(".hero__in"));
+  if ("IntersectionObserver" in window) { // se esconde donde taparía botones o campos
+    var tapados = [], ojo = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { tapados = tapados.filter(function (t) { return t !== x.target; }); if (x.isIntersecting) tapados.push(x.target); });
+      document.body.classList.toggle("tapa-boton", tapados.length > 0);
+    }, { rootMargin: "-86% 0px 0px 0px" });
+    document.querySelectorAll("#quiz, #formViaje, #formClub, .contacto__in").forEach(function (x) { ojo.observe(x); });
+  }
 
   /* ---------- Promos ---------- */
   document.getElementById("gridPromo").innerHTML = window.LOY_PROMOS.map(function (p) {
@@ -331,7 +342,7 @@
   if (window.LOY_OPINIONES.length) {
     document.getElementById("opiniones").hidden = false;
     document.getElementById("gridOp").innerHTML = window.LOY_OPINIONES.map(function (o) {
-      return '<blockquote class="op op--real reveal"><p>"' + esc(o.texto) + '"</p><footer>' + esc(o.nombre) + (o.destino ? " · " + esc(o.destino) : "") + "</footer></blockquote>";
+      return '<blockquote class="op op--real reveal"><p>“' + esc(o.texto) + '”</p><footer>' + esc(o.nombre) + (o.destino ? " · " + esc(o.destino) : "") + "</footer></blockquote>";
     }).join("");
   }
 
@@ -389,7 +400,7 @@
   }
   function drawQ() {
     var d = QZ[qi];
-    quiz.innerHTML = '<h3 class="quiz__q">' + d.q + '</h3><div class="quiz__ops">' +
+    quiz.innerHTML = '<h3 class="quiz__q" tabindex="-1">' + d.q + '</h3><div class="quiz__ops">' +
       d.ops.map(function (o, i) { return '<button type="button" class="quiz__op" data-i="' + i + '">' + o[0] + "</button>"; }).join("") + "</div>" +
       '<div class="quiz__pie">' + (qi ? '<button type="button" class="quiz__back">Volver</button>' : "") + "<span>Pregunta " + (qi + 1) + " de " + QZ.length + "</span></div>";
     ponerFoto(mejor());
@@ -399,30 +410,42 @@
     var d = mejor(); ponerFoto(d);
     var msg = "Hola Loytravel! Hice el test de la web y me salió " + d.nombre + ".\n" +
       ans.map(function (a, i) { return "• " + QZ[i].q + " " + a[0]; }).join("\n") + "\n¿Me pasan opciones?";
-    quiz.innerHTML = '<div class="quiz__res"><h3>' + esc(d.nombre) + "</h3><p>Es el destino que mejor va con lo que elegiste. " + esc(d.txt) + "</p>" +
+    quiz.innerHTML = '<div class="quiz__res"><h3 tabindex="-1">' + esc(d.nombre) + "</h3><p>Es el destino que mejor va con lo que elegiste. " + esc(d.txt) + "</p>" +
       '<p class="quiz__tags">' + ans.map(function (a) { return esc(a[0]); }).join(" · ") + "</p>" +
       '<div class="hero__btns"><a class="btn btn--primary" target="_blank" rel="noopener" href="' + waLink(msg) + '">Quiero mi propuesta</a>' +
       '<button type="button" class="btn btn--claro quiz__again">Hacer el test de nuevo</button></div></div>';
     quiz.classList.remove("is-anim"); void quiz.offsetWidth; quiz.classList.add("is-anim");
   }
+  function foco() { quiz.querySelector("h3").focus({ preventScroll: true }); }
   quiz.addEventListener("click", function (e) {
     var op = e.target.closest(".quiz__op");
-    if (op) { op.classList.add("is-on"); ans[qi] = QZ[qi].ops[op.dataset.i]; setTimeout(function () { qi++; qi < QZ.length ? drawQ() : drawResult(); }, 260); return; }
-    if (e.target.closest(".quiz__back")) { qi--; drawQ(); return; }
-    if (e.target.closest(".quiz__again")) { qi = 0; ans = []; drawQ(); }
+    if (op) { if (quiz.querySelector(".quiz__op.is-on")) return; op.classList.add("is-on"); ans[qi] = QZ[qi].ops[op.dataset.i]; setTimeout(function () { qi++; qi < QZ.length ? drawQ() : drawResult(); foco(); }, 260); return; }
+    if (e.target.closest(".quiz__back")) { qi--; drawQ(); foco(); return; }
+    if (e.target.closest(".quiz__again")) { qi = 0; ans = []; drawQ(); foco(); }
   });
   drawQ();
 
   bindWa();
 
   /* ---------- Formulario Solicitá tu viaje -> WhatsApp ---------- */
+  var AVISOS = { destino: "Escribí a dónde querés viajar.", nombre: "Escribí tu nombre.", club: "Escribí el nombre del club o colegio." };
+  function revisar(c) {
+    var falta = !c.value.trim(), av = c.parentNode.querySelector(".falta-dato"), id = c.form.id + "-" + c.name;
+    c.classList.toggle("is-bad", falta);
+    if (falta && !av) { c.insertAdjacentHTML("afterend", '<span class="falta-dato" id="' + id + '">' + AVISOS[c.name] + "</span>"); c.setAttribute("aria-invalid", "true"); c.setAttribute("aria-describedby", id); }
+    if (!falta && av) { av.remove(); c.removeAttribute("aria-invalid"); c.removeAttribute("aria-describedby"); }
+    return !falta;
+  }
+  document.querySelectorAll("#formViaje, #formClub").forEach(function (x) {
+    x.addEventListener("input", function (e) { if (e.target.classList.contains("is-bad")) revisar(e.target); });
+  });
   /* ---------- Pedido de clubes ---------- */
   var fClub = document.getElementById("formClub");
   if (fClub) fClub.addEventListener("submit", function (e) {
     e.preventDefault();
     var f = fClub.elements, ok = true;
     ["club", "nombre"].forEach(function (n) {
-      var bad = !f[n].value.trim(); f[n].classList.toggle("is-bad", bad); if (bad) ok = false;
+      if (!revisar(f[n])) ok = false;
     });
     if (!ok) { fClub.querySelector(".is-bad").focus(); return; }
     var v = function (n, def) { return f[n].value.trim() || def; };
@@ -438,7 +461,7 @@
       "• Destino: " + (f.destino.value.trim() || "…") + "\n" +
       "• Fecha: " + (f.fecha.value.trim() || "a definir") + "\n" +
       "• Salida desde: " + (f.desde.value.trim() || "Córdoba") + "\n" +
-      "• Pasajeros: " + f.adultos.value + " adultos, " + f.menores.value + " menores\n" +
+      "• Pasajeros: " + f.adultos.value + (f.adultos.value === "1" ? " adulto" : " adultos") + (f.menores.value === "0" ? "" : " y " + f.menores.value + (f.menores.value === "1" ? " menor" : " menores")) + "\n" +
       "• Tipo de viaje: " + form.querySelector("[name=tipo]:checked").value + "\n" +
       "• Pago preferido: " + f.pago.value;
   }
@@ -452,7 +475,7 @@
     e.preventDefault();
     var f = form.elements, ok = true;
     ["destino", "nombre"].forEach(function (n) {
-      var bad = !f[n].value.trim(); f[n].classList.toggle("is-bad", bad); if (bad) ok = false;
+      if (!revisar(f[n])) ok = false;
     });
     if (!ok) { form.querySelector(".is-bad").focus(); return; }
     window.open(waLink(armarMsg()), "_blank", "noopener");
@@ -519,7 +542,7 @@
   });
   pintarPausa(); go(0); auto();
 
-  /* ---------- Parallax y barra de progreso ---------- */
+  /* ---------- Movimiento al bajar ---------- */
   var bannerBg = document.querySelector(".banner__bg"), banner = document.querySelector(".banner");
   var canalSec = document.getElementById("canal"), ruta = canalSec.querySelector("path"), avion = canalSec.querySelector(".canal__avion");
   var ticking = false;
@@ -550,11 +573,16 @@
 
   var burger = document.getElementById("burger"), nav = document.getElementById("nav");
   burger.addEventListener("click", function () {
-    var open = document.body.classList.toggle("menu-open");
-    burger.setAttribute("aria-expanded", open);
+    menu(!document.body.classList.contains("menu-open"));
   });
+  function menu(abre) {
+    document.body.classList.toggle("menu-open", abre);
+    burger.setAttribute("aria-expanded", abre); burger.setAttribute("aria-label", abre ? "Cerrar menú" : "Abrir menú");
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.body.classList.contains("menu-open")) { menu(false); burger.focus(); } });
+  document.addEventListener("click", function (e) { if (document.body.classList.contains("menu-open") && !e.target.closest("#nav, #burger")) menu(false); });
   nav.addEventListener("click", function (e) {
-    if (e.target.tagName === "A") { document.body.classList.remove("menu-open"); burger.setAttribute("aria-expanded", false); }
+    if (e.target.tagName === "A") menu(false);
   });
 
   // Las tarjetas de cada grilla entran una detrás de la otra
