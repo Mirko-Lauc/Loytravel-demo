@@ -13,7 +13,12 @@
   var T = window.LOY_TEXTOS;
   document.querySelectorAll("[data-k]").forEach(function (el) { var v = T[el.dataset.k]; if (v != null) el.textContent = v; });
   document.querySelectorAll("[data-k-src]").forEach(function (el) { var v = T[el.dataset.kSrc]; if (v) el.src = v; });
-  document.querySelectorAll("[data-k-bg]").forEach(function (el) { var v = T[el.dataset.kBg]; if (v) el.style.backgroundImage = "url(" + JSON.stringify(v) + ")"; });
+  // La foto del banner se carga recién cuando falta poco para llegar
+  document.querySelectorAll("[data-k-bg]").forEach(function (el) {
+    var v = T[el.dataset.kBg], poner = function () { el.style.backgroundImage = "url(" + JSON.stringify(v) + ")"; }; if (!v) return;
+    if (!("IntersectionObserver" in window)) { poner(); return; }
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { poner(); o.disconnect(); } }, { rootMargin: "1200px 0px" }).observe(el);
+  });
   if (T["nos.foto"] && T["nos.foto"] !== "img/nosotros.jpg") document.getElementById("nosCap").hidden = true;
 
   var WA = window.LOY_WA;
@@ -503,12 +508,20 @@
   var fotos = [1, 2, 3, 4, 5, 6].filter(function (i) { return T["hero.f" + i]; }).map(function (i) {
     var p = String(T["hero.p" + i] || "").split(" · "); return { img: T["hero.f" + i], lugar: p[0], pais: p.slice(1).join(" · ") };
   });
+  // Las fotos que vienen con la web tienen una versión liviana para celular; las que se suben desde el panel van como están
+  function fotoPortada(src, primera) {
+    return "<picture>" + (/^img\/portada-[a-z]+\.webp$/.test(src) ? '<source media="(max-width:860px)" srcset="' + src.replace(".webp", "-cel.webp") + '">' : "") + '<img src="' + esc(src) + '" alt=""' + (primera ? ' fetchpriority="high"' : "") + "></picture>";
+  }
   franjas.style.setProperty("--n", fotos.length);
   franjas.innerHTML = fotos.map(function (f, i) {
-    return '<button type="button" class="franja" data-i="' + i + '" aria-label="' + esc(f.lugar + (f.pais ? ", " + f.pais : "")) + '"><img src="' + esc(f.img) + '" alt=""' + (i ? "" : ' fetchpriority="high"') + ">" +
+    return '<button type="button" class="franja" data-i="' + i + '" aria-label="' + esc(f.lugar + (f.pais ? ", " + f.pais : "")) + '">' + (i ? "" : fotoPortada(f.img, true)) +
       '<span class="franja__v">' + esc(f.lugar) + '</span><span class="franja__h"><b>' + esc(f.lugar) + "</b><small>" + esc(f.pais) + "</small></span></button>";
   }).join("");
   var fr = franjas.children;
+  // Primero la foto grande; las otras cinco, apenas termina
+  function resto() { for (var i = 1; i < fr.length; i++) if (!fr[i].querySelector("img")) fr[i].insertAdjacentHTML("afterbegin", fotoPortada(fotos[i].img)); }
+  var una = franjas.querySelector("img");
+  if (una && !una.complete) { una.addEventListener("load", resto); una.addEventListener("error", resto); setTimeout(resto, 4000); } else resto();
   function go(n) {
     if (!fr.length) return;
     si = (n + fr.length) % fr.length;

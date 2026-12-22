@@ -21,6 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/portada-iguazu-cel.webp" media="(max-width:860px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/portada-iguazu.webp" media="(min-width:860.1px)" fetchpriority="high">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/logo.png">
@@ -40,7 +42,7 @@
 <header class="header" id="header">
   <div class="wrap header__in">
     <a href="#inicio" class="logo" aria-label="Loytravel, inicio">
-<img src="img/logo.png" alt="Loytravel · International Experience" class="logo__img" width="72" height="72">
+<img src="img/logo-web.webp" alt="Loytravel · International Experience" class="logo__img" width="72" height="72">
     </a>
     <nav class="nav" id="nav" aria-label="Menú principal">
       <a href="#destinos">Destinos</a>
@@ -130,8 +132,8 @@
     <div class="pedido__txt reveal">
       <h2>Solicitá tu viaje en 1 minuto</h2>
       <p>Contanos a dónde, cuándo y con quién querés viajar. Un asesor te responde por WhatsApp con opciones pensadas para vos, sin costo y sin compromiso.</p>
-      <div class="waprev" data-ui aria-label="Vista previa del mensaje">
-        <div class="waprev__head"><img src="img/logo.png" alt=""><div><b>Loytravel</b><small>Así le llega tu consulta</small></div></div>
+      <div class="waprev" data-ui role="group" aria-label="Vista previa del mensaje">
+        <div class="waprev__head"><img src="img/logo-web.webp" alt=""><div><b>Loytravel</b><small>Así le llega tu consulta</small></div></div>
         <div class="waprev__chat">
           <div class="waprev__bubble" id="waPrev"></div>
         </div>
@@ -257,7 +259,7 @@
 
 <!-- BANNER PARALLAX -->
 <section class="banner" aria-label="Salidas de la temporada">
-  <div class="banner__bg" data-k-bg="banner.foto" style="background-image:url(img/hero-2.webp)"></div>
+  <div class="banner__bg" data-k-bg="banner.foto"></div>
   <div class="wrap banner__in reveal">
     <h2 data-k="banner.titulo">Asegurá tu lugar para la temporada</h2>
     <a href="#solicitatuviaje" class="btn btn--primary">Quiero cotizar mi viaje</a>
@@ -369,7 +371,7 @@
 <footer class="footer">
   <div class="wrap footer__in">
     <div class="footer__marca">
-      <img src="img/logo.png" alt="Loytravel" class="logo--foot" width="84" height="84" loading="lazy">
+      <img src="img/logo-web.webp" alt="Loytravel" class="logo--foot" width="84" height="84" loading="lazy">
       <p>Agencia de viajes en Córdoba. Viajes por Argentina y el mundo, armados a medida.</p>
     </div>
     <nav aria-label="Destinos por región"><h3>Destinos</h3><ul id="footReg"></ul></nav>
